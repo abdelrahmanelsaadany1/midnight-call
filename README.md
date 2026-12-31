@@ -4,6 +4,8 @@ A detective game for developers. A website is down at night. You read its logs, 
 
 60 cases in 10 categories: shops, tickets, food, banking, health, travel, games, chat, school and smart home. Each category has 2 easy, 2 medium and 2 hard cases.
 
+Play it: https://night-shift-eight-beta.vercel.app
+
 ## How it works
 
 - Your code really runs. Every deploy starts a small fake server inside a Web Worker, with its own clock, database, queue and visitors.
