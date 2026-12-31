@@ -4,7 +4,7 @@ A detective game for developers. A website is down at night. You read its logs, 
 
 60 cases in 10 categories: shops, tickets, food, banking, health, travel, games, chat, school and smart home. Each category has 2 easy, 2 medium and 2 hard cases.
 
-Play it: https://night-shift-eight-beta.vercel.app
+Play it: https://midnight-call.vercel.app
 
 ## How it works
 
