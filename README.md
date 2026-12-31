@@ -1,4 +1,4 @@
-# Night Shift
+# Midnight Call
 
 A detective game for developers. A website is down at night. You read its logs, find the bug, fix the code and deploy.
 

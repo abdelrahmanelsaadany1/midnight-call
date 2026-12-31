@@ -7,4 +7,4 @@ const engine=r('engine.mjs').replace(/^export /gm,'');
 const js='{\n'+safe('const CASES=[\n'+cases.map(c=>JSON.stringify(c)).join(',\n')+'\n];\n'+engine+'\n'+r('room.js')+r('street.js')+r('desk.js'))+'}\n';new Function(js);
 const page=r('page.html').replace('/*STYLE*/',()=>r('style.css')).replace('/*SCRIPT*/',()=>js);
 fs.mkdirSync(new URL('./dist/',import.meta.url),{recursive:true});fs.writeFileSync(new URL('./dist/index.html',import.meta.url),page);
-console.log(cases.length+' cases, '+Math.round(page.length/1024)+' KB');
+console.log(cases.length-1+' cases and the demo, '+Math.round(page.length/1024)+' KB');

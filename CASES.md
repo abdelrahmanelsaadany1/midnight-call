@@ -1,4 +1,4 @@
-# How to write a Night Shift case
+# How to write a Midnight Call case
 
 One case = one file `cases/<id>.case.mjs`. Copy the shape of `cases/example-seat.case.mjs` (read it fully) and read `src/engine.mjs` (the services in `kit`). Test with `node gate.mjs <id> --log` until it says READY. Run it from the v2 folder.
 

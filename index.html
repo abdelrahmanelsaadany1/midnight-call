@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Night Shift</title>
+<title>Midnight Call</title>
 <meta name="description" content="A website is down at night. Read its logs, fix the code, deploy, and see if it opens again. 60 cases in 10 categories, easy to hard.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Night Shift, a detective game for developers">
+<meta property="og:title" content="Midnight Call, a detective game for developers">
 <meta property="og:description" content="A website is down at night. Read its logs, fix the code, deploy, and see if it opens again. 60 cases in 10 categories, easy to hard.">
 <meta name="theme-color" content="#1d3a41">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%231d3a41%22%2F%3E%3Cpath%20d%3D%22M31%200h2v14h-2z%22%20fill%3D%22%23d9c08a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2241%22%20r%3D%228%22%20fill%3D%22%23ffe3ad%22%2F%3E%3Cpath%20d%3D%22M27%2012h10v6c12%205%2020%2011%2022%2023H5c2-12%2010-18%2022-23z%22%20fill%3D%22%23cf402c%22%2F%3E%3C%2Fsvg%3E">
-<meta name="claude:search" content="Night Shift, a detective game for developers. A lamp lights a dark room, then the player picks a broken website from a street at night, reads its logs, edits three connected JavaScript files, deploys them together and reads new logs made by really running the code. Cases are sorted by category and by easy, medium and hard. Petrol wall, red lamp, chart paper with a red pen. Debugging puzzle, incident response, coding game.">
+<meta name="claude:search" content="Midnight Call, a detective game for developers. A wall of bulbs writes the name, then the player presses one of 60 bulbs, each one a broken website, reads its logs, edits three connected JavaScript files, deploys them together and reads new logs made by really running the code. Cases are sorted by category and by easy, medium and hard. Light bulbs in the dark, chart paper with a red pen. Debugging puzzle, incident response, coding game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Hanken+Grotesk:wght@400;600&family=Martian+Mono:wdth,wght@75,400;75,600&display=swap" rel="stylesheet">
@@ -34,45 +34,36 @@ a{color:inherit}
 .field{min-height:44px;font-size:16px;background:#12292f;border:1px solid var(--line);border-radius:3px;padding:6px 12px}.field::placeholder{color:#a9bfbf}
 .in{max-width:1240px;margin:auto}
 
-/* The room */
-.room{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--wall)}
-.cone{position:absolute;left:50%;top:0;width:0;height:0;z-index:1;opacity:var(--on,1);transform:translate(var(--bx,0px),var(--by,0px)) rotate(var(--ang,0deg))}
-.cone::before{content:"";position:absolute;left:-90vmax;top:-18px;width:180vmax;height:100vmax;background:conic-gradient(from 90deg at 50% 0,rgba(255,227,173,0) 22deg,rgba(255,227,173,.3) 62deg,rgba(255,227,173,.46) 90deg,rgba(255,227,173,.3) 118deg,rgba(255,227,173,0) 158deg);-webkit-mask:radial-gradient(circle at 50% 0,#000,transparent 62%);mask:radial-gradient(circle at 50% 0,#000,transparent 62%)}
-.words{position:absolute;inset:auto 0 0;top:43%;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px 16px}
-h1{margin:0;font:900 min(20vw,38svh)/.8 var(--big);isolation:isolate;letter-spacing:-.01em}
-h1 span{display:inline-block}h1 i{display:inline-block;position:relative;font-style:normal}
-h1 i::after{content:attr(data-c);position:absolute;left:0;top:0;z-index:-1;color:#102a30;opacity:calc(var(--on,1)*.8);transform:translate(var(--sx,0px),var(--sy,0px))}
-.tag{margin:clamp(14px,3.4svh,34px) 0 14px;font-size:clamp(17px,1.7vw,21px);line-height:1.35;max-width:44ch;text-wrap:balance}
-.tag b{display:block;font-weight:600;color:var(--light)}
-.pre .tag,.pre .calls{opacity:0;translate:0 22px}
-.tag,.calls{transition:opacity .6s var(--soft),translate .6s var(--soft)}.calls{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:center;align-items:center;transition-delay:.08s}
-.shade{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:var(--dim,.8);background:radial-gradient(ellipse var(--rx,90vmax) var(--ry,72vmax) at var(--lx,50%) var(--ly,60%),transparent 0,rgba(4,9,11,.12) 40%,rgba(4,9,11,.72) 78%,rgba(4,9,11,.95) 100%)}
-.black{position:absolute;inset:0;z-index:4;background:var(--night);pointer-events:none;opacity:var(--blk,0)}
-.lamp{position:absolute;left:50%;top:0;z-index:5;width:0;height:0;transform:translateY(var(--dip,0px)) rotate(var(--ang,0deg));--wire:15svh}
-.wire{position:absolute;left:-1.5px;top:-160px;width:3px;height:calc(var(--wire) + 162px);background:#0c1a1e}
-.lamp svg{position:absolute;left:calc(var(--w)/-2);top:var(--wire);width:var(--w);--w:clamp(170px,22vw,270px);overflow:visible;display:block}
-.glow{opacity:var(--on,1)}.unlit{opacity:calc(1 - var(--on,1)*.999)}
-.cord{position:absolute;left:0;top:calc(var(--wire) + clamp(170px,22vw,270px)*.47);width:0;height:0}
-.cord b{position:absolute;left:-1px;top:0;width:2px;height:54px;background:var(--cord);transform-origin:top;transform:scaleY(calc(1 + var(--pull,0)/54))}
-.knob{position:absolute;left:-32px;top:26px;width:64px;height:64px;padding:0;border:0;background:none;cursor:grab;touch-action:none;transform:translateY(calc(var(--pull,0)*1px));-webkit-tap-highlight-color:transparent}
-.knob:active{cursor:grabbing}
-.knob::before{content:"";position:absolute;left:24px;top:24px;width:16px;height:24px;border-radius:7px 7px 9px 9px;background:var(--red);box-shadow:inset -4px -3px 0 rgba(0,0,0,.25)}
+/* The switchboard */
+.sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.board{position:relative;min-height:100svh;overflow:hidden;background:#11282e;display:flex;flex-direction:column;padding:clamp(10px,2.4svh,26px) max(3vw,16px) 0;isolation:isolate;user-select:none}
+.bulbs{display:block;width:100%;height:clamp(150px,100svh - 462px,480px)}
+.ask{display:flex;align-items:center;justify-content:space-between;gap:12px 32px;margin:clamp(8px,2svh,22px) 0;}
+.tag{margin:0;font-size:clamp(17px,1.5vw,21px);line-height:1.35;min-height:2.7em;max-width:62ch}.tag b{display:block;font-weight:600;color:var(--light)}.tag b span{font-weight:400;color:var(--mute);margin-inline-start:12px}
+.calls{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.calls .chip{min-height:52px;padding-inline:18px}
+.panel{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;background:#1b3d45;border-radius:10px;padding:14px 22px 16px;box-shadow:inset 0 1px 0 #3a656e;--j:clamp(29px,4.4svh,42px)}
+.lines{display:grid;grid-template-columns:repeat(10,minmax(0,1fr))}
+.col{display:grid;justify-items:center;gap:2px;grid-auto-rows:var(--j)}.col+.col{border-inline-start:1px solid #274f58}
+.cat{height:48px;padding:0 2px;border:0;background:none;cursor:pointer;font-weight:600;font-size:16px;line-height:1.2;color:var(--bone)}.cat small{display:block;font-weight:400;font-size:14px;color:var(--mute)}.cat:hover{color:var(--light)}
+.col{grid-template-rows:52px}
+.lv3{display:grid;grid-template-rows:repeat(3,calc(var(--j)*2 + 2px));gap:2px;padding-top:54px;font-size:14px;color:var(--mute)}.lv3 span{align-self:center}
+.jack{position:relative;width:min(100%,64px);height:100%;padding:0;border:0;background:none;cursor:pointer}
+.jack i{position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#4a767f,#24474f 45%,#17333a);box-shadow:0 0 0 3px #102a30;transition:box-shadow .35s var(--soft),transform .5s var(--spring)}
+.jack.on i{background:radial-gradient(circle at 42% 36%,#fff6dc,#ffdf9c 48%,#eeb45c);box-shadow:0 0 0 3px #102a30,0 0 20px 6px rgba(255,200,110,.5)}.jack.half i{background:radial-gradient(circle at 42% 36%,#d9c08a,#97804f 60%,#6d5c38)}
+.jack.ring i{background:radial-gradient(circle at 42% 36%,#ffb3a3,#ff5a41 50%,#cf402c);animation:ring 2s ease-in-out infinite}
+.jack:hover i{box-shadow:0 0 0 3px var(--light),0 0 24px 8px rgba(255,205,120,.4);transform:scale(1.16)}.jack:active i{transform:scale(.94)}
+@keyframes ring{0%,100%{box-shadow:0 0 0 3px #102a30,0 0 6px 1px rgba(255,90,65,.35)}50%{box-shadow:0 0 0 3px #102a30,0 0 24px 9px rgba(255,90,65,.75)}}
+.press{margin:0;padding:14px 4px 18px;font-size:16px;color:var(--mute)}
+/* The page opens in full dark. Light starts at the sign and falls down the page. */
+@property --fall{syntax:'<percentage>';inherits:false;initial-value:-70%}
+.board::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(4,9,11,0) var(--fall),#04090b calc(var(--fall) + 70%))}.bulbs{position:relative;z-index:3}
+.board.day::after{display:none}
+.dawn::after{animation:dawn 4.2s .3s cubic-bezier(.45,.05,.35,1) both}@keyframes dawn{0%{--fall:-70%;opacity:1}75%{opacity:1}100%{--fall:100%;opacity:0}}
 
 /* The street */
 .street{background:#11262c;padding:clamp(48px,7vw,92px) max(4vw,16px) 60px}
 h2{font:900 clamp(42px,6vw,80px)/.9 var(--big);margin:0 0 12px;text-wrap:balance}h2:focus{outline:none}
 .street>.in>p{max-width:58ch;margin:0 0 30px;color:var(--mute)}
-.row10{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:10px 4px 0;margin:0 -4px;border-bottom:6px solid #0a171b;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-.house{flex:1 0 92px;scroll-snap-align:start;padding:0;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end}
-.house:focus-visible{outline-offset:-3px}
-.house svg{display:block;width:100%;height:auto;overflow:visible;transition:transform .6s var(--soft);transform-origin:bottom}
-.house:hover svg{transform:scaleY(1.03)}
-.house .w{fill:#0c1b20;transition:fill .6s}.house .w.on{fill:var(--light)}.house .w.half{fill:#a88f5c}
-.house .door{fill:#0c1b20;transition:fill .4s}.house[aria-pressed=true] .door{fill:var(--light)}
-.house[aria-pressed=true] .wall{fill:#3f717b}.wall{fill:#2c525b;transition:fill .4s}.trim{fill:#1b3a42}.hot{fill:var(--red)}
-.names{display:flex;gap:10px;margin-bottom:26px}
-.house span{order:-1;font-weight:600;font-size:16px;line-height:1.2;padding:4px 0 12px;text-align:center;color:var(--mute)}.house[aria-pressed=true] span{color:var(--light)}
-.house small{display:block;font-weight:400;font-size:14px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 14px}.tools input{flex:1 1 200px;max-width:340px}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:0 40px;list-style:none;padding:0;margin:0}
 .list a{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:72px;padding:10px 6px;border-bottom:1px solid #2d4a52;text-decoration:none;transition:background .3s,padding .5s var(--soft)}
@@ -83,30 +74,28 @@ h2{font:900 clamp(42px,6vw,80px)/.9 var(--big);margin:0 0 12px;text-wrap:balance
 .none{padding:26px 6px}
 .foot{margin:44px 0 0;font-size:15px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between}
 
-/* A case */
-.desk{position:relative;min-height:100svh;padding:14px max(3vw,16px) 70px;isolation:isolate}
-.desk::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 80% 900px at 50% -80px,rgba(255,227,173,.34),transparent 72%);opacity:0;transition:opacity 1.8s var(--soft)}.won::before{opacity:1}
-.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 24px;align-items:start;margin-bottom:10px}
-.head h2{font-size:clamp(38px,4.6vw,62px);margin:2px 0 6px}
-.head p{margin:0;max-width:78ch}.head .says{color:var(--mute)}
-.app{display:grid;grid-template-columns:128px minmax(0,1fr);gap:24px;align-items:start}
-.path{position:sticky;top:20px;display:grid;gap:4px;padding-inline-start:26px}
-.path::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:2px;background:var(--cord);opacity:.5}
-.pull{position:absolute;left:0;top:0;width:16px;height:26px;border-radius:7px 7px 9px 9px;background:var(--red);box-shadow:inset -4px -3px 0 rgba(0,0,0,.25);transform:translateY(var(--at,18px));transition:transform .8s var(--spring)}
-.path button{border:0;background:none;text-align:start;padding:6px 0;min-height:56px;cursor:pointer;font:900 36px/1 var(--big);color:#8fb0b1;transition:color .5s var(--soft),transform .6s var(--soft)}
-.path button:hover{color:#d5e2df}.path [aria-current]{color:var(--light);transform:translateX(5px)}
-.strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:10px 0;position:sticky;top:0;background:var(--desk);z-index:6}
-.won .strip{background:none;position:static}
+/* A case: the call, the code and the logs, all on one screen */
+.desk{position:relative;background:var(--desk);isolation:isolate}
+.desk::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 80% 900px at 0 0,rgba(255,227,173,.3),transparent 72%);opacity:0;transition:opacity 1.8s var(--soft)}.won::before{opacity:1}
+.app{display:grid;gap:18px;padding:12px 18px 18px}
+.caller h2{font-size:clamp(34px,2.6vw,46px);margin:0 0 8px}.caller>p{margin:0 0 8px;font-size:16px;line-height:1.42}.caller .says{color:var(--mute)}
+.path{position:relative;display:grid;grid-template-columns:repeat(4,1fr);padding-top:18px;margin:8px 0 0}
+.path::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--cord);opacity:.5}
+.pull{position:absolute;left:0;top:-3px;width:16px;height:26px;border-radius:7px 7px 9px 9px;background:var(--red);box-shadow:inset -4px -3px 0 rgba(0,0,0,.25);transform:translateX(var(--atx,30px));transition:transform .8s var(--spring)}
+.path button{border:0;background:none;padding:10px 0;min-height:48px;cursor:pointer;font:900 27px/1 var(--big);color:#8fb0b1;transition:color .5s var(--soft)}.path button:hover{color:#d5e2df}.path [aria-current]{color:var(--light)}
+.strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 0}
 .sign{min-width:104px;padding:7px 14px;text-align:center;font:900 27px/1 var(--big);background:var(--red);color:#fff;border-radius:3px}.sign.open{background:var(--light);color:var(--ink)}
-.count{font-weight:600}.count span{font-weight:400;color:var(--mute);margin-inline-start:10px}
-.rig{position:relative;padding-inline-end:26px}
+.count{font-weight:600}.count{flex:1;line-height:1.3}.count span{display:block;font-weight:400;color:var(--mute)}
+.rig{position:relative}
 .wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .wires path{fill:none;stroke-linecap:round}.wires .c{stroke:var(--cord);stroke-width:4;transition:stroke .26s}.off .wires .c{stroke:#5d6a5f}
 .wires .p{stroke:#fff3d2;stroke-width:9;stroke-dasharray:.09 2;stroke-dashoffset:.1;filter:drop-shadow(0 0 7px #ffd98f)}.wires .p.bad{stroke:#ff6a4d}
 
 /* The recorder: chart paper, a red pen, and the machine it comes out of */
-.top{display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:20px;position:relative}
-.sheet{position:relative;background:var(--paper);color:var(--ink);height:clamp(230px,100svh - 520px,440px);overflow-y:auto;overscroll-behavior:contain;padding:6px 0;border-radius:3px 3px 0 0;scrollbar-width:thin;scrollbar-color:#8aa09d transparent}
+
+/* The logs: chart paper with a red pen */
+.paper{display:flex;flex-direction:column;position:relative;z-index:1}
+.sheet{position:relative;flex:1;background:var(--paper);color:var(--ink);min-height:0;height:340px;overflow-y:auto;overscroll-behavior:contain;padding:6px 0;border-radius:0 0 4px 4px;scrollbar-width:thin;scrollbar-color:#8aa09d transparent}
 .line{position:relative;display:grid;grid-template-columns:62px 74px 112px minmax(0,1fr);gap:0 10px;padding:3px 14px 3px 0;min-height:26px;font:12.5px/20px var(--mono);font-stretch:75%;overflow-wrap:anywhere}
 .line::before{content:"";position:absolute;left:0;top:0;bottom:0;width:62px;background:linear-gradient(#cfdcd6,#cfdcd6) 12px 0/1px 100% no-repeat,linear-gradient(#cfdcd6,#cfdcd6) 30px 0/1px 100% no-repeat,repeating-linear-gradient(#cf402c 0 4px,transparent 4px 8px) 49px 0/1px 100% no-repeat;border-inline-end:1px solid #cfdcd6}
 .line svg{position:absolute;left:0;top:0;width:62px;height:100%}.line svg path{fill:none;stroke:var(--red);stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
@@ -115,10 +104,10 @@ h2{font:900 clamp(42px,6vw,80px)/.9 var(--big);margin:0 0 12px;text-wrap:balance
 .line p{margin:0}.line p u{text-decoration:none;border-bottom:1px dashed currentColor;cursor:pointer}.line p u:hover{background:#ffd98f;color:var(--ink)}
 .line.f:hover{box-shadow:inset 0 0 0 1px #8aa09d}.line.cur{box-shadow:inset 0 0 0 2px var(--red)}
 .sheet:focus-visible{outline-offset:2px}
-.machine{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:9px 12px 9px 74px;background:var(--deep);border-radius:0 0 4px 4px;box-shadow:inset 0 5px 0 #081418}
+.machine{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:9px 12px 9px 74px;background:var(--deep);border-radius:4px 4px 0 0}
 .machine .field{flex:1 1 130px;max-width:230px}
 .machine .chip{padding:6px 11px}
-.pen{position:absolute;left:0;top:-5px;width:12px;height:22px;background:var(--red);clip-path:polygon(50% 0,100% 45%,100% 100%,0 100%,0 45%);transform:translateX(var(--pen,6px));transition:transform .25s var(--soft)}
+.pen{position:absolute;left:0;bottom:-4px;width:12px;height:22px;background:var(--red);z-index:2;clip-path:polygon(50% 100%,100% 55%,100% 0,0 0,0 55%);transform:translateX(var(--pen,6px));transition:transform .25s var(--soft)}
 .mlabel{font-size:15px;color:var(--mute);margin-inline-start:auto}
 .note{display:flex;flex-direction:column;gap:8px;grid-row:span 2}
 .note label{font-weight:600}
@@ -126,121 +115,102 @@ h2{font:900 clamp(42px,6vw,80px)/.9 var(--big);margin:0 0 12px;text-wrap:balance
 .note ol{margin:0;padding:0 0 0 20px;font-size:16px;line-height:1.4}.note li{margin-bottom:5px}
 
 /* Three scripts on one slab */
-.slab{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--deep);border-radius:4px;margin-top:22px;transition:grid-template-columns .42s var(--soft)}
-.slab[data-w="0"]{grid-template-columns:2.15fr 1fr 1fr}.slab[data-w="1"]{grid-template-columns:1fr 2.15fr 1fr}.slab[data-w="2"]{grid-template-columns:1fr 1fr 2.15fr}
+.slab{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--deep);border-radius:4px;transition:grid-template-columns .42s var(--soft)}
+.slab[data-w="0"]{grid-template-columns:1.7fr 1fr 1fr}.slab[data-w="1"]{grid-template-columns:1fr 1.7fr 1fr}.slab[data-w="2"]{grid-template-columns:1fr 1fr 1.7fr}
 .bay{position:relative;display:flex;flex-direction:column}.bay+.bay{border-inline-start:1px solid #34525a}
 .bay header{display:flex;justify-content:space-between;gap:10px;padding:10px 14px 6px;font-weight:600;white-space:nowrap}.bay header em{font-style:normal;font-weight:400;font-size:15px;color:var(--mute)}.bay.loose header em{color:var(--light)}
 .bay.on header{color:var(--light)}
-.code{display:grid;grid-template-columns:auto minmax(0,1fr);height:clamp(250px,36svh,430px);overflow:auto;overscroll-behavior:contain;font:13px/21px var(--mono);font-stretch:75%;scrollbar-width:thin;scrollbar-color:var(--line) transparent;margin-bottom:12px}
-.nums{padding:4px 8px 12px 14px;text-align:end;color:#7d989b;white-space:pre;user-select:none;position:sticky;left:0;background:var(--deep);z-index:1}
-.fit{position:relative;min-width:100%;width:max-content;min-height:100%}
-.fit pre,.fit textarea{margin:0;padding:4px 18px 12px 6px;font:inherit;font-stretch:inherit;white-space:pre;tab-size:2;letter-spacing:0}
-.fit pre{color:#dfe9e6}
-.fit textarea{position:absolute;inset:0;width:100%;height:100%;border:0;resize:none;overflow:hidden;background:none;color:transparent;caret-color:var(--light);-webkit-text-fill-color:transparent;outline:none}
+.code{height:300px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;font:13px/21px var(--mono);font-stretch:75%;scrollbar-width:none;-webkit-mask:linear-gradient(#000 calc(100% - 26px),transparent);mask:linear-gradient(#000 calc(100% - 26px),transparent)}.code::-webkit-scrollbar{display:none}
+.fit{position:relative;min-height:100%}
+.fit pre,.fit textarea{display:block;width:100%;margin:0;padding:2px 14px 28px 42px;font:inherit;font-stretch:inherit;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;tab-size:2;letter-spacing:0}
+.fit pre{color:#dfe9e6;counter-reset:n}.fit pre div{position:relative;counter-increment:n}.fit pre div::before{content:counter(n);position:absolute;left:-42px;width:30px;text-align:end;color:#7d989b}
+.fit textarea{position:absolute;inset:0;height:100%;border:0;resize:none;overflow:hidden;background:none;color:transparent;caret-color:var(--light);-webkit-text-fill-color:transparent;outline:none}
 .fit textarea::selection{background:rgba(255,227,173,.35)}.bay:focus-within{box-shadow:0 0 0 2px var(--light);z-index:1;border-radius:3px}
 .k{color:#ff9d85}.s{color:#ffe3ad}.c{color:#8fa9aa}.n{color:#9fd9e8}
 .plug{position:absolute;left:50%;bottom:-13px;width:20px;height:16px;margin-left:-10px;background:var(--cord);border-radius:0 0 5px 5px;transition:transform .35s var(--spring);z-index:-1}.plug::before{content:"";position:absolute;left:4px;right:4px;top:-7px;height:7px;border:solid #b9a06a;border-width:0 3px}
 .loose .plug{transform:translateY(13px)}
 .slots,.keys{display:none}
-.under{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 46px;padding-top:84px}
+.under{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px 34px;padding:50px 0 34px}
 #deploy{min-width:240px;min-height:58px;font-size:20px;box-shadow:0 0 0 0 rgba(255,227,173,0);transition:transform .5s var(--soft),background .3s,box-shadow .4s}#deploy.lit{box-shadow:0 0 34px 6px rgba(255,227,173,.5)}
 .under .chip{background:var(--desk);min-height:52px}
-.side{position:absolute;left:0;bottom:4px;display:flex;gap:8px}
-.low{margin:22px 0 0;min-height:3em;font-size:18px;max-width:74ch}.low p,.low:empty{margin:0 0 8px}.reply:empty{margin:0}
-.reply{margin:22px 0 0;font-size:18px;max-width:74ch}.reply p{margin:0 0 10px}.reply h3{font:900 clamp(34px,4vw,50px)/1 var(--big);margin:0 0 10px;color:var(--light)}.reply h3:focus{outline:none}.reply ul{margin:0 0 10px;padding-inline-start:22px}
+#undo{justify-self:start}#restart{justify-self:start}
+.low{position:relative;z-index:2;background:var(--deep);border-inline-start:4px solid var(--light);padding:10px 16px;margin:0 0 12px}.low:empty{display:none!important}.low p{margin:0}.reply:empty{display:none!important}
+.reply{margin:4px 0 18px;font-size:16px;line-height:1.42}.reply p{margin:0 0 10px}.reply h3{font:900 36px/1 var(--big);margin:0 0 10px;color:var(--light)}.reply h3:focus{outline:none}.reply ul{margin:0 0 10px;padding-inline-start:22px}
 .reply .do{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 details{margin-top:20px;max-width:74ch}summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:600}details li{font:14px/1.7 var(--mono);font-stretch:75%;overflow-wrap:anywhere}
 
-@media(max-width:1000px) and (min-width:761px){.top{grid-template-columns:minmax(0,1fr)}.note{grid-row:auto}.app{grid-template-columns:104px minmax(0,1fr);gap:16px}.path button{font-size:29px}.side{position:static;width:100%;justify-content:center}}
-@media(max-width:760px){
-  h1{font-size:min(37vw,21svh);line-height:.93}h1 span{display:block}
-  .words{top:33%}.lamp{--wire:7svh}
-  .head{display:block}.app{display:block}
-  .path{top:0;z-index:7;grid-template-columns:repeat(4,1fr);gap:0;padding:18px 0 2px;margin:0 -4px;background:var(--desk)}
-  .path::before{left:0;right:0;top:9px;bottom:auto;width:auto;height:2px}.pull{top:-3px;transform:translateX(var(--atx,30px))}
-  .path button{font-size:26px;text-align:center;min-height:48px;padding:10px 0}.path [aria-current]{transform:none}
-  .strip{position:static;padding:8px 0 12px;gap:8px 14px}
-  .rig{padding:0}.top{display:block}
-  .sheet{height:50svh}.line{grid-template-columns:44px auto minmax(0,1fr);padding-block:5px;font-size:13px}.line::before,.line svg{width:44px}.line::before{background-position:9px 0,22px 0,36px 0}.line time{grid-column:2}.line p{grid-column:2/-1}.line.WARN{background:linear-gradient(90deg,transparent 44px,#fdebc0 44px)}.line.ERROR{background:linear-gradient(90deg,transparent 44px,#f6d3cb 44px)}
-  .machine{padding-inline-start:12px;padding-top:16px}.mlabel{margin:0;width:100%;order:-1}
-  .note textarea{min-height:130px}.slab,.slab[data-w]{display:block;margin-top:0}
-  .bay{display:none;border:0!important}.bay.on{display:flex}.bay .plug{display:none}
-  .code{height:42svh;font-size:16px;line-height:25px}
-  .keys{display:flex;gap:4px;overflow-x:auto;padding:6px 0}.keys button{flex:1 0 38px;min-height:44px;border:0;border-radius:3px;background:#12292f;font:17px var(--mono);cursor:pointer}
-  .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:relative;z-index:1}.slots button{position:relative;min-height:48px;padding:4px;border:0;border-radius:0 0 4px 4px;background:var(--deep);cursor:pointer;font-size:15px;line-height:1.15;overflow-wrap:anywhere}.slots [aria-pressed=true]{color:var(--ink);background:var(--bone)}.slots small{display:block;font-size:13px}
-  .under{padding-top:56px;gap:12px}#deploy{width:100%}.under .chip{flex:1}.side{position:static;width:100%}
-  .rig>*,.top>*{display:none}
-  [data-step=read] .top,[data-step=read] .paper,[data-step=think] .top,[data-step=think] .note,[data-step=deploy] .top,[data-step=deploy] .paper,[data-step=fix] .slab,[data-step=deploy] .under,[data-step=deploy] .reply,[data-step=deploy] .low,[data-step=fix] .low{display:block}
-  [data-step=fix] .under,[data-step=deploy] .under,[data-step=think] .note{display:flex}[data-step=fix] .slots{display:grid}[data-step=fix] .keys{display:flex}[data-step=fix] .wires{display:block}
-  [data-step=deploy] .under{padding-top:14px}[data-step=deploy] .machine .field,[data-step=deploy] .machine .chip:not(#skip){display:none}[data-step=deploy] .side{display:none}
-  .house{flex-basis:118px}
+
+.tour{position:fixed;left:50%;bottom:22px;z-index:30;translate:-50% 0;display:flex;align-items:center;gap:10px;width:min(820px,100vw - 24px);padding:14px 16px 14px 22px;background:var(--bone);color:var(--ink);border-radius:5px;box-shadow:0 18px 50px rgba(0,0,0,.45)}.tour p{flex:1;margin:0;font-size:18px;line-height:1.35;font-weight:600}.tour .chip{white-space:nowrap}.tour .chip:hover{background:#e2d7c0}
+.ghost{position:fixed;left:0;top:0;z-index:29;width:34px;pointer-events:none;transition:transform .85s cubic-bezier(.5,0,.15,1)}.ghost svg{display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+@media(min-width:1001px) and (min-height:620px){
+  .desk{height:100svh;overflow:clip}.app{height:100%;grid-template-columns:clamp(270px,21vw,350px) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  .path button{font-size:clamp(22px,1.75vw,27px)}
+  .touring .app{height:calc(100% - 100px)}
+  .caller{overflow-y:auto;overscroll-behavior:contain;padding:0 8px 24px 4px;scrollbar-width:none;-webkit-mask:linear-gradient(#000 calc(100% - 24px),transparent);mask:linear-gradient(#000 calc(100% - 24px),transparent)}.caller::-webkit-scrollbar{display:none}
+  .rig{display:grid;grid-template-rows:minmax(0,1.08fr) auto minmax(0,1fr)}.slab{min-height:0;grid-template-rows:minmax(0,1fr)}.bay{min-height:0}.code{height:auto;flex:1;min-height:0}.paper{min-height:0}.sheet{height:auto}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+@media(max-width:760px){
+  .bulbs{height:30svh}.ask{display:block}.calls{margin-top:12px}.calls .go,.calls .chip{flex:1 1 150px;padding-inline:10px}
+  .panel{display:block;padding:10px 12px}.lv3{display:none}.lines{display:block}.col{grid-template-columns:104px repeat(6,minmax(0,1fr));grid-template-rows:44px;grid-auto-rows:44px;gap:0}.col+.col{border:0;border-top:1px solid #274f58}.cat{justify-self:start;text-align:start}  .jack i{width:20px;height:20px;margin:-10px}
+  .app{display:block;padding:8px 14px 90px}.path{position:sticky;top:0;z-index:7;margin:0 -4px;padding-top:18px;background:var(--desk)}.path button{font-size:26px}
+  .strip{padding:8px 0 12px;gap:8px 14px}.sheet{height:50svh}.line{grid-template-columns:44px auto minmax(0,1fr);padding-block:5px;font-size:13px}.line::before,.line svg{width:44px}.line::before{background-position:9px 0,22px 0,36px 0}.line time{grid-column:2}.line p{grid-column:2/-1}.line.WARN{background:linear-gradient(90deg,transparent 44px,#fdebc0 44px)}.line.ERROR{background:linear-gradient(90deg,transparent 44px,#f6d3cb 44px)}
+  .machine{padding-inline-start:12px;padding-bottom:16px}.mlabel{margin:0;width:100%}.note textarea{min-height:130px}
+  .slab,.slab[data-w]{display:block}.bay{display:none;border:0!important}.bay.on{display:flex}.bay .plug{display:none}.code{height:42svh;font-size:16px;line-height:25px}
+  .keys{display:flex;gap:4px;overflow-x:auto;padding:6px 0;scrollbar-width:none}.keys button{flex:1 0 38px;min-height:44px;border:0;border-radius:3px;background:#12292f;font:17px var(--mono);cursor:pointer}
+  .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:relative;z-index:1}.slots button{position:relative;min-height:48px;padding:4px;border:0;border-radius:0 0 4px 4px;background:var(--deep);cursor:pointer;font-size:15px;line-height:1.15;overflow-wrap:anywhere}.slots [aria-pressed=true]{color:var(--ink);background:var(--bone)}.slots small{display:block;font-size:13px}
+  .under{grid-template-columns:1fr 1fr;padding:52px 0 0}#deploy{grid-column:1/-1;grid-row:1;width:100%}
+  .rig>*,.rig>.slab[data-w],.app .note,.app .reply{display:none}
+  [data-step=read] .paper,[data-step=deploy] .paper,[data-step=think] .note{display:flex!important}[data-step=deploy] .reply,[data-step=deploy] .low,[data-step=fix] .low,[data-step=fix] .slab,[data-step=fix] .wires,[data-step=fix] .keys{display:block!important}[data-step=fix] .keys{display:flex!important}
+  [data-step=fix] .under,[data-step=deploy] .under,[data-step=fix] .slots{display:grid!important}[data-step=deploy] .under{padding:0 0 12px}[data-step=deploy] .machine .field,[data-step=deploy] .machine .chip:not(#skip){display:none}
+  .tour{flex-wrap:wrap;bottom:8px;padding:12px 14px}.tour p{flex:1 0 100%;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.board::after{display:none}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}}
 </style>
 </head>
 <body>
 <main>
 <div id="home">
-<section class="room" id="room">
-  <div class="cone"></div>
-  <div class="words" id="words">
-    <h1 id="title" aria-label="Night Shift"></h1>
-    <p class="tag" id="tag">A detective game for developers.</p>
-    <div class="calls"><button class="go" id="call">Answer the call</button><button class="text" id="see">See all cases</button></div>
-  </div>
-  <div class="shade"></div><div class="black"></div>
-  <div class="lamp">
-    <div class="wire"></div>
-    <svg viewBox="0 0 240 130" aria-hidden="true">
-      <defs>
-        <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#e65a41"/><stop offset=".45" stop-color="#cf402c"/><stop offset="1" stop-color="#7d2117"/></linearGradient>
-        <radialGradient id="g2"><stop offset="0" stop-color="#fff8e4"/><stop offset=".35" stop-color="#ffe3ad" stop-opacity=".75"/><stop offset="1" stop-color="#ffe3ad" stop-opacity="0"/></radialGradient>
-      </defs>
-      <g class="glow"><circle cx="120" cy="104" r="78" fill="url(#g2)"/></g>
-      <circle cx="120" cy="100" r="17" fill="#33464a"/><circle class="glow" cx="120" cy="100" r="17" fill="#fffdf4"/>
-      <path d="M104 0h32v16c0 5 4 8 9 11 45 22 82 40 91 73H4c9-33 46-51 91-73 5-3 9-6 9-11z" fill="url(#g1)"/>
-      <path class="unlit" d="M104 0h32v16c0 5 4 8 9 11 45 22 82 40 91 73H4c9-33 46-51 91-73 5-3 9-6 9-11z" fill="#101f24"/>
-      <path class="glow" d="M4 100h232" stroke="#ffe9bf" stroke-width="4"/>
-    </svg>
-    <div class="cord"><b></b><button class="knob" id="knob" aria-label="Turn off the lamp"></button></div>
-  </div>
+<section class="board" id="board">
+  <h1 class="sr">Midnight Call, a detective game for developers</h1>
+  <canvas class="bulbs" id="bulbs" aria-hidden="true"></canvas>
+  <div class="ask"><p class="tag" id="tag" aria-live="polite"></p><div class="calls"><button class="go" id="call">Answer the call</button><button class="chip" id="watch">Watch me solve one</button><button class="text" id="see">See all cases</button></div></div>
+  <div class="panel"><div class="lv3" aria-hidden="true"><span>Easy</span><span>Medium</span><span>Hard</span></div><div class="lines" id="houses" role="group" aria-label="Phone lines, one for each case"></div></div>
+  <p class="press">Each bulb is a broken website. Press one to answer it. It stays on when you fix it.</p>
 </section>
 <section class="street" id="street"><div class="in">
-  <h2 id="streetname" tabindex="-1">Who is calling tonight?</h2>
+  <h2 id="streetname" tabindex="-1">Every case</h2>
   <p id="intro"></p>
-  <div class="row10" id="houses" role="group" aria-label="Categories"></div>
   <div class="tools"><input class="field" id="q" type="search" aria-label="Search all cases" placeholder="Search all cases"><button class="chip" data-l="" aria-pressed="true">Every level</button><button class="chip" data-l="easy" aria-pressed="false">Easy</button><button class="chip" data-l="medium" aria-pressed="false">Medium</button><button class="chip" data-l="hard" aria-pressed="false">Hard</button><button class="chip" id="allcats" aria-pressed="false">Every category</button></div>
   <ul class="list" id="list"></ul>
   <p class="none" id="none" hidden>No case matches. Try another word or level.</p>
   <div class="foot"><span>Every company and person here is invented. Your code and progress stay in this browser.</span><button class="text" id="clear">Clear my progress</button></div>
 </div></section>
 </div>
-<section class="desk" id="desk" hidden><div class="in">
-  <div class="head"><div><button class="text" id="back">Back to the street</button><h2 id="ctitle" tabindex="-1"></h2><p id="symptom"></p><p class="says" id="says"></p></div></div>
-  <div class="app" id="app" data-step="read">
+<section class="desk" id="desk" hidden><div class="app" id="app" data-step="read">
+  <div class="caller" id="caller">
+    <button class="text" id="back">Back to the board</button>
+    <h2 id="ctitle" tabindex="-1"></h2><p id="symptom"></p><p class="says" id="says"></p>
     <nav class="path" id="path" aria-label="Steps"><span class="pull" aria-hidden="true"></span><button data-s="read">Read</button><button data-s="think">Think</button><button data-s="fix">Fix</button><button data-s="deploy">Deploy</button></nav>
-    <div>
-      <div class="strip"><div class="sign" id="sign">Closed</div><div class="count" id="count"></div></div>
-      <div class="rig" id="rig">
-        <svg class="wires" id="wires" aria-hidden="true"></svg>
-        <div class="top">
-          <div class="paper">
-            <div class="sheet" id="sheet" tabindex="0" role="listbox" aria-label="Logs. Up and down move, Enter opens the file, F follows the number in the line."></div>
-            <div class="machine" id="machine"><span class="pen" aria-hidden="true"></span><input class="field" id="find" type="search" aria-label="Search the logs" placeholder="Search the logs"><button class="chip lv" data-v="" aria-pressed="true">All</button><button class="chip lv" data-v="WARN" aria-pressed="false">Warnings</button><button class="chip lv" data-v="ERROR" aria-pressed="false">Errors</button><button class="chip" id="skip" hidden>Skip</button><span class="mlabel" id="mlabel"></span></div>
-          </div>
-          <div class="note" id="note"><label for="theory">What do you think is broken?</label><textarea id="theory" placeholder="I think it breaks because..."></textarea><ol id="hints" aria-live="polite"></ol><button class="chip" id="hint">Give me a hint</button></div>
-        </div>
-        <div class="reply" id="reply" aria-live="polite"></div>
-        <div class="slab" id="slab"></div>
-        <div class="keys" id="keys" aria-label="Symbols"></div>
-        <div class="slots" id="slots" role="group" aria-label="Files"></div>
-        <div class="under"><div class="side"><button class="chip" id="undo">Undo my changes</button></div><button class="go" id="deploy">Deploy all three</button><button class="chip" id="restart">Restart server</button></div>
-        <div class="low" id="low" aria-live="polite"></div>
-      </div>
-      <details><summary>What can my code use?</summary><ul id="uses"></ul><p>You can also use log.info(...), log.warn(...), log.error(...) and sleep(ms). Adding your own log lines is a good way to investigate. Ctrl+Enter deploys.</p></details>
+    <div class="strip"><div class="sign" id="sign">Closed</div><div class="count" id="count"></div></div>
+    <div class="reply" id="reply" aria-live="polite"></div>
+    <div class="note" id="note"><label for="theory">What do you think is broken?</label><textarea id="theory" placeholder="I think it breaks because..."></textarea><ol id="hints" aria-live="polite"></ol><button class="chip" id="hint">Give me a hint</button></div>
+    <details><summary>What can my code use?</summary><ul id="uses"></ul><p>You can also use log.info(...), log.warn(...), log.error(...) and sleep(ms). Your own log lines help you investigate. Ctrl+Enter deploys.</p></details>
+  </div>
+  <div class="rig" id="rig">
+    <svg class="wires" id="wires" aria-hidden="true"></svg>
+    <div class="slab" id="slab"></div>
+    <div class="keys" id="keys" aria-label="Symbols"></div>
+    <div class="slots" id="slots" role="group" aria-label="Files"></div>
+    <div class="under"><button class="chip" id="undo">Undo my changes</button><button class="go" id="deploy">Deploy all three</button><button class="chip" id="restart">Restart server</button></div>
+    <div class="low" id="low" aria-live="polite"></div>
+    <div class="paper" id="paper">
+      <div class="machine" id="machine"><span class="pen" aria-hidden="true"></span><input class="field" id="find" type="search" aria-label="Search the logs" placeholder="Search the logs"><button class="chip lv" data-v="" aria-pressed="true">All</button><button class="chip lv" data-v="WARN" aria-pressed="false">Warnings</button><button class="chip lv" data-v="ERROR" aria-pressed="false">Errors</button><button class="chip" id="skip" hidden>Skip</button><span class="mlabel" id="mlabel"></span></div>
+      <div class="sheet" id="sheet" tabindex="0" role="listbox" aria-label="Logs. Up and down move, Enter opens the file, F follows the number in the line."></div>
     </div>
   </div>
-</div></section>
+</div>
+<div class="tour" id="tour" hidden><p id="tourtext" aria-live="polite"></p><button class="chip" id="tournext">Next</button><button class="chip" id="tourstop">Stop demo</button></div><div class="ghost" id="ghost" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#f7efdf" stroke="#14262b" stroke-width="1.5"/></svg></div>
+</section>
 </main>
 <script>{
 const CASES=[
@@ -255,6 +225,7 @@ const CASES=[
 {"id":"cancelled-comes-back","title":"Refunded, but still let in","category":"Tickets","level":"hard","site":"Kite Field Festival","symptom":"Some tickets that were cancelled and paid back work again at the gate.","says":{"who":"Omar, gate staff","text":"A man walked in with a ticket he got a refund for. The scanner showed green. I think the scanner is broken."},"bugName":"Out-of-order events","goal":"gate answers correct","meter":{"label":"Wrong calls at the gate","max":4},"idLike":"T-[0-9]+","start":50400000,"lasts":60000,"tools":["db.find(table, id)","db.update(table, id, change, onlyIf) returns 0 or 1","db.lock(key) returns a function that unlocks"],"files":{"apply.js":{"fn":"apply","code":"async function apply(event) {\n  const { ticket, status, seat, version } = event;\n  const change = { status, seat, version };\n  await db.update(\"tickets\", ticket, change);\n  const now = status + \", seat \" + seat + \", v\" + version;\n  log.info(ticket + \" saved as \" + now);\n}"},"door.js":{"fn":"admit","code":"async function admit(ticket) {\n  const row = await db.find(\"tickets\", ticket);\n\n  if (row.status !== \"valid\") {\n    log.warn(ticket + \" stopped, ticket is \" + row.status);\n    return { in: false };\n  }\n\n  log.info(ticket + \" scanned green, seat \" + row.seat);\n  return { in: true };\n}"},"inbox.js":{"fn":"receive","code":"async function receive(event) {\n  const what = event.type + \" v\" + event.version;\n  log.info(\"got \" + what + \" for \" + event.ticket);\n  await apply(event);\n}"}},"variants":[{"seed":2,"first":501,"seats":20},{"seed":38,"first":724,"seats":60},{"seed":71,"first":186,"seats":40}],"hints":["Take one ticket that got a wrong answer and read every line about it.","Read the version numbers in the order the news arrived.","News can arrive late. Compare its version with the version already saved."],"explain":"News about a ticket can arrive out of order. Each one was saved as it came, so old news overwrote newer news. Skip any event that is not newer than the saved version.","fix":{"apply.js":"async function apply(event) {\n  const { ticket, status, seat, version } = event;\n  const row = await db.find(\"tickets\", ticket);\n  if (version <= row.version) return;\n  const change = { status, seat, version };\n  await db.update(\"tickets\", ticket, change);\n  const now = status + \", seat \" + seat + \", v\" + version;\n  log.info(ticket + \" saved as \" + now);\n}"},"sim":"function sim(kit, app) {\n    const v = kit.variant, mix = list => list.map(x => [kit.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);\n    // Each story lists the news about one ticket in the order it ARRIVES. v1 is the sale itself.\n    const stories = mix([\n      [['seat moved', 2], ['cancelled', 3]],\n      [['cancelled', 3], ['seat moved', 2]],\n      [['cancelled', 2], ['restored', 3]],\n      [['restored', 3], ['cancelled', 2]],\n      [['seat moved', 2]],\n      [['cancelled', 4], ['restored', 3], ['cancelled', 2]],\n      [],\n      [['seat moved', 2], ['seat moved', 2]],\n    ]);\n    const tickets = stories.map((news, i) => {\n      const id = 'T-' + (v.first + i * 3);\n      const seatAt = version => 'B' + (v.seats + i + (version - 1) * 10);\n      const events = news.map(([type, version]) => ({ ticket: id, type, version, status: type === 'cancelled' ? 'cancelled' : 'valid', seat: seatAt(version) }));\n      const newest = events.reduce((a, e) => e.version > a.version ? e : a, { version: 1, status: 'valid', seat: seatAt(1) });\n      return { id, events, newest, first: seatAt(1) };\n    });\n    const db = kit.db({ tables: { tickets: tickets.map(t => ({ id: t.id, status: 'valid', seat: t.first, version: 1 })) } });\n    let wrong = 0;\n    const answer = t => t.a?.value?.in;\n    const truth = t => t.newest.status === 'valid';\n    const rowRight = t => db.rows('tickets').some(r => r.id === t.id && r.status === t.newest.status && r.seat === t.newest.seat && r.version === t.newest.version);\n    return {\n      give: { db },\n      meter: () => wrong,\n      good: () => [tickets.filter(t => answer(t) === truth(t)).length, tickets.length],\n      play() {\n        tickets.forEach((t, i) => t.events.forEach((e, k) => {\n          kit.visit('news ' + t.id, 500 + k * 4000 + i * 450, () => app.receive({ ...e }));\n        }));\n        mix(tickets).forEach((t, i) => {\n          const at = 20000 + i * 1200;\n          t.a = kit.visit('gate ' + t.id, at, () => app.admit(t.id));\n          kit.at(at + 500, () => {\n            if (answer(t) === truth(t)) return;\n            wrong++;\n            kit.say('ERROR', answer(t) ? 'refunds: ' + t.id + ' was paid back, yet came in' : 'help desk: ' + t.id + ' has a good ticket, but is outside');\n          });\n        });\n      },\n      check() {\n        return [\n          { kind: 'safe', name: 'Cancelled tickets stayed out', bad: tickets.filter(t => !truth(t) && answer(t) !== false).map(t => t.id + ' is cancelled and was let in') },\n          { kind: 'works', name: 'Good tickets got in', bad: tickets.filter(t => truth(t) && answer(t) !== true).map(t => t.id + ' is valid and was not let in') },\n          { kind: 'works', name: 'Each ticket shows the newest news', bad: tickets.filter(t => !rowRight(t)).map(t => t.id + ' should be ' + t.newest.status + ', seat ' + t.newest.seat) },\n        ];\n      },\n    };\n  }"},
 {"id":"coupon-leak","title":"The till that stops after lunch","category":"Shops","level":"medium","site":"Copper Fern Plants","symptom":"The shop works fine at first, then after a while nobody can pay at all.","says":{"who":"Lina, shop manager","text":"Payments die around lunch and a restart brings them back. The payment company must be having a bad day."},"bugName":"Connection leak","goal":"orders paid","meter":{"label":"Database connections in use","max":3},"idLike":"\\bP[0-9]{3}\\b","tools":["db.open() returns a connection, at most 3 at once","conn.find(table, id)","conn.insert(table, row)","conn.close()","bank(card, amount)"],"files":{"checkout.js":{"fn":"checkout","code":"async function checkout(order) {\n  log.info(order.id + \" checkout, basket \" + order.amount);\n  let amount = order.amount;\n\n  if (order.code) {\n    amount = await applyCoupon(order.id, order.code, amount);\n  }\n\n  return await pay(order, amount);\n}"},"coupon.js":{"fn":"applyCoupon","code":"async function applyCoupon(orderId, code, amount) {\n  const conn = await db.open();\n  const coupon = await conn.find(\"coupons\", code);\n\n  if (!coupon) {\n    log.warn(orderId + \" coupon \" + code + \" not found\");\n    return amount;\n  }\n\n  log.info(orderId + \" \" + code + \" takes off \" + coupon.off);\n  await conn.close();\n  return amount - coupon.off;\n}"},"payment.js":{"fn":"pay","code":"async function pay(order, amount) {\n  const conn = await db.open();\n  try {\n    await bank(order.card, amount);\n    await conn.insert(\"payments\", { id: order.id, amount });\n    log.info(order.id + \" paid \" + amount);\n    return { ok: true };\n  } finally {\n    await conn.close();\n  }\n}"}},"variants":[{"seed":3,"base":301,"plan":["","GREEN5","SPRNG","","LEAF10","FERN99","","GREEN5","MOSS","","","LEAF10","","GREEN5"]},{"seed":41,"base":520,"plan":["OLDONE","","FREE","LEAF10","","","XMAS","","GREEN5","HELLO","","LEAF10","",""]},{"seed":77,"base":840,"plan":["LEAF10","GREEN5","","NOPE","","OOPS","SALE","","LEAF10","","ZZ1","GREEN5","",""]}],"hints":["The error names the place that ran out, not the place that used up the connections. Watch the number beside each line.","When does the number of connections go up and stay up? Read the line written just then.","Every db.open() needs a close() on every way out of the function, including early returns."],"explain":"An unknown coupon left the function early and never closed its connection. After three of those, the pool was empty and nobody could pay.","fix":{"coupon.js":"async function applyCoupon(orderId, code, amount) {\n  const conn = await db.open();\n  const coupon = await conn.find(\"coupons\", code);\n\n  if (!coupon) {\n    log.warn(orderId + \" coupon \" + code + \" not found\");\n    await conn.close();\n    return amount;\n  }\n\n  log.info(orderId + \" \" + code + \" takes off \" + coupon.off);\n  await conn.close();\n  return amount - coupon.off;\n}"},"sim":"function sim(kit, app) {\n    const { base, plan } = kit.variant, off = { GREEN5: 5, LEAF10: 10 };\n    const orders = plan.map((code, i) => {\n      const id = 'P' + (base + i);\n      return { id, card: 'card-' + id, code, amount: 20 + Math.floor(kit.random() * 60) };\n    });\n    const price = o => o.amount - (off[o.code] || 0);\n    const db = kit.db({ pool: 3, tables: { coupons: Object.keys(off).map(id => ({ id, off: off[id] })), payments: [] } });\n    const money = kit.remote({ work: (a, ledger) => { ledger.push(a); return { ok: true }; } });\n    const bank = { for: () => { const call = money.for(); return (card, amount) => call({ card, amount }); } };\n    const seen = new Map();\n    const taken = o => money.ledger.filter(p => p.card === o.card);\n    const fine = o => seen.get(o.id).value?.ok === true && taken(o).length === 1 && taken(o)[0].amount === price(o);\n    return {\n      give: { db, bank }, meter: () => db.used(),\n      good: () => [orders.filter(fine).length, orders.length],\n      play() { orders.forEach((o, i) => seen.set(o.id, kit.visit(o.id, i * 2000, () => app.checkout({ ...o })))); },\n      check() {\n        const rows = db.rows('payments');\n        return [\n          { kind: 'works', name: 'Every order was paid', bad: orders.filter(o => seen.get(o.id).value?.ok !== true || !taken(o).length).map(o => o.id + ' could not pay') },\n          { kind: 'safe', name: 'Coupons and prices are right', bad: orders.filter(o => taken(o).some(p => p.amount !== price(o))).map(o => o.id + ' was charged ' + taken(o)[0].amount + ', the right price is ' + price(o)) },\n          { kind: 'safe', name: 'Nobody was charged twice', bad: orders.filter(o => taken(o).length > 1).map(o => o.id + ' was charged twice') },\n          { kind: 'works', name: 'Every payment was saved', bad: orders.filter(o => !rows.some(r => r.id === o.id && r.amount === price(o))).map(o => o.id + ' has no correct payment record') },\n          { kind: 'safe', name: 'No connection was left open', bad: db.used() ? [db.used() + ' connections are still in use'] : [] },\n        ];\n      },\n    };\n  }"},
 {"id":"declined-but-sent","title":"Declined, but the money left","category":"Banking","level":"easy","site":"Harbor Coin","symptom":"People get a \"declined\" text, and then see that the money was sent anyway.","says":{"who":"Omar, support agent","text":"The limit check must be switched off. Transfers over the daily limit go straight through."},"bugName":"Missing return","goal":"transfers handled right","meter":{"label":"Accounts over daily limit","max":4},"idLike":"\\b(TX[0-9]+|W[0-9]+)\\b","start":43200000,"lasts":60000,"tools":["db.find(table, id)","db.update(table, id, change, onlyIf) returns 0 or 1","sms(account, text)"],"files":{"limits.js":{"fn":"checkLimit","code":"async function checkLimit(id, account, amount) {\n  const row = await db.find(\"accounts\", account);\n  const total = row.sentToday + amount;\n  const ok = total <= row.limit;\n\n  log.info(id + \" limit check \" + account + \": \" + total +\n    \" of \" + row.limit + (ok ? \" is fine\" : \" is over limit\"));\n  return ok;\n}"},"notify.js":{"fn":"notify","code":"async function notify(id, account, result) {\n  const text = id + \" \" + result;\n  await sms(account, text);\n  log.info(\"text to \" + account + \": \" + text);\n}"},"transfer.js":{"fn":"transfer","code":"async function transfer(id, from, to, amount) {\n  const ok = await checkLimit(id, from, amount);\n\n  if (!ok) {\n    log.warn(id + \" declined\");\n    await notify(id, from, \"declined\");\n  }\n\n  const a = await db.find(\"accounts\", from);\n  const b = await db.find(\"accounts\", to);\n  await db.update(\"accounts\", from, {\n    balance: a.balance - amount,\n    sentToday: a.sentToday + amount,\n  });\n  const more = b.balance + amount;\n  await db.update(\"accounts\", to, { balance: more });\n  log.info(id + \" money moved: \" + amount + \", \" +\n    from + \" to \" + to);\n\n  await notify(id, from, \"sent\");\n  return { ok: true };\n}"}},"variants":[{"seed":5,"base":20,"num":7300,"limit":[100,200,150,80,120],"moves":[[0,1,60],[1,2,50],[0,3,70],[2,4,30],[3,0,90],[1,4,100],[4,2,40]]},{"seed":19,"base":55,"num":2100,"limit":[300,90,110,400,60],"moves":[[1,0,95],[0,2,120],[2,3,70],[0,4,200],[4,1,45],[2,0,55],[3,1,80]]},{"seed":64,"base":81,"num":9600,"limit":[70,250,180,100,210],"moves":[[3,4,40],[0,1,25],[3,2,75],[4,0,210],[2,1,181],[0,3,45],[1,2,130]]}],"hints":["Take one declined transfer and search the log for its id.","The limit check gives an answer. Watch what happens right after a \"no\".","Writing a warning does not stop a function. Something has to leave it."],"explain":"The transfer noticed it was over the limit, warned and sent the text, then simply carried on. Saying no in the log is not the same as stopping.","fix":{"transfer.js":"async function transfer(id, from, to, amount) {\n  const ok = await checkLimit(id, from, amount);\n\n  if (!ok) {\n    log.warn(id + \" declined\");\n    await notify(id, from, \"declined\");\n    return { ok: false };\n  }\n\n  const a = await db.find(\"accounts\", from);\n  const b = await db.find(\"accounts\", to);\n  await db.update(\"accounts\", from, {\n    balance: a.balance - amount,\n    sentToday: a.sentToday + amount,\n  });\n  const more = b.balance + amount;\n  await db.update(\"accounts\", to, { balance: more });\n  log.info(id + \" money moved: \" + amount + \", \" +\n    from + \" to \" + to);\n\n  await notify(id, from, \"sent\");\n  return { ok: true };\n}"},"sim":"function sim(kit, app) {\n    const v = kit.variant, ids = v.limit.map((_, i) => 'W' + (v.base + i));\n    const db = kit.db({ tables: { accounts: ids.map((id, i) => ({ id, balance: 500, sentToday: 0, limit: v.limit[i] })) } });\n    const phone = kit.remote({ work: (a, ledger) => { ledger.push(a); return { ok: true }; } });\n    const send = phone.for();\n    const moves = v.moves.map(([f, t, amount], i) => ({ id: 'TX' + (v.num + i * 7), from: ids[f], to: ids[t], amount }));\n    // What should happen, worked out from the requests alone.\n    const right = () => { const used = {}, bal = Object.fromEntries(ids.map(id => [id, 500])); for (const m of moves) { m.should = (used[m.from] || 0) + m.amount <= v.limit[ids.indexOf(m.from)]; if (m.should) { used[m.from] = (used[m.from] || 0) + m.amount; bal[m.from] -= m.amount; bal[m.to] += m.amount; } } return { bal, used }; };\n    const texts = m => phone.ledger.filter(s => s.text.startsWith(m.id + ' '));\n    const clean = m => texts(m).length === 1 && texts(m)[0].account === m.from && texts(m)[0].text === m.id + (m.should ? ' sent' : ' declined');\n    return {\n      give: { db, sms: (account, text) => send({ account, text }) },\n      meter: () => db.rows('accounts').filter(a => a.sentToday > a.limit).length,\n      good: () => { right(); return [moves.filter(m => m.a?.value?.ok === m.should && clean(m)).length, moves.length]; },\n      play() {\n        moves.forEach((m, i) => { m.a = kit.visit(m.id, i * 1500, () => app.transfer(m.id, m.from, m.to, m.amount)); });\n        kit.at(20000, () => { right(); for (const m of moves) if (!m.should && texts(m).some(s => s.text === m.id + ' declined') && m.a.value?.ok !== false) kit.say('ERROR', m.from + ' calls support: got \"' + m.id + ' declined\", but the money is gone'); });\n      },\n      check() {\n        const want = right(), rows = db.rows('accounts');\n        return [\n          { kind: 'safe', name: 'No money moved on a declined transfer', bad: rows.filter(a => a.balance !== want.bal[a.id]).map(a => a.id + ' has ' + a.balance + ', it should have ' + want.bal[a.id]) },\n          { kind: 'safe', name: 'Nobody went over the daily limit', bad: rows.filter(a => a.sentToday > a.limit).map(a => a.id + ' sent ' + a.sentToday + ', the limit is ' + a.limit) },\n          { kind: 'works', name: 'Daily totals are counted', bad: rows.filter(a => a.sentToday !== (want.used[a.id] || 0)).map(a => a.id + ' has a wrong total for today') },\n          { kind: 'works', name: 'Each transfer was answered truthfully', bad: moves.filter(m => m.a.value?.ok !== m.should).map(m => m.id + (m.should ? ' should have gone through' : ' should have been refused')) },\n          { kind: 'works', name: 'One true text message per transfer', bad: moves.filter(m => !clean(m)).map(m => m.id + ' got ' + texts(m).length + ' messages, or a wrong one') },\n        ];\n      },\n    };\n  }"},
+{"id":"demo-cakes","title":"Three cakes for the price of one","category":"Food","level":"easy","site":"Clover Cake Room","symptom":"People who order several cakes pay for only one.","says":{"who":"Mira, baker","text":"We were busy all day, but the money is far too low."},"bugName":"Missing multiplication","goal":"orders charged correctly","meter":{"label":"Wrong charges","max":6},"idLike":"\\bK[0-9]+\\b","tools":["db.find(table, id)","db.insert(table, row)","card(orderId, amount)"],"files":{"order.js":{"fn":"order","code":"async function order(id) {\n  const o = await db.find(\"orders\", id);\n  log.info(id + \" wants \" + o.qty + \" cakes\");\n\n  const total = await priceOf(o.cake, o.qty);\n  await pay(id, total);\n  return { ok: true };\n}"},"pay.js":{"fn":"pay","code":"async function pay(id, total) {\n  await card(id, total);\n  await db.insert(\"payments\", { id, amount: total });\n  log.info(id + \" charged \" + total);\n}"},"price.js":{"fn":"priceOf","code":"async function priceOf(name, qty) {\n  const cake = await db.find(\"cakes\", name);\n  const sum = cake.price;\n  log.info(qty + \" x \" + name + \" = \" + sum);\n  return sum;\n}"}},"variants":[{"seed":3,"base":11,"shift":0},{"seed":14,"base":40,"shift":2},{"seed":31,"base":72,"shift":3}],"hints":["Compare how many cakes K11 wanted with what it was charged.","Orders for one cake are correct. What do the others have in common?","priceOf receives qty. Does it use it?"],"explain":"The price was right for one cake, but the number of cakes was never used. Multiplying by qty gives the real total.","fix":{"price.js":"async function priceOf(name, qty) {\n  const cake = await db.find(\"cakes\", name);\n  const sum = cake.price * qty;\n  log.info(qty + \" x \" + name + \" = \" + sum);\n  return sum;\n}"},"sim":"function sim(kit, app) {\n    const { base, shift } = kit.variant, cakes = [{ id: 'lemon', price: 12 }, { id: 'honey', price: 15 }, { id: 'plum', price: 9 }], qty = [3, 1, 4, 2, 1, 5];\n    const orders = qty.map((_, i) => ({ id: 'K' + (base + i), cake: cakes[(i + shift) % 3].id, qty: qty[(i + shift) % 6] }));\n    const right = o => cakes.find(c => c.id === o.cake).price * o.qty;\n    const db = kit.db({ tables: { orders, cakes, payments: [] } }), card = kit.remote({ work: (a, ledger) => { ledger.push(a); return { ok: true }; } }), call = card.for;\n    card.for = () => { const c = call(); return (id, amount) => c({ id, amount }); };\n    const paid = o => card.ledger.filter(p => p.id === o.id), fine = o => paid(o).length === 1 && Number(paid(o)[0].amount) === right(o);\n    return {\n      give: { db, card }, meter: () => orders.filter(o => paid(o).length && !fine(o)).length,\n      good: () => [orders.filter(fine).length, orders.length],\n      play() { orders.forEach((o, i) => kit.visit('guest-' + o.id, i * 1500, () => app.order(o.id))); kit.at(12000, () => { for (const o of orders) if (!fine(o)) kit.say('ERROR', o.id + ' paid the wrong amount for ' + o.qty + ' cakes'); }); },\n      check() {\n        return [\n          { kind: 'works', name: 'Every order was paid', bad: orders.filter(o => !paid(o).length).map(o => o.id + ' was not paid') },\n          { kind: 'safe', name: 'Every order was charged the right price', bad: orders.filter(o => paid(o).length && !fine(o)).map(o => o.id + ' was charged ' + paid(o)[0].amount + ', the right price is ' + right(o)) },\n          { kind: 'works', name: 'Every payment was saved', bad: orders.filter(o => !db.rows('payments').some(p => p.id === o.id && Number(p.amount) === right(o))).map(o => o.id + ' has no correct payment record') },\n        ];\n      },\n    };\n  }"},
 {"id":"driver-undefined","title":"Your driver is undefined","category":"Food","level":"medium","site":"Parcel Spoon","symptom":"The tracking page sometimes shows no driver name for a fresh order.","says":{"who":"Leo, support agent","text":"Callers read \"driver undefined\" to me. When they look again later, a name is there."},"bugName":"Missing await in forEach","goal":"tracking pages correct","meter":{"label":"Pages shown with no driver","max":12},"idLike":"order [0-9]+","start":70200000,"lasts":60000,"tools":["db.find(table, id)","db.all(table, where)","db.update(table, id, change, onlyIf) returns 0 or 1","db.insert(table, row)"],"files":{"assign.js":{"fn":"assignDrivers","code":"async function assignDrivers(ids) {\n  const free = await db.all(\"drivers\", { job: null });\n\n  ids.forEach(async (id, i) => {\n    const driver = free[i];\n    await db.update(\"drivers\", driver.id, { job: id });\n    await db.update(\"orders\", id, { driver: driver.name });\n    log.info(\"order \" + id + \" gets driver \" + driver.name);\n  });\n\n  log.info(\"assigning finished for \" + ids.length + \" orders\");\n}"},"order.js":{"fn":"sendBatch","code":"async function sendBatch(ids) {\n  log.info(\"new batch: order \" + ids.join(\", order \"));\n  await assignDrivers(ids);\n  await Promise.all(ids.map((id) => showTracking(id)));\n}"},"track.js":{"fn":"showTracking","code":"async function showTracking(id) {\n  const order = await db.find(\"orders\", id);\n  const text = \"driver \" + order.driver + \" is on the way\";\n  await db.insert(\"pages\", {\n    id: id + \"@\" + Date.now(), order: id, text: text,\n  });\n\n  if (order.driver) {\n    log.info(\"order \" + id + \" page: \" + text);\n  } else {\n    log.error(\"order \" + id + \" page: \" + text);\n  }\n}"}},"variants":[{"seed":8,"first":31,"sizes":[3,2,3,2]},{"seed":25,"first":614,"sizes":[2,4,2,3]},{"seed":92,"first":180,"sizes":[4,3,2,2]}],"hints":["Find one bad page. Which lines about that order come before it, and which come after?","\"assigning finished\" should be the last thing assigning says. Is it?","forEach starts the work for each item and does not wait for any of it. Other loops can wait."],"explain":"forEach ignores what an async function returns, so assigning \"finished\" while the drivers were still being saved. The tracking page was built too early and read an order with no driver.","fix":{"assign.js":"async function assignDrivers(ids) {\n  const free = await db.all(\"drivers\", { job: null });\n\n  for (const [i, id] of ids.entries()) {\n    const driver = free[i];\n    await db.update(\"drivers\", driver.id, { job: id });\n    await db.update(\"orders\", id, { driver: driver.name });\n    log.info(\"order \" + id + \" gets driver \" + driver.name);\n  }\n\n  log.info(\"assigning finished for \" + ids.length + \" orders\");\n}"},"sim":"function sim(kit, app) {\n    const { first, sizes } = kit.variant, batches = [];\n    let next = first;\n    for (const size of sizes) batches.push(Array.from({ length: size }, () => next++));\n    const ids = batches.flat();\n    const names = ['Omar', 'Ines', 'Pavel', 'Kira', 'Bruno', 'Selin', 'Marta', 'Yusuf', 'Aiko', 'Dario', 'Freya', 'Niko', 'Hana', 'Theo'];\n    const db = kit.db({ tables: {\n      orders: ids.map(id => ({ id })),\n      drivers: names.map((name, i) => ({ id: i + 1, name, job: null })),\n      pages: [],\n    } });\n    const pages = () => db.rows('pages');\n    const driverOf = id => db.rows('orders').find(o => o.id === id)?.driver;\n    const jobs = id => db.rows('drivers').filter(d => d.job === id).length;\n    const right = p => driverOf(p.order) !== undefined && p.text === 'driver ' + driverOf(p.order) + ' is on the way';\n    return {\n      give: { db }, meter: () => pages().filter(p => p.text.includes('undefined')).length,\n      good: () => [ids.filter(id => pages().some(p => p.order === id) && pages().filter(p => p.order === id).every(right)).length, ids.length],\n      play() {\n        batches.forEach((batch, b) => {\n          kit.visit('batch ' + (b + 1), b * 4000, () => app.sendBatch(batch));\n          // One customer of each batch looks again a moment later.\n          kit.visit('second look ' + (b + 1), b * 4000 + 2000, () => app.showTracking(batch[0]));\n        });\n      },\n      check() {\n        return [\n          { kind: 'works', name: 'Every order got a driver', bad: ids.filter(id => !driverOf(id) || jobs(id) !== 1).map(id => 'order ' + id + ' has no single driver') },\n          { kind: 'works', name: 'Every order had its tracking page', bad: ids.filter(id => !pages().some(p => p.order === id)).map(id => 'order ' + id + ' had no page') },\n          { kind: 'safe', name: 'Every page named the right driver', bad: pages().filter(p => !right(p)).map(p => 'order ' + p.order + ' page said: ' + p.text) },\n        ];\n      },\n    };\n  }"},
 {"id":"evening-visit-moves","title":"The evening visit moved away","category":"Health","level":"medium","site":"Harbor Lane Care","symptom":"Patients with a late evening visit are missing from that day's board.","says":{"who":"Rosa, night desk","text":"They arrive with a confirmation, but my board does not show them. I think some bookings are not saved."},"bugName":"UTC date used as local date","goal":"visits on the right board","meter":{"label":"Patients missing from the board","max":4},"idLike":"V-[0-9]+","tools":["db.insert(table, row)","db.all(table, where)","table \"visits\": { id, name, at, day }","clinic.offsetHours is -3 (clinic time = UTC - 3)","at is the visit time in milliseconds"],"files":{"board.js":{"fn":"showBoard","code":"async function showBoard(day) {\n  const rows = await db.all(\"visits\", { day });\n  const ids = rows.map(row => row.id);\n\n  if (!ids.length) log.warn(\"no visits today (\" + day + \")\");\n  log.info(\"board \" + day + \": \" + ids.join(\", \"));\n  return ids;\n}"},"booking.js":{"fn":"book","code":"async function book(id, name, at) {\n  const day = dayOf(at);\n\n  await db.insert(\"visits\", { id, name, at, day });\n  log.info(\"visit \" + id + \" saved for \" + name);\n}"},"day.js":{"fn":"dayOf","code":"function dayOf(at) {\n  const stamp = new Date(at).toISOString();\n  const day = stamp.slice(0, 10);\n\n  log.info(\"time \" + stamp + \" goes on board \" + day);\n  return day;\n}"}},"variants":[{"seed":2,"first":31,"month":2,"day":10,"list":[["Ana",0,9,30],["Bilal",0,14,0],["Cleo",0,21,30],["Dmitri",1,10,15],["Esme",0,23,20],["Fadi",1,0,20],["Gwen",0,16,45],["Hana",1,20,40]]},{"seed":14,"first":72,"month":5,"day":30,"list":[["Ines",0,23,40],["Jamal",1,8,0],["Kira",0,12,30],["Liam",1,21,5],["Mei",0,20,50],["Nils",1,0,10],["Olga",0,22,0],["Pedro",1,13,0]]},{"seed":41,"first":118,"month":11,"day":31,"list":[["Quinn",1,0,15],["Reem",0,11,0],["Sven",1,23,30],["Tara",0,21,0],["Ugo",1,9,45],["Vida",0,23,50],["Wim",0,18,0],["Yara",1,15,30]]}],"hints":["List the patients who were added by hand. What do their chosen times have in common?","Compare the date on the web form with the date in the next time line.","The stored time is UTC. The board date must be the date on the clinic wall clock."],"explain":"The board day was cut from the UTC time. The clinic is 3 hours behind UTC, so visits from 21:00 already count as tomorrow there.","fix":{"day.js":"function dayOf(at) {\n  const stamp = new Date(at + clinic.offsetHours * 3600000);\n  const day = stamp.toISOString().slice(0, 10);\n\n  log.info(\"time \" + stamp.toISOString() + \" goes on board \" + day);\n  return day;\n}"},"sim":"function sim(kit, app) {\n    const { first, month, day, list } = kit.variant, db = kit.db({ tables: { visits: [] } });\n    const stamp = (d, h, m) => new Date(Date.UTC(2026, month, day + d, h, m));\n    const date = d => stamp(d, 12, 0).toISOString().slice(0, 10);\n    const visits = list.map(([name, d, h, m], i) => ({ id: 'V-' + (first + i), name, d, at: stamp(d, h, m).getTime() + 3 * 3600000, local: date(d) + ' at ' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') }));\n    const boards = [];\n    const listed = v => (boards[v.d]?.value || []).includes(v.id);\n    const elsewhere = v => (boards[1 - v.d]?.value || []).includes(v.id);\n    return {\n      give: { db, clinic: { offsetHours: -3 } }, meter: () => visits.filter(v => boards[v.d]?.value && !listed(v)).length,\n      good: () => [visits.filter(v => listed(v) && !elsewhere(v)).length, visits.length],\n      play() {\n        visits.forEach((v, i) => {\n          kit.at(i * 2000, () => kit.say('INFO', 'web form: ' + v.id + ' ' + v.name + ' picks ' + v.local + ' clinic time'));\n          kit.visit('booking ' + v.id, i * 2000 + 100, () => app.book(v.id, v.name, v.at));\n        });\n        [0, 1].forEach(d => {\n          const t = visits.length * 2000 + 2000 + d * 4000;\n          kit.at(t, () => { boards[d] = kit.visit('board ' + date(d), t, () => app.showBoard(date(d))); });\n          kit.at(t + 2000, () => {\n            for (const v of visits) if (v.d === d && boards[d].value && !listed(v)) kit.say('ERROR', 'night desk: ' + v.id + ' is here for ' + v.local + ' but is not on that board. Added by hand.');\n          });\n        });\n      },\n      check() {\n        return [\n          { kind: 'works', name: 'Each visit is on the board of its day', bad: visits.filter(v => !listed(v)).map(v => v.id + ' is missing on ' + date(v.d)) },\n          { kind: 'safe', name: 'No visit is on the wrong day', bad: visits.filter(elsewhere).map(v => v.id + ' is shown on a wrong day') },\n          { kind: 'safe', name: 'The visit time was not changed', bad: visits.filter(v => !db.rows('visits').some(r => r.id === v.id && r.at === v.at)).map(v => v.id + ' was not saved with its time') },\n        ];\n      },\n    };\n  }"},
 {"id":"every-second-spam","title":"Every second spam gets in","category":"Chat","level":"medium","site":"Harbor Talk","symptom":"Some junk messages are caught, but others with the same words land in the inbox.","says":{"who":"Tomas, club coach","text":"The spammers must be changing their words to sneak past. You need a longer list of bad words."},"bugName":"Stateful global regex","goal":"messages in the right folder","meter":{"label":"Junk in inboxes","max":6},"idLike":"\\bm[0-9]+\\b","tools":["db.insert(table, row)","pattern.test(text)","pattern.lastIndex","text.match(pattern)"],"files":{"deliver.js":{"fn":"deliver","code":"async function deliver(msg) {\n  await db.insert(\"inbox\", msg);\n  log.info(msg.id + \" delivered to \" + msg.to);\n}"},"inbox.js":{"fn":"receive","code":"async function receive(msg) {\n  log.info(msg.id + \" to \" + msg.to + ': \"' + msg.text + '\"');\n\n  if (isSpam(msg.id, msg.text)) {\n    await db.insert(\"junk\", msg);\n    return { folder: \"junk\" };\n  }\n\n  await deliver(msg);\n  return { folder: \"inbox\" };\n}"},"spam.js":{"fn":"isSpam","code":"const junkWords = /free prize|win cash|claim now/g;\n\nfunction isSpam(id, text) {\n  const hit = junkWords.test(text.toLowerCase());\n  log.info(id + \" filter: \" + (hit ? \"blocked\" : \"allowed\"));\n  return hit;\n}"}},"variants":[{"seed":6,"first":301,"people":["Tomas","Bea","Ravi","Nils","Amara"],"junk":["Free prize for you, open today","Last day to claim now your gift"],"script":[-1,0,0,0,-2,0,1,-3,1,1]},{"seed":23,"first":540,"people":["Yara","Piet","Dana","Milo"],"junk":["You can win cash tonight","WIN CASH","Hello friend, your free prize waits"],"script":[2,1,-1,0,0,2,2,-2,1]},{"seed":58,"first":812,"people":["Otto","Sana","Luis","Kira","Ben"],"junk":["claim now","Dear member, please claim now"],"script":[1,0,-3,1,1,0,0,-1]}],"hints":["Find two messages with exactly the same text. Did the spam check agree?","The words did not change. So something inside the check remembers the last message.","A pattern with the g flag remembers where it stopped, and starts from there next time."],"explain":"The pattern had the g flag, so test kept its position after a match. The next check started in the middle of the text and missed the words. The same text could pass one time and fail the next.","fix":{"spam.js":"const junkWords = /free prize|win cash|claim now/;\n\nfunction isSpam(id, text) {\n  const hit = junkWords.test(text.toLowerCase());\n  log.info(id + \" filter: \" + (hit ? \"blocked\" : \"allowed\"));\n  return hit;\n}"},"sim":"function sim(kit, app) {\n    const { first, people, junk, script } = kit.variant;\n    const chat = ['Training moved to 6', 'Can you bring the cones?', 'Thanks, see you there'];\n    const db = kit.db({ tables: { inbox: [], junk: [] } });\n    const sent = [];\n    const has = (table, m) => db.rows(table).some(r => r.id === m.id && r.text === m.text && r.to === m.to);\n    const right = m => has(m.spam ? 'junk' : 'inbox', m) && !has(m.spam ? 'inbox' : 'junk', m);\n    return {\n      give: { db },\n      meter: () => sent.filter(m => m.spam && has('inbox', m)).length,\n      good: () => [sent.filter(right).length, sent.length],\n      play() {\n        script.forEach((n, i) => {\n          const m = { id: 'm' + (first + i), to: people[i % people.length], text: n < 0 ? chat[-n - 1] : junk[n], spam: n >= 0 };\n          sent.push(m);\n          m.a = kit.visit(m.id, i * 800, () => app.receive({ id: m.id, to: m.to, text: m.text }));\n          kit.at(i * 800 + 500, () => { if (m.spam && has('inbox', m)) kit.say('ERROR', m.to + ' reported ' + m.id + ' as junk'); });\n        });\n      },\n      check() {\n        return [\n          { kind: 'safe', name: 'No junk reaches an inbox', bad: sent.filter(m => m.spam && has('inbox', m)).map(m => m.id + ' is junk but reached ' + m.to) },\n          { kind: 'works', name: 'Junk is kept in the junk folder', bad: sent.filter(m => m.spam && !right(m)).map(m => m.id + ' is not in the junk folder') },\n          { kind: 'works', name: 'Normal messages reach the inbox', bad: sent.filter(m => !m.spam && !right(m)).map(m => m.id + ' did not reach ' + m.to) },\n          { kind: 'works', name: 'The app was told the right folder', bad: sent.filter(m => m.a.value?.folder !== (m.spam ? 'junk' : 'inbox')).map(m => m.id + ' got the wrong folder name') },\n        ];\n      },\n    };\n  }"},
@@ -459,96 +430,85 @@ const BROWSER_BOOT = `const send=self.postMessage.bind(self);let lost=()=>{};sel
 // Node itself needs some globals (Buffer, TextDecoder), so here only a short list is removed. The browser removes all but KEEP.
 const NODE_BOOT = `const p=require('node:worker_threads').parentPort;let lost=()=>{};process.on('unhandledRejection',e=>lost(e));return{drop:'process require module exports fetch WebSocket EventSource Worker MessageChannel BroadcastChannel postMessage setTimeout setInterval setImmediate queueMicrotask WebAssembly structuredClone navigator'.split(' '),send:m=>p.postMessage(m),onStart:f=>p.once('message',m=>f(m,c)),onLost:f=>{lost=f}}`;
 
-const $=i=>document.getElementById(i),body=document.body,room=$('room'),R=document.documentElement.style;
+const $=i=>document.getElementById(i),board=$('board');
 const motion=matchMedia('(prefers-reduced-motion:reduce)');let calm=motion.matches;motion.addEventListener('change',e=>calm=e.matches);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-$('title').innerHTML=['Night','Shift'].map(w=>'<span aria-hidden="true">'+[...w].map(c=>'<i data-c="'+c+'">'+c+'</i>').join('')+'</span>').join(' ');
-const letters=[...document.querySelectorAll('h1 i')];
 
-// The lamp. It lights by itself on every visit and reload. The cord stays a real switch.
-let W=0,H=0,arm=0,mids=[],ang=0,av=0,pull=0,pv=0,dip=0,dv=0,on=0,open=0,lit=false,litAt=0,first=true,drag=null,raf=0,last=0;
-function measure(){
-  const r=room.getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;
-  arm=parseFloat(getComputedStyle(document.querySelector('.wire')).height)-162+document.querySelector('.lamp svg').getBoundingClientRect().width*.42;
-  mids=letters.map(l=>{let ox=l.offsetWidth/2,oy=l.offsetHeight/2,e=l;while(e&&e!==room){ox+=e.offsetLeft;oy+=e.offsetTop;e=e.offsetParent}return[ox,oy]});wake();
+// The sign: a wall of bulbs. It writes the name by itself, and the name of a category when you point at its lines.
+const sign=$('bulbs'),sg=sign.getContext('2d');
+let bw=0,bh=0,cols=0,rows=0,pitch=11,ox=0,oy=0,lum=new Float32Array(0),goal=new Float32Array(0),lag=new Float32Array(0),heat=new Float32Array(0),sprites=[],said='',signAt=0,dawnAt=0,signRaf=0,mx=-999,my=-999;
+function bulbsize(){
+  const r=sign.getBoundingClientRect();if(!r.width)return;const d=Math.min(2,devicePixelRatio||1);bw=r.width;bh=r.height;sign.width=bw*d;sign.height=bh*d;sg.setTransform(d,0,0,d,0,0);
+  pitch=Math.max(6.5,Math.min(13,bw/116));cols=Math.floor(bw/pitch);rows=Math.floor(bh/pitch);ox=(bw-(cols-1)*pitch)/2;oy=(bh-(rows-1)*pitch)/2;
+  const n=cols*rows;lum=new Float32Array(n);goal=new Float32Array(n);lag=new Float32Array(n);heat=new Float32Array(n);
+  sprites=Array.from({length:17},(_,i)=>{const k=i/16,s=Math.ceil(pitch*2.6*d),c=document.createElement('canvas');c.width=c.height=s;const g=c.getContext('2d'),m=s/2,R=pitch*.36*d;
+    if(k>.05){const q=g.createRadialGradient(m,m,R*.5,m,m,m);q.addColorStop(0,'rgba(255,196,104,'+.42*k+')');q.addColorStop(1,'rgba(255,170,80,0)');g.fillStyle=q;g.fillRect(0,0,s,s)}
+    const mix=(a,b)=>Math.round(a+(b-a)*k);g.fillStyle='rgb('+mix(27,255)+','+mix(56,226)+','+mix(63,168)+')';g.beginPath();g.arc(m,m,R*(.78+.22*k),0,7);g.fill();return c});
 }
-const ease=t=>1-Math.pow(1-Math.min(1,Math.max(0,t)),4);
-function step(d){
-  if(!calm){const side=drag?Math.max(-.3,Math.min(.3,-drag.dx*.0022)):0;av+=(-(drag?60:15)*(Math.sin(ang)-side)-(drag?9:.95)*av)*d;ang+=av*d}else ang=av=0;
-  if(drag)pull+=(drag.to-pull)*Math.min(1,d*28);else{pv+=(-420*pull-17*pv)*d;pull+=pv*d}
-  dv+=(300*(pull*.2-dip)-16*dv)*d;dip+=dv*d;
+function write(text,from){
+  if(!cols)return;said=text;const two=cols<70&&text.includes(' '),lines=two?text.split(' '):[text],c=document.createElement('canvas'),S=4;c.width=cols*S;c.height=rows*S;
+  const g=c.getContext('2d',{willReadFrequently:true}),lh=c.height/lines.length;let f=lh*1.12;const font=()=>g.font='900 '+f+'px "Big Shoulders Display",Impact,sans-serif';font();
+  const wide=Math.max(...lines.map(l=>g.measureText(l).width));if(wide>c.width*.94){f*=c.width*.94/wide;font()}
+  g.fillStyle='#fff';g.textAlign='center';g.textBaseline='alphabetic';lines.forEach((l,i)=>{const m=g.measureText(l);g.fillText(l,c.width/2,lh*i+lh/2+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2)});
+  const px=g.getImageData(0,0,c.width,c.height).data,sx=from?from.x/pitch:0;
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){let a=0;for(let v=0;v<S;v++)for(let u=0;u<S;u++)a+=px[((y*S+v)*c.width+x*S+u)*4+3];const i=y*cols+x;goal[i]=a>S*S*255*.46?1:0;lag[i]=calm||!from?0:Math.abs(x-sx)/cols*420+Math.random()*130}
+  signAt=performance.now();glow();
 }
-function draw(now){
-  const t=(now-litAt)/1000;
-  if(lit){on=calm?ease(t/.3):t<.09?t/.09*.75:t<.2?.75-(t-.09)/.11*.45:Math.min(1,.3+(t-.2)/.2*.7);open=calm?1:ease((t-.06)/1.6)}
-  else if(on>0){on=Math.max(0,on-.07);open=on}
-  const bx=-Math.sin(ang)*arm,by=Math.cos(ang)*arm+dip,reach=H*.34,m=Math.max(W,H),grow=.42+open*.62;
-  for(const[k,v]of[['--ang',ang+'rad'],['--bx',bx+'px'],['--by',by+'px'],['--dip',dip+'px'],['--pull',pull],['--on',on],['--blk',(1-on)*(first?1:.7)],['--dim',1-open*.2],
-    ['--lx',W/2+bx-Math.sin(ang)*reach*1.5+'px'],['--ly',by+reach+'px'],['--rx',m*grow+'px'],['--ry',m*grow*.8+'px']])room.style.setProperty(k,v);
-  if(on>0)letters.forEach((l,i)=>{l.style.setProperty('--sx',(mids[i][0]-W/2-bx)*.055+'px');l.style.setProperty('--sy',(mids[i][1]-by)*.05+'px')});
+function glow(){if(!signRaf&&!$('home').hidden)signRaf=requestAnimationFrame(bulbs)}
+function bulbs(now){
+  signRaf=0;if($('home').hidden)return;const p=calm||!dawnAt?1:Math.min(1,Math.max(0,(now-dawnAt-350)/3400)),power=p*p*(3-2*p);let busy=p<1;sg.clearRect(0,0,bw,bh);const reach=pitch*7;
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+    const i=y*cols+x,X=ox+x*pitch,Y=oy+y*pitch,t=now-signAt-lag[i];
+    if(t>0){const w=goal[i],up=calm||p<1?1:.2;lum[i]+=(w-lum[i])*up}
+    const dx=X-mx,dy=Y-my,q=dx*dx+dy*dy;if(q<reach*reach)heat[i]=Math.max(heat[i],(1-Math.sqrt(q)/reach)*.85);heat[i]*=.94;
+    const v=Math.min(1,lum[i]*(goal[i]?.94:1)*power+heat[i]);if(t<0||Math.abs(goal[i]-lum[i])>.01||heat[i]>.01)busy=true;
+    sg.globalAlpha=Math.min(1,Math.max(v*1.6,power));const s=sprites[Math.round(v*16)],z=pitch*2.6;sg.drawImage(s,X-z/2,Y-z/2,z,z);
+  }
+  if(busy)glow();
 }
-function loop(now){
-  let d=Math.min(.05,(now-last)/1000);last=now;while(d>0){step(Math.min(d,1/240));d-=1/240}draw(now);
-  const moving=drag||Math.abs(ang)+Math.abs(av)+Math.abs(pull)*.02+Math.abs(pv)*.002+Math.abs(dv)*.01>.0015||(lit?now-litAt<1900:on>0);
-  raf=moving&&!$('home').hidden?requestAnimationFrame(loop):0;
-}
-function wake(){if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}}
-function light(next){if(next===lit)return;lit=next;litAt=performance.now();if(lit)setTimeout(()=>first=false,800);$('knob').setAttribute('aria-label',lit?'Turn off the lamp':'Turn on the lamp');if(!calm)av+=(ang>=0?1:-1)*(lit?1.2:.5);wake()}
-function tug(){if(calm){light(!lit);return}pv=1100;wake();setTimeout(()=>light(!lit),130)}
-const knob=$('knob');
-knob.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,dx:0,to:0,far:0};knob.setPointerCapture(e.pointerId);wake()});
-knob.addEventListener('pointermove',e=>{if(!drag)return;drag.dx=e.clientX-drag.x;const y=Math.max(0,e.clientY-drag.y);drag.to=110*(1-Math.exp(-y/95));drag.far=Math.max(drag.far,Math.hypot(drag.dx,y))});
-const drop=ok=>{if(!drag)return;const d=drag;drag=null;pv=0;if(ok){if(d.far<7)tug();else if(d.to>32)light(!lit)}wake()};
-knob.addEventListener('pointerup',()=>drop(true));knob.addEventListener('pointercancel',()=>drop(false));knob.addEventListener('click',e=>{if(e.detail===0)tug()});
-let px=0;room.addEventListener('pointermove',e=>{const v=e.clientX-px;px=e.clientX;if(lit&&!drag&&!calm&&e.pointerType==='mouse'&&e.clientY<arm+90&&Math.abs(e.clientX-W/2)<120){av-=Math.max(-.12,Math.min(.12,v*.004));wake()}});
+board.addEventListener('pointermove',e=>{if(calm)return;const r=sign.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;if(my<bh+80)glow()});
+board.addEventListener('pointerleave',()=>{mx=my=-999});
+
+// Pressing a bulb opens its case, and the case grows out of that bulb.
+let from=null;
+function connect(id,then){const j=board.querySelector('.jack[data-id="'+id+'"]'),q=j?.getBoundingClientRect();from=q&&q.bottom>0&&q.top<innerHeight?{x:q.left+q.width/2,y:q.top+q.height/2}:null;then()}
+function measure(){if($('home').hidden)return;bulbsize();write(said||'Midnight Call')}
+let sized=0;addEventListener('resize',()=>{clearTimeout(sized);sized=setTimeout(measure,120)});
 function sunrise(){
   if('scrollRestoration'in history)history.scrollRestoration='manual';scrollTo(0,0);
-  room.style.setProperty('--on',0);room.style.setProperty('--blk',1);$('words').classList.add('pre');measure();
-  const go=()=>{setTimeout(()=>{if(!lit&&!drag)tug()},calm?0:300);setTimeout(()=>$('words').classList.remove('pre'),calm?0:950)};
-  const seen=()=>{if(document.hidden)document.addEventListener('visibilitychange',seen,{once:true});else Promise.race([document.fonts?document.fonts.ready:0,new Promise(r=>setTimeout(r,400))]).then(()=>{measure();go()})};seen();
+  Promise.race([document.fonts?document.fonts.load('900 40px "Big Shoulders Display"').catch(()=>{}):0,new Promise(r=>setTimeout(r,900))]).then(()=>{dawnAt=performance.now();measure();board.classList.add('dawn')});
 }
-addEventListener('resize',measure);if(document.fonts)document.fonts.ready.then(measure);
-
-// The street: one building for each category, one window for each case.
+// The lines: one column for each category, one line for each case. The demo case is not on the board.
+const DEMO=CASES.splice(CASES.findIndex(c=>c.id==='demo-cakes'),1)[0];
 const CATS=['Shops','Tickets','Food','Banking','Health','Travel','Games','Chat','School','Smart home'],LEVELS=['easy','medium','hard'],Up=s=>s[0].toUpperCase()+s.slice(1);
 CASES.sort((a,b)=>CATS.indexOf(a.category)-CATS.indexOf(b.category)||LEVELS.indexOf(a.level)-LEVELS.indexOf(b.level));
-const FIRST=['total-is-1205','coupon-leak'],find=id=>CASES.find(c=>c.id===id);
+const FIRST=['total-is-1205','coupon-leak'],find=id=>id===DEMO.id?DEMO:CASES.find(c=>c.id===id);
 const KEY='nightshift-v2';let store={};try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
 const mem=id=>Object.hasOwn(store,id)?store[id]:store[id]={},keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch{}};
 const done=id=>Object.hasOwn(store,id)?store[id].done:'';
-const ROOFS={
-  Shops:'<path class="trim" d="M4 22h104v10H4z"/><path class="hot" d="M8 142h96l6 16H2z"/><path fill="#f7efdf" d="M26 142h15l-1 16H23zM58 142h14l2 16H57zM88 142h13l6 16H91z"/>',
-  Tickets:'<path class="trim" d="M12 6h88v26H12z"/><g fill="#ffe3ad"><circle cx="22" cy="19" r="3"/><circle cx="39" cy="19" r="3"/><circle cx="56" cy="19" r="3"/><circle cx="73" cy="19" r="3"/><circle cx="90" cy="19" r="3"/></g>',
-  Food:'<path class="trim" d="M0 32 20 14h72l20 18z"/><path class="hot" d="M76 0h14v18H76z"/>',
-  Banking:'<path class="trim" d="M0 32 56 4l56 28z"/><circle cx="56" cy="22" r="6" fill="#ffe3ad"/>',
-  Health:'<path class="trim" d="M10 24h92v8H10z"/><path class="hot" d="M50 0h12v7h7v11h-7v7H50v-7h-7V7h7z"/>',
-  Travel:'<path class="trim" d="M36 32V14h40v18z"/><path class="wall" d="M28 4h56l-6 14H34z"/><path class="hot" d="M54-10h3V4h-3zM57-10l14 4-14 4z"/>',
-  Games:'<path class="trim" d="M10 32V20h16V10h16v10h28V10h16v10h16v12z"/><circle class="hot" cx="56" cy="8" r="6"/><path class="hot" d="M54 12h4v10h-4z"/>',
-  Chat:'<path class="trim" d="M10 24h92v8H10z"/><path fill="none" stroke="#d9c08a" stroke-width="3" d="M56 24V2M44 4c-5 5-5 11 0 16M68 4c5 5 5 11 0 16"/>',
-  School:'<path class="trim" d="M0 32 38 20V6L56-6 74 6v14l38 12z"/><circle cx="56" cy="14" r="8" fill="#f7efdf"/><path stroke="#14262b" stroke-width="2" d="M56 9v5l4 2" fill="none"/>',
-  'Smart home':'<path class="hot" d="M-2 34 56-2l58 36z"/><circle cx="56" cy="22" r="5" fill="#ffe3ad"/>'};
-let cat='',lev='',word='';
-function house(name){
-  const mine=CASES.filter(c=>c.category===name),rows=LEVELS.map(l=>mine.filter(c=>c.level===l));let w='';
-  rows.forEach((r,f)=>{const each=Math.min(24,84/Math.max(1,r.length)),gap=(92-r.length*(each-6))/(r.length+1);r.forEach((c,i)=>{const d=done(c.id);w+='<rect class="w '+(d==='yes'?'on':d?'half':'')+'" x="'+(10+gap+i*(each-6+gap)).toFixed(1)+'" y="'+(110-f*33)+'" width="'+(each-6)+'" height="21"/>'})});
-  const n=mine.filter(c=>done(c.id)).length;
-  return'<button class="house" data-c="'+esc(name)+'" aria-pressed="'+(cat===name)+'"><svg viewBox="0 -12 112 192" aria-hidden="true"><rect class="wall" x="8" y="30" width="96" height="150"/>'+ROOFS[name]+w+'<rect class="door" x="46" y="150" width="20" height="30"/></svg><span>'+esc(name)+'<small>'+n+' of '+mine.length+' open</small></span></button>';
+let calling=null,cat='',lev='',word='';
+function column(name){
+  const mine=CASES.filter(c=>c.category===name),n=mine.filter(c=>done(c.id)).length;
+  return'<div class="col"><button class="cat" data-c="'+esc(name)+'">'+esc(name)+'<small>'+n+' of '+mine.length+'</small></button>'+mine.map(c=>{const d=done(c.id);return'<button class="jack '+(d==='yes'?'on':d?'half':'')+(calling===c?' ring':'')+'" data-id="'+c.id+'" aria-label="'+esc(c.title+', '+c.site+', '+c.level+(d?', open':', closed'))+'"><i></i></button>'}).join('')+'</div>';
 }
 function street(){
-  const at=$('houses').scrollLeft;$('houses').innerHTML=CATS.filter(n=>CASES.some(c=>c.category===n)).map(house).join('');$('houses').scrollLeft=at;
+  $('houses').innerHTML=CATS.map(column).join('');
   const q=word.toLowerCase(),show=CASES.filter(c=>(q?(c.title+' '+c.site+' '+c.symptom+' '+c.category).toLowerCase().includes(q):!cat||c.category===cat)&&(!lev||c.level===lev));
   $('list').innerHTML=show.map(c=>{const d=done(c.id);return'<li><a href="#'+c.id+'"><span class="tab '+(d?'open':'')+'">'+(d?'Open':'Closed')+'</span><span><b>'+esc(c.title)+'</b><small>'+esc(c.site)+(cat&&!q?'':', '+esc(c.category))+'</small></span><span class="lev">'+Up(c.level)+(d==='help'?'<br>with help':'')+'</span></a></li>'}).join('');
   $('none').hidden=show.length>0;$('allcats').setAttribute('aria-pressed',String(!cat));document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===lev)));
-  const n=CASES.filter(c=>done(c.id)).length;$('intro').textContent=CASES.length+' websites are closed tonight. Each building is a category and each window is a case. Easy cases are on the ground floor, hard ones at the top. '+(n?'You have reopened '+n+'.':'Reopen a website and its window lights up.');
+  const n=CASES.filter(c=>done(c.id)).length;$('intro').textContent=CASES.length+' websites are down tonight. '+(n?'You have reopened '+n+'.':'Pick any line.');
 }
 const nextCase=from=>{const i=from?CASES.indexOf(from):-1;return(!from&&FIRST.map(find).find(c=>c&&!done(c.id)))||CASES.slice(i+1).concat(CASES).find(c=>!done(c.id)&&c!==from)||CASES[(i+1)%CASES.length]};
-let calling=null;
-function ring(c){calling=c;const half=Object.hasOwn(store,c.id)&&store[c.id].code&&!done(c.id);$('tag').innerHTML='<b>'+esc(c.site)+'</b>'+esc(c.symptom);$('call').textContent=half?'Go back to this case':'Answer the call'}
-$('houses').onclick=e=>{const b=e.target.closest('.house');if(b){cat=b.dataset.c;word=$('q').value='';street();$('houses').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
+
+function ring(c){calling=c;board.querySelector('.ring')?.classList.remove('ring');board.querySelector('.jack[data-id="'+c.id+'"]')?.classList.add('ring');about(null)}
+function about(c){const x=c||calling,half=Object.hasOwn(store,x.id)&&store[x.id].code&&!done(x.id);$('tag').innerHTML='<b>'+esc(x.site)+(c?'<span>'+Up(x.level)+'</span>':'<span>calling now</span>')+'</b>'+esc(x.symptom);if(!c)$('call').textContent=half?'Go back to this call':'Answer the call';clearTimeout(about.t);about.t=setTimeout(()=>{const w=c?c.category:'Midnight Call';if(w!==said&&!$('home').hidden)write(w,{x:c?(CATS.indexOf(c.category)+.5)/10*bw:bw/2})},c?140:500)}
+const answer=id=>{if(location.hash==='#'+id)route();else location.hash=id};
+$('houses').onclick=e=>{const j=e.target.closest('.jack'),b=e.target.closest('.cat');if(j){const id=j.dataset.id;connect(id,()=>answer(id))}else if(b){cat=b.dataset.c;word=$('q').value='';street();ring(calling);$('see').click()}};
+$('houses').onpointerover=e=>{const j=e.target.closest('.jack');if(j&&e.pointerType==='mouse')about(find(j.dataset.id))};$('houses').onpointerleave=()=>about(null);$('houses').onfocusin=e=>{const j=e.target.closest('.jack');if(j&&j.matches(':focus-visible'))about(find(j.dataset.id))};
 document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lev=b.dataset.l;street()});
 $('allcats').onclick=()=>{cat='';street()};$('q').oninput=e=>{word=e.target.value.trim();street()};
 $('see').onclick=()=>{$('street').scrollIntoView({behavior:calm?'auto':'smooth'});$('streetname').focus({preventScroll:true})};
-$('call').onclick=()=>{if(location.hash==='#'+calling.id)route();else location.hash=calling.id};
+$('call').onclick=()=>connect(calling.id,()=>answer(calling.id));$('watch').onclick=()=>answer(DEMO.id);
 let sure=0;$('clear').onclick=e=>{if(!sure){e.target.textContent='Press again to erase everything';sure=setTimeout(()=>{sure=0;e.target.textContent='Clear my progress'},4000);return}clearTimeout(sure);sure=0;store={};keep();e.target.textContent='Progress cleared';cur=null;street();ring(nextCase())};
 
 // One case. The logs are never typed by hand: they come from really running the three files in a Worker.
@@ -607,9 +567,9 @@ document.querySelectorAll('.lv').forEach(b=>b.onclick=()=>{level=b.dataset.v;fol
 $('skip').onclick=()=>skip=true;
 
 // The three scripts
-const paintCode=s=>{let h='',i=0;for(const m of s.matchAll(/(\/\/.*)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|\b(async|await|function|const|let|var|if|else|return|try|catch|finally|for|of|in|while|do|new|throw|switch|case|break|continue|default|class|typeof|true|false|null|undefined)\b|\b(\d[\d_.]*)\b/g)){h+=esc(s.slice(i,m.index))+'<span class="'+(m[1]?'c':m[2]?'s':m[3]?'k':'n')+'">'+esc(m[0])+'</span>';i=m.index+m[0].length}return h+esc(s.slice(i))+'\n '};
+const paintCode=s=>{let h='',i=0;for(const m of s.matchAll(/(\/\/.*)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|\b(async|await|function|const|let|var|if|else|return|try|catch|finally|for|of|in|while|do|new|throw|switch|case|break|continue|default|class|typeof|true|false|null|undefined)\b|\b(\d[\d_.]*)\b/g)){h+=esc(s.slice(i,m.index))+'<span class="'+(m[1]?'c':m[2]?'s':m[3]?'k':'n')+'">'+esc(m[0])+'</span>';i=m.index+m[0].length}h+=esc(s.slice(i));let open='';return h.split('\n').map(l=>{const t=open+l;open='';const o=[...t.matchAll(/<span[^>]*>|<\/span>/g)].reduce((x,m)=>m[0]==='</span>'?'':m[0],'');if(o)open=o;return'<div>'+(t||' ')+(o?'</span>':'')+'</div>'}).join('')};
 function bays(){
-  $('slab').innerHTML=names().map((f,i)=>'<div class="bay" data-i="'+i+'"><header><span>'+f+'</span><em></em></header><div class="code"><div class="nums" aria-hidden="true"></div><div class="fit"><pre aria-hidden="true"></pre><textarea aria-label="'+f+'" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div><div class="plug" aria-hidden="true"></div></div>').join('');
+  $('slab').innerHTML=names().map((f,i)=>'<div class="bay" data-i="'+i+'"><header><span>'+f+'</span><em></em></header><div class="code"><div class="fit"><pre aria-hidden="true"></pre><textarea aria-label="'+f+'" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="soft"></textarea></div></div><div class="plug" aria-hidden="true"></div></div>').join('');
   $('slots').innerHTML=names().map((f,i)=>'<button data-i="'+i+'">'+f+'<small></small></button>').join('');
   $('slab').querySelectorAll('.bay').forEach((b,i)=>{const t=b.querySelector('textarea'),f=names()[i];
     t.onfocus=()=>{widen(i);if(!phone())go('fix')};
@@ -627,7 +587,7 @@ function bays(){
 const type=s=>{if(!document.execCommand('insertText',false,s)){const t=document.activeElement;t.setRangeText(s,t.selectionStart,t.selectionEnd,'end');t.dispatchEvent(new Event('input'))}};
 function shift(t,more){const a=t.value.lastIndexOf('\n',t.selectionStart-1)+1,b=t.selectionEnd;t.setSelectionRange(a,b);type(t.value.slice(a,b).split('\n').map(l=>more?'  '+l:l.replace(/^ {1,2}/,'')).join('\n'))}
 function paint(i){const f=names()[i],b=$('slab').children[i],s=S.code[f],was=b.classList.contains('loose'),now=loose(f);
-  b.querySelector('pre').innerHTML=paintCode(s);b.querySelector('.nums').textContent=s.split('\n').map((_,n)=>n+1).join('\n');b.classList.toggle('loose',now);b.querySelector('em').textContent=now?'changed, not live':'live';
+  b.querySelector('pre').innerHTML=paintCode(s);b.classList.toggle('loose',now);b.querySelector('em').textContent=now?'changed, not live':'live';
   $('slots').children[i].querySelector('small').textContent=now?'changed':'live';if(was!==now)wires(400)}
 function put(code){names().forEach((f,i)=>{S.code[f]=code[f]??S.code[f];$('slab').children[i].querySelector('textarea').value=S.code[f];paint(i)})}
 function widen(i,focus){$('slab').dataset.w=i;[...$('slab').children].forEach((b,n)=>b.classList.toggle('on',n===i));[...$('slots').children].forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));wires(480);
@@ -644,8 +604,8 @@ function cable(now){
   const o=$('rig').getBoundingClientRect(),box=e=>{const r=e.getBoundingClientRect();return{x:r.left-o.left,y:r.top-o.top,w:r.width,h:r.height}},d=box($('deploy')),r=box($('restart')),m=box($('machine')),P=[];
   const from=[...(phone()?$('slots'):$('slab')).children];
   from.forEach((b,i)=>{const s=box(b),x=s.x+s.w/2,y=s.y+s.h+(phone()?0:loose(names()[i])?15:3),X=d.x+d.w/2+(i-1)*Math.min(64,d.w/4),Y=d.y,k=(Y-y)*.62+sag;P.push('M'+x+' '+y+'C'+x+' '+(y+k)+' '+X+' '+(Y-k+sag)+' '+X+' '+Y)});
-  if(Math.abs(r.y-d.y)<30){const y=d.y+d.h/2;P.push('M'+(d.x+d.w)+' '+y+'Q'+(d.x+d.w+r.x)/2+' '+(y+12+sag)+' '+r.x+' '+y)}else P.push('');
-  if(!phone()&&Math.abs(r.y-d.y)<30){const y=r.y+r.h/2,X=o.width-8,t=box(document.querySelector('.top')),g=t.y+t.h+18,e=m.x+m.w-60;P.push('M'+(r.x+r.w)+' '+y+'H'+(X-26)+'Q'+X+' '+y+' '+X+' '+(y-26)+'V'+(g+16)+'Q'+X+' '+g+' '+(X-16)+' '+g+'H'+(e+12)+'Q'+e+' '+g+' '+e+' '+(g-Math.min(12,g-m.y-m.h))+'V'+(m.y+m.h))}else P.push('');
+  if(Math.abs(r.y-d.y)<30){const y=d.y+d.h/2;P.push('M'+r.x+' '+y+'Q'+(d.x+d.w+r.x)/2+' '+(y+12+sag)+' '+(d.x+d.w)+' '+y)}else P.push('');
+  if(!phone()){const x=d.x+d.w/2,y=d.y+d.h,q=(m.y-y)/2;P.push('M'+x+' '+y+'C'+x+' '+(y+q+sag)+' '+x+' '+(m.y-q)+' '+x+' '+(m.y+2))}else P.push('');
   const w=$('wires');if(!paths.length||!paths[0].isConnected){w.innerHTML=P.map(()=>'<path class="c"/>').join('')+P.map(()=>'<path class="p" pathLength="1" style="display:none"/>').join('');paths=[...w.children]}
   P.forEach((p,i)=>{paths[i].setAttribute('d',p||'M0 0');paths[i].style.display=p?'':'none';paths[i+5].setAttribute('d',p||'M0 0')});
   if(now<wireUntil||Math.abs(sag-sagTo)>.3)wireRaf=requestAnimationFrame(cable);
@@ -665,8 +625,9 @@ $('path').onclick=e=>{const b=e.target.closest('[data-s]');if(b)go(b.dataset.s,t
 $('sheet').onfocus=()=>{if(!phone()&&!busy)go('read')};$('theory').onfocus=()=>{if(!phone())go('think')};
 $('theory').oninput=e=>{mem(cur.id).theory=e.target.value;keep()};
 function hints(){const m=mem(cur.id),n=m.hints||0;$('hints').innerHTML=cur.hints.slice(0,n).map(h=>'<li>'+esc(h)+'</li>').join('');$('hint').textContent=n<3?(n?'Give me another hint':'Give me a hint'):'Show me the fix'}
-$('hint').onclick=()=>{const m=mem(cur.id);if((m.hints||0)<3){m.hints=(m.hints||0)+1;keep();hints();wires(60)}else{m.helped=true;put(cur.fix);m.code={...S.code};keep();const i=names().findIndex(f=>cur.fix[f]);widen(i,true);go('fix');say('<p>The fix is in the code now. Compare it with the logs, then deploy it.</p>','low')}};
+$('hint').onclick=()=>{const m=mem(cur.id);if(!phone())setTimeout(()=>$('hint').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'}),60);if((m.hints||0)<3){m.hints=(m.hints||0)+1;keep();hints();wires(60)}else{m.helped=true;put(cur.fix);m.code={...S.code};keep();const i=names().findIndex(f=>cur.fix[f]);widen(i,true);go('fix');say('<p>The fix is in the code now. Compare it with the logs, then deploy it.</p>','low')}};
 const say=(h,id='reply')=>{const at=$(id);at.innerHTML=h;wires(120);if(h&&!calm)at.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.22,.9,.18,1)'})};
+const showReply=()=>{if(phone())return;const c=$('caller');c.scrollTo({top:$('sign').offsetTop-c.offsetTop-16,behavior:calm?'auto':'smooth'})};
 const count=(n,before)=>{$('count').innerHTML=n.good+' of '+n.total+' '+esc(cur.goal)+(before!=null?'<span>before: '+before+'</span>':'')};
 const working=b=>{busy=b;for(const i of['deploy','restart'])$(i).setAttribute('aria-disabled',String(b))};
 
@@ -681,8 +642,8 @@ $('deploy').onclick=async()=>{
   }
   await travel;if(cur!==me)return;$('deploy').classList.add('lit');setTimeout(()=>$('deploy').classList.remove('lit'),900);
   S.live=files;S.release++;m.deploys=(m.deploys||0)+1;keep();names().forEach((_,i)=>paint(i));
-  pulse(3,180).then(()=>pulse(4,320));if(!calm)await wait(380);if(cur!==me)return;
-  if(!phone()&&$('sheet').getBoundingClientRect().top<40)$('app').scrollIntoView({behavior:calm?'auto':'smooth'});else if(phone())$('app').scrollIntoView({behavior:calm?'auto':'smooth'});
+  pulse(4,460);if(!calm)await wait(380);if(cur!==me)return;
+  if(phone())$('path').scrollIntoView({behavior:calm?'auto':'smooth'});
   say('');say('','low');follow='';seek=$('find').value='';level='';sift();
   const later=r.runs.length>1&&!r.pass,n=later?r.runs.at(-1):r.runs[0],before=S.good;$('count').textContent='Reading the new logs...';
   if(!await print(n,'release '+S.release+' is live, all three files',true)||cur!==me)return;
@@ -690,42 +651,69 @@ $('deploy').onclick=async()=>{
   if(r.pass)return win();
   S.good=n.good+' of '+n.total;const bad=n.checks.filter(k=>k.bad.length),more=(m.hints||0)<3;
   say('<p><b>'+(later?'Better, but not fixed. The first night went well, and then another night failed. These are its logs.':'Still broken.')+'</b> '+(before?'Before: '+before+'. ':'')+'Now: '+n.good+' of '+n.total+'.</p><ul>'+bad.slice(0,3).map(k=>'<li>Not true yet: '+esc(k.name.charAt(0).toLowerCase()+k.name.slice(1))+'. For example: '+esc(k.bad[0])+'.</li>').join('')+'</ul>'+(more?'<div class="do"><button class="chip" id="nudge">Give me a hint</button></div>':''));
-  if(more)$('nudge').onclick=()=>{$('hint').click();const h=cur.hints[(m.hints||1)-1];$('nudge').parentNode.outerHTML='<p>Hint: '+esc(h)+'</p>'};
+  showReply();if(more)$('nudge').onclick=()=>{$('hint').click();const h=cur.hints[(m.hints||1)-1];$('nudge').parentNode.outerHTML='<p>Hint: '+esc(h)+'</p>'};
 };
 function win(){
   const m=mem(cur.id),c=cur,first1=!m.done;if(m.done!=='yes')m.done=m.helped?'help':'yes';keep();$('desk').classList.add('won');const nx=nextCase(c),th=(m.theory||'').trim();
-  say('<h3 id="won" tabindex="-1">'+esc(c.site)+' is open again</h3><p>'+esc(c.explain)+'</p><p>Developers call this: <b>'+esc(c.bugName)+'</b>.</p>'+(th?'<p>You thought: "'+esc(th)+'"</p>':'')+'<p>'+m.deploys+(m.deploys===1?' deploy':' deploys')+', '+(m.hints||0)+(m.hints===1?' hint':' hints')+(m.helped?', and the fix was shown':'')+'.</p><div class="do"><button class="go" id="next">Next call: '+esc(nx.title)+'</button><button class="chip" id="home2">See its window light up</button></div>');
-  $('next').onclick=()=>location.hash=nx.id;$('home2').onclick=()=>{cat=c.category;location.hash='';setTimeout(()=>$('street').scrollIntoView({behavior:calm?'auto':'smooth'}),60)};
-  $('won').focus({preventScroll:true});if($('reply').getBoundingClientRect().bottom>innerHeight)setTimeout(()=>$('reply').scrollIntoView({behavior:calm?'auto':'smooth',block:'end'}),900);
+  say('<h3 id="won" tabindex="-1">'+esc(c.site)+' is open again</h3><p>'+esc(c.explain)+'</p><p>Developers call this: <b>'+esc(c.bugName)+'</b>.</p>'+(th?'<p>You thought: "'+esc(th)+'"</p>':'')+'<p>'+m.deploys+(m.deploys===1?' deploy':' deploys')+', '+(m.hints||0)+(m.hints===1?' hint':' hints')+(m.helped?', and the fix was shown':'')+'.</p><div class="do"><button class="go" id="next">Next call: '+esc(nx.title)+'</button><button class="chip" id="home2">See its light on the board</button></div>');
+  $('next').onclick=()=>location.hash=nx.id;$('home2').onclick=()=>location.hash='';
+  $('won').focus({preventScroll:true});showReply();
 }
 $('restart').onclick=async()=>{
   if(busy)return;const me=cur;working(true);go('deploy');say('<p>Restarting with the code that is live now...</p>','low');$('rig').classList.add('off');sagTo=calm?0:16;wires(500);const job=run(cur,S.live);if(!calm)await wait(700);const r=await job;if(cur!==me)return;
-  $('rig').classList.remove('off');sagTo=0;wires(600);await pulse(3,300,[{strokeDashoffset:-1},{strokeDashoffset:.1}]);pulse(4,320);if(cur!==me)return;
-  say('');say('','low');if(!phone()&&$('sheet').getBoundingClientRect().top<40)$('app').scrollIntoView({behavior:calm?'auto':'smooth'});
+  $('rig').classList.remove('off');sagTo=0;wires(600);await pulse(3,300);pulse(4,420);if(cur!==me)return;
+  say('');say('','low');
   if(r.built){const n=r.runs.at(-1);if(!await print(n,'server restarted, same code',true)||cur!==me)return;count(n);setSign(r.pass)}
   working(false);say(r.pass?'<p>Everything still works after the restart.</p>':'<p><b>The same thing happened again.</b> A restart runs the same code.'+(names().some(loose)?' Your changed files are not live yet: deploy them.':'')+'</p>');
 };
 $('undo').onclick=()=>{put(Object.fromEntries(names().map(f=>[f,orig(f)])));delete mem(cur.id).code;keep();say('<p>All three files are back to the original code.'+(names().some(loose)?' Deploy to make it live.':'')+'</p>','low')};
-$('back').onclick=()=>{cat=cur.category;location.hash=''};
+$('back').onclick=()=>location.hash='';
 
 async function openCase(c){
-  cur=c;c.idre??=new RegExp(c.idLike,'g');const o=Object.fromEntries(Object.keys(c.files).map(f=>[f,c.files[f].code])),m=mem(c.id);
+  if(c===DEMO)delete store[c.id];cur=c;c.idre??=new RegExp(c.idLike,'g');const o=Object.fromEntries(Object.keys(c.files).map(f=>[f,c.files[f].code])),m=mem(c.id);
   S={live:{...o},code:{...o,...(m.code||{})},release:1,good:null};
-  $('home').hidden=true;$('desk').hidden=false;$('desk').classList.remove('won');scrollTo(0,0);document.title=c.title+', Night Shift';
+  $('home').hidden=true;$('desk').hidden=false;$('desk').classList.remove('won');scrollTo(0,0);$('caller').scrollTop=0;$('tournext').textContent='Next';document.title=c.title+', Midnight Call';
   $('ctitle').textContent=c.title;$('symptom').textContent=c.site+'. '+c.symptom;$('says').textContent=c.says.who+': "'+c.says.text+'"';$('uses').innerHTML=c.tools.map(t=>'<li>'+esc(t)+'</li>').join('');
   $('theory').value=m.theory||'';level=seek=follow=$('find').value='';$('reply').innerHTML=$('low').innerHTML='';$('sheet').innerHTML='';$('count').textContent='';$('sign').textContent='Closed';$('sign').classList.remove('open');sagTo=0;$('rig').classList.remove('off');
   bays();delete $('slab').dataset.w;$('slab').children[0].classList.add('on');$('slots').children[0].setAttribute('aria-pressed','true');hints();sift();go('read');$('ctitle').focus({preventScroll:true});wires(500);
-  if(!calm)$('desk').animate([{opacity:0},{opacity:1}],{duration:450,easing:'ease-out'});
+  if(!calm){const x=from?from.x:innerWidth/2,y=from?from.y:innerHeight/2;from=null;$('desk').animate([{clipPath:'circle(16px at '+x+'px '+y+'px)'},{clipPath:'circle(150vmax at '+x+'px '+y+'px)'}],{duration:850,easing:'cubic-bezier(.6,0,.15,1)'})}
   working(true);const r=await run(c,S.live);if(cur!==c)return;working(false);
   if(!r.built){say('<p><b>This case could not start.</b> '+esc(r.msg)+'</p>');return}
   const n=r.runs[0];await print(n,'the night so far, release 1',false);if(cur!==c)return;S.good=n.good+' of '+n.total;count(n);$('sheet').scrollTop=0;wires(200);
 }
-function goHome(){cur=null;$('desk').hidden=true;$('home').hidden=false;document.title='Night Shift';if(!cat)cat=calling?.category||'';street();ring(nextCase());scrollTo(0,0);measure()}
-function route(){const c=find(location.hash.slice(1));if(c){if(cur!==c)openCase(c)}else if(cur)goHome()}
+function goHome(){endTour();board.classList.add('day');cur=null;$('desk').hidden=true;$('home').hidden=false;document.title='Midnight Call';calling=nextCase();street();ring(calling);scrollTo(0,0);measure()}
+function route(){const c=find(location.hash.slice(1));if(c!==DEMO)endTour();if(c){if(cur!==c)openCase(c).then(()=>{if(c===DEMO&&cur===c)tour()})}else if(cur)goHome()}
 addEventListener('hashchange',route);
 
-// Start: always the dark room and the lamp, also after a reload inside a case.
-{const c=find(location.hash.slice(1))||nextCase();ring(c);cat=c.category;street();sunrise()}
+// The demo: a ghost hand solves one small case with the real buttons and a real deploy.
+let trip=0,hurry=null,over=false;
+function endTour(){trip++;over=false;$('tour').hidden=$('ghost').hidden=true;$('app').inert=false;$('desk').classList.remove('touring');if(cur)wires(100);hurry?.();if(Object.hasOwn(store,DEMO.id)){delete store[DEMO.id];keep()}}
+async function tour(){
+  const me=++trip,alive=()=>{if(me!==trip||cur!==DEMO)throw 0},hold=async ms=>{let k;await Promise.race([new Promise(r=>k=setTimeout(r,ms)),new Promise(r=>hurry=r)]);clearTimeout(k);hurry=null;alive()};
+  const say1=(t,ms)=>{$('tourtext').textContent=t;return hold(ms)},g=$('ghost');
+  const hand=async(el,fx=.5,fy=.5)=>{if(phone())el.scrollIntoView({block:'center'});const r=el.getBoundingClientRect();g.style.transform='translate('+(r.left+r.width*fx)+'px,'+(r.top+r.height*fy)+'px)';await wait(calm?0:900);alive()};
+  const tap=()=>{if(!calm)g.firstChild.animate([{transform:'scale(1)'},{transform:'scale(.78)'},{transform:'scale(1)'}],{duration:320})};
+  const keys=async(t,text,at0)=>{for(let n=0;n<text.length;n++){t.value=t.value.slice(0,at0+n)+text[n]+t.value.slice(at0+n);t.dispatchEvent(new Event('input'));await wait(calm?0:48);alive()}};
+  try{
+    $('tour').hidden=false;$('app').inert=true;$('desk').classList.add('touring');wires(100);g.hidden=calm;g.style.transform='translate('+innerWidth/2+'px,'+innerHeight*.6+'px)';
+    await say1('Mira sold many cakes but got little money. I start with the logs, never with the code.',4600);
+    const all=[...$('sheet').children],lines=all.filter(l=>l.textContent.includes('K11'));await hand(lines[0],.45);tap();pick(lines[0]);
+    await say1('Order K11 wants 3 cakes. Pressing its number shows only the lines about K11.',3600);
+    tap();lines[0].querySelector('u')?.click();await say1('3 cakes wanted, but only 12 charged. A lemon cake costs 12, so someone paid for one cake. Who counted?',5400);
+    const f=all.find(l=>l.dataset.s==='price.js');if(phone())f.scrollIntoView({block:'center'});$('unfollow')?.click();await hand(f,.5);tap();pick(f);await say1('Here: 3 x lemon = 12. It should be 36. The file that wrote this line is price.js.',4600);
+    go('think');await hand($('theory'),.3,.3);tap();$('tourtext').textContent='I write down what I think before I touch anything.';await keys($('theory'),'The price does not use the quantity.',0);await hold(1500);
+    const i=names().indexOf('price.js');go('read');await hand(f.querySelector('.src'),.5);tap();widen(i);go('fix');await wait(calm?0:500);alive();
+    const t=$('slab').children[i].querySelector('textarea');await hand(t,.45,.3);tap();await say1('This is price.js. It receives qty, but returns the price of one cake.',4200);
+    $('tourtext').textContent='The fix is small: multiply by qty.';await keys(t,' * qty',t.value.indexOf('= cake.price')+12);await say1('See the plug: price.js is changed, but customers still get the old code.',4400);
+    await hand($('deploy'));tap();$('tourtext').textContent='Deploy sends all three files, and the new logs print below.';$('deploy').click();await wait(300);while($('deploy').getAttribute('aria-disabled')==='true'){alive();await wait(100)}alive();
+    await say1('Open again: '+$('count').firstChild.textContent+'. Read, think, fix, deploy. That is the whole game.',6000);
+    g.hidden=true;$('app').inert=false;$('tourtext').textContent='Your turn. A real one is waiting.';$('tournext').textContent='Take my first call';over=true;
+  }catch(x){if(x){console.error(x);endTour()}}
+}
+$('tournext').onclick=()=>{if(over)location.hash=nextCase().id;else hurry?.()};$('tourstop').onclick=()=>{location.hash=''};
+
+// Start: always the board, and its bulbs write the name, also after a reload inside a case.
+{const c0=find(location.hash.slice(1)),c=c0&&c0!==DEMO?c0:nextCase();calling=c;street();ring(c);sunrise()}
 }
 </script>
 </body>

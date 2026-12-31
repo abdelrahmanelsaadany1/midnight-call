@@ -54,9 +54,9 @@ document.querySelectorAll('.lv').forEach(b=>b.onclick=()=>{level=b.dataset.v;fol
 $('skip').onclick=()=>skip=true;
 
 // The three scripts
-const paintCode=s=>{let h='',i=0;for(const m of s.matchAll(/(\/\/.*)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|\b(async|await|function|const|let|var|if|else|return|try|catch|finally|for|of|in|while|do|new|throw|switch|case|break|continue|default|class|typeof|true|false|null|undefined)\b|\b(\d[\d_.]*)\b/g)){h+=esc(s.slice(i,m.index))+'<span class="'+(m[1]?'c':m[2]?'s':m[3]?'k':'n')+'">'+esc(m[0])+'</span>';i=m.index+m[0].length}return h+esc(s.slice(i))+'\n '};
+const paintCode=s=>{let h='',i=0;for(const m of s.matchAll(/(\/\/.*)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|\b(async|await|function|const|let|var|if|else|return|try|catch|finally|for|of|in|while|do|new|throw|switch|case|break|continue|default|class|typeof|true|false|null|undefined)\b|\b(\d[\d_.]*)\b/g)){h+=esc(s.slice(i,m.index))+'<span class="'+(m[1]?'c':m[2]?'s':m[3]?'k':'n')+'">'+esc(m[0])+'</span>';i=m.index+m[0].length}h+=esc(s.slice(i));let open='';return h.split('\n').map(l=>{const t=open+l;open='';const o=[...t.matchAll(/<span[^>]*>|<\/span>/g)].reduce((x,m)=>m[0]==='</span>'?'':m[0],'');if(o)open=o;return'<div>'+(t||' ')+(o?'</span>':'')+'</div>'}).join('')};
 function bays(){
-  $('slab').innerHTML=names().map((f,i)=>'<div class="bay" data-i="'+i+'"><header><span>'+f+'</span><em></em></header><div class="code"><div class="nums" aria-hidden="true"></div><div class="fit"><pre aria-hidden="true"></pre><textarea aria-label="'+f+'" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div><div class="plug" aria-hidden="true"></div></div>').join('');
+  $('slab').innerHTML=names().map((f,i)=>'<div class="bay" data-i="'+i+'"><header><span>'+f+'</span><em></em></header><div class="code"><div class="fit"><pre aria-hidden="true"></pre><textarea aria-label="'+f+'" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="soft"></textarea></div></div><div class="plug" aria-hidden="true"></div></div>').join('');
   $('slots').innerHTML=names().map((f,i)=>'<button data-i="'+i+'">'+f+'<small></small></button>').join('');
   $('slab').querySelectorAll('.bay').forEach((b,i)=>{const t=b.querySelector('textarea'),f=names()[i];
     t.onfocus=()=>{widen(i);if(!phone())go('fix')};
@@ -74,7 +74,7 @@ function bays(){
 const type=s=>{if(!document.execCommand('insertText',false,s)){const t=document.activeElement;t.setRangeText(s,t.selectionStart,t.selectionEnd,'end');t.dispatchEvent(new Event('input'))}};
 function shift(t,more){const a=t.value.lastIndexOf('\n',t.selectionStart-1)+1,b=t.selectionEnd;t.setSelectionRange(a,b);type(t.value.slice(a,b).split('\n').map(l=>more?'  '+l:l.replace(/^ {1,2}/,'')).join('\n'))}
 function paint(i){const f=names()[i],b=$('slab').children[i],s=S.code[f],was=b.classList.contains('loose'),now=loose(f);
-  b.querySelector('pre').innerHTML=paintCode(s);b.querySelector('.nums').textContent=s.split('\n').map((_,n)=>n+1).join('\n');b.classList.toggle('loose',now);b.querySelector('em').textContent=now?'changed, not live':'live';
+  b.querySelector('pre').innerHTML=paintCode(s);b.classList.toggle('loose',now);b.querySelector('em').textContent=now?'changed, not live':'live';
   $('slots').children[i].querySelector('small').textContent=now?'changed':'live';if(was!==now)wires(400)}
 function put(code){names().forEach((f,i)=>{S.code[f]=code[f]??S.code[f];$('slab').children[i].querySelector('textarea').value=S.code[f];paint(i)})}
 function widen(i,focus){$('slab').dataset.w=i;[...$('slab').children].forEach((b,n)=>b.classList.toggle('on',n===i));[...$('slots').children].forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));wires(480);
@@ -91,8 +91,8 @@ function cable(now){
   const o=$('rig').getBoundingClientRect(),box=e=>{const r=e.getBoundingClientRect();return{x:r.left-o.left,y:r.top-o.top,w:r.width,h:r.height}},d=box($('deploy')),r=box($('restart')),m=box($('machine')),P=[];
   const from=[...(phone()?$('slots'):$('slab')).children];
   from.forEach((b,i)=>{const s=box(b),x=s.x+s.w/2,y=s.y+s.h+(phone()?0:loose(names()[i])?15:3),X=d.x+d.w/2+(i-1)*Math.min(64,d.w/4),Y=d.y,k=(Y-y)*.62+sag;P.push('M'+x+' '+y+'C'+x+' '+(y+k)+' '+X+' '+(Y-k+sag)+' '+X+' '+Y)});
-  if(Math.abs(r.y-d.y)<30){const y=d.y+d.h/2;P.push('M'+(d.x+d.w)+' '+y+'Q'+(d.x+d.w+r.x)/2+' '+(y+12+sag)+' '+r.x+' '+y)}else P.push('');
-  if(!phone()&&Math.abs(r.y-d.y)<30){const y=r.y+r.h/2,X=o.width-8,t=box(document.querySelector('.top')),g=t.y+t.h+18,e=m.x+m.w-60;P.push('M'+(r.x+r.w)+' '+y+'H'+(X-26)+'Q'+X+' '+y+' '+X+' '+(y-26)+'V'+(g+16)+'Q'+X+' '+g+' '+(X-16)+' '+g+'H'+(e+12)+'Q'+e+' '+g+' '+e+' '+(g-Math.min(12,g-m.y-m.h))+'V'+(m.y+m.h))}else P.push('');
+  if(Math.abs(r.y-d.y)<30){const y=d.y+d.h/2;P.push('M'+r.x+' '+y+'Q'+(d.x+d.w+r.x)/2+' '+(y+12+sag)+' '+(d.x+d.w)+' '+y)}else P.push('');
+  if(!phone()){const x=d.x+d.w/2,y=d.y+d.h,q=(m.y-y)/2;P.push('M'+x+' '+y+'C'+x+' '+(y+q+sag)+' '+x+' '+(m.y-q)+' '+x+' '+(m.y+2))}else P.push('');
   const w=$('wires');if(!paths.length||!paths[0].isConnected){w.innerHTML=P.map(()=>'<path class="c"/>').join('')+P.map(()=>'<path class="p" pathLength="1" style="display:none"/>').join('');paths=[...w.children]}
   P.forEach((p,i)=>{paths[i].setAttribute('d',p||'M0 0');paths[i].style.display=p?'':'none';paths[i+5].setAttribute('d',p||'M0 0')});
   if(now<wireUntil||Math.abs(sag-sagTo)>.3)wireRaf=requestAnimationFrame(cable);
@@ -112,8 +112,9 @@ $('path').onclick=e=>{const b=e.target.closest('[data-s]');if(b)go(b.dataset.s,t
 $('sheet').onfocus=()=>{if(!phone()&&!busy)go('read')};$('theory').onfocus=()=>{if(!phone())go('think')};
 $('theory').oninput=e=>{mem(cur.id).theory=e.target.value;keep()};
 function hints(){const m=mem(cur.id),n=m.hints||0;$('hints').innerHTML=cur.hints.slice(0,n).map(h=>'<li>'+esc(h)+'</li>').join('');$('hint').textContent=n<3?(n?'Give me another hint':'Give me a hint'):'Show me the fix'}
-$('hint').onclick=()=>{const m=mem(cur.id);if((m.hints||0)<3){m.hints=(m.hints||0)+1;keep();hints();wires(60)}else{m.helped=true;put(cur.fix);m.code={...S.code};keep();const i=names().findIndex(f=>cur.fix[f]);widen(i,true);go('fix');say('<p>The fix is in the code now. Compare it with the logs, then deploy it.</p>','low')}};
+$('hint').onclick=()=>{const m=mem(cur.id);if(!phone())setTimeout(()=>$('hint').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'}),60);if((m.hints||0)<3){m.hints=(m.hints||0)+1;keep();hints();wires(60)}else{m.helped=true;put(cur.fix);m.code={...S.code};keep();const i=names().findIndex(f=>cur.fix[f]);widen(i,true);go('fix');say('<p>The fix is in the code now. Compare it with the logs, then deploy it.</p>','low')}};
 const say=(h,id='reply')=>{const at=$(id);at.innerHTML=h;wires(120);if(h&&!calm)at.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.22,.9,.18,1)'})};
+const showReply=()=>{if(phone())return;const c=$('caller');c.scrollTo({top:$('sign').offsetTop-c.offsetTop-16,behavior:calm?'auto':'smooth'})};
 const count=(n,before)=>{$('count').innerHTML=n.good+' of '+n.total+' '+esc(cur.goal)+(before!=null?'<span>before: '+before+'</span>':'')};
 const working=b=>{busy=b;for(const i of['deploy','restart'])$(i).setAttribute('aria-disabled',String(b))};
 
@@ -128,8 +129,8 @@ $('deploy').onclick=async()=>{
   }
   await travel;if(cur!==me)return;$('deploy').classList.add('lit');setTimeout(()=>$('deploy').classList.remove('lit'),900);
   S.live=files;S.release++;m.deploys=(m.deploys||0)+1;keep();names().forEach((_,i)=>paint(i));
-  pulse(3,180).then(()=>pulse(4,320));if(!calm)await wait(380);if(cur!==me)return;
-  if(!phone()&&$('sheet').getBoundingClientRect().top<40)$('app').scrollIntoView({behavior:calm?'auto':'smooth'});else if(phone())$('app').scrollIntoView({behavior:calm?'auto':'smooth'});
+  pulse(4,460);if(!calm)await wait(380);if(cur!==me)return;
+  if(phone())$('path').scrollIntoView({behavior:calm?'auto':'smooth'});
   say('');say('','low');follow='';seek=$('find').value='';level='';sift();
   const later=r.runs.length>1&&!r.pass,n=later?r.runs.at(-1):r.runs[0],before=S.good;$('count').textContent='Reading the new logs...';
   if(!await print(n,'release '+S.release+' is live, all three files',true)||cur!==me)return;
@@ -137,39 +138,66 @@ $('deploy').onclick=async()=>{
   if(r.pass)return win();
   S.good=n.good+' of '+n.total;const bad=n.checks.filter(k=>k.bad.length),more=(m.hints||0)<3;
   say('<p><b>'+(later?'Better, but not fixed. The first night went well, and then another night failed. These are its logs.':'Still broken.')+'</b> '+(before?'Before: '+before+'. ':'')+'Now: '+n.good+' of '+n.total+'.</p><ul>'+bad.slice(0,3).map(k=>'<li>Not true yet: '+esc(k.name.charAt(0).toLowerCase()+k.name.slice(1))+'. For example: '+esc(k.bad[0])+'.</li>').join('')+'</ul>'+(more?'<div class="do"><button class="chip" id="nudge">Give me a hint</button></div>':''));
-  if(more)$('nudge').onclick=()=>{$('hint').click();const h=cur.hints[(m.hints||1)-1];$('nudge').parentNode.outerHTML='<p>Hint: '+esc(h)+'</p>'};
+  showReply();if(more)$('nudge').onclick=()=>{$('hint').click();const h=cur.hints[(m.hints||1)-1];$('nudge').parentNode.outerHTML='<p>Hint: '+esc(h)+'</p>'};
 };
 function win(){
   const m=mem(cur.id),c=cur,first1=!m.done;if(m.done!=='yes')m.done=m.helped?'help':'yes';keep();$('desk').classList.add('won');const nx=nextCase(c),th=(m.theory||'').trim();
-  say('<h3 id="won" tabindex="-1">'+esc(c.site)+' is open again</h3><p>'+esc(c.explain)+'</p><p>Developers call this: <b>'+esc(c.bugName)+'</b>.</p>'+(th?'<p>You thought: "'+esc(th)+'"</p>':'')+'<p>'+m.deploys+(m.deploys===1?' deploy':' deploys')+', '+(m.hints||0)+(m.hints===1?' hint':' hints')+(m.helped?', and the fix was shown':'')+'.</p><div class="do"><button class="go" id="next">Next call: '+esc(nx.title)+'</button><button class="chip" id="home2">See its window light up</button></div>');
-  $('next').onclick=()=>location.hash=nx.id;$('home2').onclick=()=>{cat=c.category;location.hash='';setTimeout(()=>$('street').scrollIntoView({behavior:calm?'auto':'smooth'}),60)};
-  $('won').focus({preventScroll:true});if($('reply').getBoundingClientRect().bottom>innerHeight)setTimeout(()=>$('reply').scrollIntoView({behavior:calm?'auto':'smooth',block:'end'}),900);
+  say('<h3 id="won" tabindex="-1">'+esc(c.site)+' is open again</h3><p>'+esc(c.explain)+'</p><p>Developers call this: <b>'+esc(c.bugName)+'</b>.</p>'+(th?'<p>You thought: "'+esc(th)+'"</p>':'')+'<p>'+m.deploys+(m.deploys===1?' deploy':' deploys')+', '+(m.hints||0)+(m.hints===1?' hint':' hints')+(m.helped?', and the fix was shown':'')+'.</p><div class="do"><button class="go" id="next">Next call: '+esc(nx.title)+'</button><button class="chip" id="home2">See its light on the board</button></div>');
+  $('next').onclick=()=>location.hash=nx.id;$('home2').onclick=()=>location.hash='';
+  $('won').focus({preventScroll:true});showReply();
 }
 $('restart').onclick=async()=>{
   if(busy)return;const me=cur;working(true);go('deploy');say('<p>Restarting with the code that is live now...</p>','low');$('rig').classList.add('off');sagTo=calm?0:16;wires(500);const job=run(cur,S.live);if(!calm)await wait(700);const r=await job;if(cur!==me)return;
-  $('rig').classList.remove('off');sagTo=0;wires(600);await pulse(3,300,[{strokeDashoffset:-1},{strokeDashoffset:.1}]);pulse(4,320);if(cur!==me)return;
-  say('');say('','low');if(!phone()&&$('sheet').getBoundingClientRect().top<40)$('app').scrollIntoView({behavior:calm?'auto':'smooth'});
+  $('rig').classList.remove('off');sagTo=0;wires(600);await pulse(3,300);pulse(4,420);if(cur!==me)return;
+  say('');say('','low');
   if(r.built){const n=r.runs.at(-1);if(!await print(n,'server restarted, same code',true)||cur!==me)return;count(n);setSign(r.pass)}
   working(false);say(r.pass?'<p>Everything still works after the restart.</p>':'<p><b>The same thing happened again.</b> A restart runs the same code.'+(names().some(loose)?' Your changed files are not live yet: deploy them.':'')+'</p>');
 };
 $('undo').onclick=()=>{put(Object.fromEntries(names().map(f=>[f,orig(f)])));delete mem(cur.id).code;keep();say('<p>All three files are back to the original code.'+(names().some(loose)?' Deploy to make it live.':'')+'</p>','low')};
-$('back').onclick=()=>{cat=cur.category;location.hash=''};
+$('back').onclick=()=>location.hash='';
 
 async function openCase(c){
-  cur=c;c.idre??=new RegExp(c.idLike,'g');const o=Object.fromEntries(Object.keys(c.files).map(f=>[f,c.files[f].code])),m=mem(c.id);
+  if(c===DEMO)delete store[c.id];cur=c;c.idre??=new RegExp(c.idLike,'g');const o=Object.fromEntries(Object.keys(c.files).map(f=>[f,c.files[f].code])),m=mem(c.id);
   S={live:{...o},code:{...o,...(m.code||{})},release:1,good:null};
-  $('home').hidden=true;$('desk').hidden=false;$('desk').classList.remove('won');scrollTo(0,0);document.title=c.title+', Night Shift';
+  $('home').hidden=true;$('desk').hidden=false;$('desk').classList.remove('won');scrollTo(0,0);$('caller').scrollTop=0;$('tournext').textContent='Next';document.title=c.title+', Midnight Call';
   $('ctitle').textContent=c.title;$('symptom').textContent=c.site+'. '+c.symptom;$('says').textContent=c.says.who+': "'+c.says.text+'"';$('uses').innerHTML=c.tools.map(t=>'<li>'+esc(t)+'</li>').join('');
   $('theory').value=m.theory||'';level=seek=follow=$('find').value='';$('reply').innerHTML=$('low').innerHTML='';$('sheet').innerHTML='';$('count').textContent='';$('sign').textContent='Closed';$('sign').classList.remove('open');sagTo=0;$('rig').classList.remove('off');
   bays();delete $('slab').dataset.w;$('slab').children[0].classList.add('on');$('slots').children[0].setAttribute('aria-pressed','true');hints();sift();go('read');$('ctitle').focus({preventScroll:true});wires(500);
-  if(!calm)$('desk').animate([{opacity:0},{opacity:1}],{duration:450,easing:'ease-out'});
+  if(!calm){const x=from?from.x:innerWidth/2,y=from?from.y:innerHeight/2;from=null;$('desk').animate([{clipPath:'circle(16px at '+x+'px '+y+'px)'},{clipPath:'circle(150vmax at '+x+'px '+y+'px)'}],{duration:850,easing:'cubic-bezier(.6,0,.15,1)'})}
   working(true);const r=await run(c,S.live);if(cur!==c)return;working(false);
   if(!r.built){say('<p><b>This case could not start.</b> '+esc(r.msg)+'</p>');return}
   const n=r.runs[0];await print(n,'the night so far, release 1',false);if(cur!==c)return;S.good=n.good+' of '+n.total;count(n);$('sheet').scrollTop=0;wires(200);
 }
-function goHome(){cur=null;$('desk').hidden=true;$('home').hidden=false;document.title='Night Shift';if(!cat)cat=calling?.category||'';street();ring(nextCase());scrollTo(0,0);measure()}
-function route(){const c=find(location.hash.slice(1));if(c){if(cur!==c)openCase(c)}else if(cur)goHome()}
+function goHome(){endTour();board.classList.add('day');cur=null;$('desk').hidden=true;$('home').hidden=false;document.title='Midnight Call';calling=nextCase();street();ring(calling);scrollTo(0,0);measure()}
+function route(){const c=find(location.hash.slice(1));if(c!==DEMO)endTour();if(c){if(cur!==c)openCase(c).then(()=>{if(c===DEMO&&cur===c)tour()})}else if(cur)goHome()}
 addEventListener('hashchange',route);
 
-// Start: always the dark room and the lamp, also after a reload inside a case.
-{const c=find(location.hash.slice(1))||nextCase();ring(c);cat=c.category;street();sunrise()}
+// The demo: a ghost hand solves one small case with the real buttons and a real deploy.
+let trip=0,hurry=null,over=false;
+function endTour(){trip++;over=false;$('tour').hidden=$('ghost').hidden=true;$('app').inert=false;$('desk').classList.remove('touring');if(cur)wires(100);hurry?.();if(Object.hasOwn(store,DEMO.id)){delete store[DEMO.id];keep()}}
+async function tour(){
+  const me=++trip,alive=()=>{if(me!==trip||cur!==DEMO)throw 0},hold=async ms=>{let k;await Promise.race([new Promise(r=>k=setTimeout(r,ms)),new Promise(r=>hurry=r)]);clearTimeout(k);hurry=null;alive()};
+  const say1=(t,ms)=>{$('tourtext').textContent=t;return hold(ms)},g=$('ghost');
+  const hand=async(el,fx=.5,fy=.5)=>{if(phone())el.scrollIntoView({block:'center'});const r=el.getBoundingClientRect();g.style.transform='translate('+(r.left+r.width*fx)+'px,'+(r.top+r.height*fy)+'px)';await wait(calm?0:900);alive()};
+  const tap=()=>{if(!calm)g.firstChild.animate([{transform:'scale(1)'},{transform:'scale(.78)'},{transform:'scale(1)'}],{duration:320})};
+  const keys=async(t,text,at0)=>{for(let n=0;n<text.length;n++){t.value=t.value.slice(0,at0+n)+text[n]+t.value.slice(at0+n);t.dispatchEvent(new Event('input'));await wait(calm?0:48);alive()}};
+  try{
+    $('tour').hidden=false;$('app').inert=true;$('desk').classList.add('touring');wires(100);g.hidden=calm;g.style.transform='translate('+innerWidth/2+'px,'+innerHeight*.6+'px)';
+    await say1('Mira sold many cakes but got little money. I start with the logs, never with the code.',4600);
+    const all=[...$('sheet').children],lines=all.filter(l=>l.textContent.includes('K11'));await hand(lines[0],.45);tap();pick(lines[0]);
+    await say1('Order K11 wants 3 cakes. Pressing its number shows only the lines about K11.',3600);
+    tap();lines[0].querySelector('u')?.click();await say1('3 cakes wanted, but only 12 charged. A lemon cake costs 12, so someone paid for one cake. Who counted?',5400);
+    const f=all.find(l=>l.dataset.s==='price.js');if(phone())f.scrollIntoView({block:'center'});$('unfollow')?.click();await hand(f,.5);tap();pick(f);await say1('Here: 3 x lemon = 12. It should be 36. The file that wrote this line is price.js.',4600);
+    go('think');await hand($('theory'),.3,.3);tap();$('tourtext').textContent='I write down what I think before I touch anything.';await keys($('theory'),'The price does not use the quantity.',0);await hold(1500);
+    const i=names().indexOf('price.js');go('read');await hand(f.querySelector('.src'),.5);tap();widen(i);go('fix');await wait(calm?0:500);alive();
+    const t=$('slab').children[i].querySelector('textarea');await hand(t,.45,.3);tap();await say1('This is price.js. It receives qty, but returns the price of one cake.',4200);
+    $('tourtext').textContent='The fix is small: multiply by qty.';await keys(t,' * qty',t.value.indexOf('= cake.price')+12);await say1('See the plug: price.js is changed, but customers still get the old code.',4400);
+    await hand($('deploy'));tap();$('tourtext').textContent='Deploy sends all three files, and the new logs print below.';$('deploy').click();await wait(300);while($('deploy').getAttribute('aria-disabled')==='true'){alive();await wait(100)}alive();
+    await say1('Open again: '+$('count').firstChild.textContent+'. Read, think, fix, deploy. That is the whole game.',6000);
+    g.hidden=true;$('app').inert=false;$('tourtext').textContent='Your turn. A real one is waiting.';$('tournext').textContent='Take my first call';over=true;
+  }catch(x){if(x){console.error(x);endTour()}}
+}
+$('tournext').onclick=()=>{if(over)location.hash=nextCase().id;else hurry?.()};$('tourstop').onclick=()=>{location.hash=''};
+
+// Start: always the board, and its bulbs write the name, also after a reload inside a case.
+{const c0=find(location.hash.slice(1)),c=c0&&c0!==DEMO?c0:nextCase();calling=c;street();ring(c);sunrise()}
