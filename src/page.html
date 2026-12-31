@@ -8,28 +8,32 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Midnight Call, a detective game for developers">
 <meta property="og:description" content="A website is down at night. Read its logs, fix the code, deploy, and see if it opens again. 60 cases in 10 categories, easy to hard.">
-<meta name="theme-color" content="#1d3a41">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%231d3a41%22%2F%3E%3Cpath%20d%3D%22M31%200h2v14h-2z%22%20fill%3D%22%23d9c08a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2241%22%20r%3D%228%22%20fill%3D%22%23ffe3ad%22%2F%3E%3Cpath%20d%3D%22M27%2012h10v6c12%205%2020%2011%2022%2023H5c2-12%2010-18%2022-23z%22%20fill%3D%22%23cf402c%22%2F%3E%3C%2Fsvg%3E">
-<meta name="claude:search" content="Midnight Call, a detective game for developers. A wall of bulbs writes the name, then the player presses one of 60 bulbs, each one a broken website, reads its logs, edits three connected JavaScript files, deploys them together and reads new logs made by really running the code. Cases are sorted by category and by easy, medium and hard. Light bulbs in the dark, chart paper with a red pen. Debugging puzzle, incident response, coding game.">
+<meta name="theme-color" content="#102a52">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23102a52%22%2F%3E%3Cpath%20d%3D%22M31%200h2v14h-2z%22%20fill%3D%22%23d9c08a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2241%22%20r%3D%228%22%20fill%3D%22%23ffe3ad%22%2F%3E%3Cpath%20d%3D%22M27%2012h10v6c12%205%2020%2011%2022%2023H5c2-12%2010-18%2022-23z%22%20fill%3D%22%23cf402c%22%2F%3E%3C%2Fsvg%3E">
+<meta name="claude:search" content="Midnight Call, a detective game for developers. A 3D desk lamp turns on in a dark room, then the player picks one of 60 broken websites, reads its logs, edits three connected JavaScript files, deploys them together and reads new logs made by really running the code. Cases are sorted by category and by easy, medium and hard. Blue wall, red lamp, chart paper with a red pen. Debugging puzzle, incident response, coding game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Hanken+Grotesk:wght@400;600&family=Martian+Mono:wdth,wght@75,400;75,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Hanken+Grotesk:wght@400;600&family=Martian+Mono:wdth,wght@75,400;75,600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>/*STYLE*/</style>
 </head>
 <body>
 <main>
 <div id="home">
 <section class="board" id="board">
-  <h1 class="sr">Midnight Call, a detective game for developers</h1>
-  <canvas class="bulbs" id="bulbs" aria-hidden="true"></canvas>
-  <div class="ask"><p class="tag" id="tag" aria-live="polite"></p><div class="calls"><button class="go" id="call">Answer the call</button><button class="chip" id="watch">Watch me solve one</button><button class="text" id="see">See all cases</button></div></div>
-  <div class="panel"><div class="lv3" aria-hidden="true"><span>Easy</span><span>Medium</span><span>Hard</span></div><div class="lines" id="houses" role="group" aria-label="Phone lines, one for each case"></div></div>
-  <p class="press">Each bulb is a broken website. Press one to answer it. It stays on when you fix it.</p>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="hero"><h1>Midnight Call</h1><p class="lead">Websites break at night. Read the logs, fix the code, and get them open again.</p>
+    <div class="calls"><button class="go" id="call">Answer the call</button><button class="chip" id="see">See all cases</button></div><p class="tag" id="tag"></p></div>
+  <button class="text" id="switch">Turn the lamp on</button>
 </section>
+<section class="how"><div class="in"><div class="player" id="player"><div class="scr" id="scr"><div class="bar"><b>Clover Cake Room</b><em id="pv-sign">Closed</em></div>
+<pre id="pv-code"></pre><div class="dep" id="pv-dep">Deploy my fix</div><div class="lg" id="pv-log"></div><svg class="cur" id="pv-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#111" stroke-width="1.5"/></svg></div>
+<p id="pv-cap"></p><div class="ctl"><button id="pv-play" aria-label="Play the demo"></button><button id="pv-re" aria-label="Start the demo again"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><input id="pv-seek" type="range" min="0" max="1000" value="0" aria-label="Demo position"></div></div><div><h2>How a case works</h2><ol id="steps"><li><b>Read</b> the logs and find the strange line.</li><li><b>Think</b> about what is wrong and write it down.</li><li><b>Fix</b> the code in any way that works.</li><li><b>Deploy</b> and read the new logs.</li></ol><button class="chip" id="watch">Watch it in the real game</button></div></div></section>
 <section class="street" id="street"><div class="in">
   <h2 id="streetname" tabindex="-1">Every case</h2>
   <p id="intro"></p>
-  <div class="tools"><input class="field" id="q" type="search" aria-label="Search all cases" placeholder="Search all cases"><button class="chip" data-l="" aria-pressed="true">Every level</button><button class="chip" data-l="easy" aria-pressed="false">Easy</button><button class="chip" data-l="medium" aria-pressed="false">Medium</button><button class="chip" data-l="hard" aria-pressed="false">Hard</button><button class="chip" id="allcats" aria-pressed="false">Every category</button></div>
+  <div class="cats" id="houses" role="group" aria-label="Categories"></div>
+  <div class="tools"><input class="field" id="q" type="search" aria-label="Search all cases" placeholder="Search all cases"><button class="chip" data-l="" aria-pressed="true">Every level</button><button class="chip" data-l="easy" aria-pressed="false">Easy</button><button class="chip" data-l="medium" aria-pressed="false">Medium</button><button class="chip" data-l="hard" aria-pressed="false">Hard</button></div>
   <ul class="list" id="list"></ul>
   <p class="none" id="none" hidden>No case matches. Try another word or level.</p>
   <div class="foot"><span>Every company and person here is invented. Your code and progress stay in this browser.</span><button class="text" id="clear">Clear my progress</button></div>
@@ -37,7 +41,7 @@
 </div>
 <section class="desk" id="desk" hidden><div class="app" id="app" data-step="read">
   <div class="caller" id="caller">
-    <button class="text" id="back">Back to the board</button>
+    <button class="text" id="back">Back to all cases</button>
     <h2 id="ctitle" tabindex="-1"></h2><p id="symptom"></p><p class="says" id="says"></p>
     <nav class="path" id="path" aria-label="Steps"><span class="pull" aria-hidden="true"></span><button data-s="read">Read</button><button data-s="think">Think</button><button data-s="fix">Fix</button><button data-s="deploy">Deploy</button></nav>
     <div class="strip"><div class="sign" id="sign">Closed</div><div class="count" id="count"></div></div>
@@ -50,7 +54,7 @@
     <div class="slab" id="slab"></div>
     <div class="keys" id="keys" aria-label="Symbols"></div>
     <div class="slots" id="slots" role="group" aria-label="Files"></div>
-    <div class="under"><button class="chip" id="undo">Undo my changes</button><button class="go" id="deploy">Deploy all three</button><button class="chip" id="restart">Restart server</button></div>
+    <div class="under"><button class="chip" id="undo">Undo my changes</button><button class="go" id="deploy">Deploy my fix<small id="dsub"></small></button><button class="chip" id="restart">Restart only<small id="rsub"></small></button></div>
     <div class="low" id="low" aria-live="polite"></div>
     <div class="paper" id="paper">
       <div class="machine" id="machine"><span class="pen" aria-hidden="true"></span><input class="field" id="find" type="search" aria-label="Search the logs" placeholder="Search the logs"><button class="chip lv" data-v="" aria-pressed="true">All</button><button class="chip lv" data-v="WARN" aria-pressed="false">Warnings</button><button class="chip lv" data-v="ERROR" aria-pressed="false">Errors</button><button class="chip" id="skip" hidden>Skip</button><span class="mlabel" id="mlabel"></span></div>
