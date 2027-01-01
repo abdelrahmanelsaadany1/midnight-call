@@ -106,7 +106,7 @@ h2{font:800 clamp(36px,4.4vw,64px)/1 var(--big);letter-spacing:-.03em;margin:0 0
 .pen{position:absolute;left:0;bottom:-4px;width:12px;height:22px;background:var(--red);z-index:2;clip-path:polygon(50% 100%,100% 55%,100% 0,0 0,0 55%);transform:translateX(var(--pen,6px));transition:transform .25s var(--soft)}
 .mlabel{font-size:15px;color:var(--mute);margin-inline-start:auto}
 .note{display:flex;flex-direction:column;gap:8px;grid-row:span 2}
-.note label{font-weight:600}
+.nhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.note label{font-weight:600}#saved{font-size:15px;color:var(--mute)}#nwhy{margin:-4px 0 2px;font-size:15px;line-height:1.4;color:var(--mute)}#clue{align-self:flex-start;font-size:16px}#clue:disabled{color:var(--mute);text-decoration:none;cursor:default}.mine{white-space:pre-line;padding:10px 12px;background:var(--light);color:var(--ink);border-radius:3px;max-height:9em;overflow:auto}
 .note textarea{flex:1;min-height:110px;width:100%;font:17px/1.45 "Hanken Grotesk",sans-serif;color:var(--ink);background:var(--light);border:0;border-radius:3px;padding:12px 14px;resize:none}.note textarea::placeholder{color:#5f5230}
 .note ol{margin:0;padding:0 0 0 20px;font-size:16px;line-height:1.4}.note li{margin-bottom:5px}
 
@@ -136,12 +136,19 @@ h2{font:800 clamp(36px,4.4vw,64px)/1 var(--big);letter-spacing:-.03em;margin:0 0
 details{margin-top:20px;max-width:74ch}summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:600}details li{font:14px/1.7 var(--mono);font-stretch:75%;overflow-wrap:anywhere}
 
 
-.tour{position:fixed;left:50%;bottom:22px;z-index:30;translate:-50% 0;display:flex;align-items:center;gap:10px;width:min(820px,100vw - 24px);padding:14px 16px 14px 22px;background:var(--bone);color:var(--ink);border-radius:5px;box-shadow:0 18px 50px rgba(0,0,0,.45)}.tour p{flex:1;margin:0;font-size:18px;line-height:1.35;font-weight:600}.tour .chip{white-space:nowrap}.tour .chip:hover{background:#e2d7c0}
+.tour{position:fixed;left:50%;bottom:22px;z-index:30;translate:-50% 0;display:flex;align-items:center;gap:10px;width:min(820px,100vw - 24px);padding:14px 16px 14px 22px;background:var(--bone);color:var(--ink);border-radius:5px;box-shadow:0 18px 50px rgba(0,0,0,.45)}.tour p{flex:1;margin:0;font-size:18px;line-height:1.35;font-weight:600}.tour .words{flex:1}.tour small{display:block;margin-bottom:3px;font-size:15px;color:#5c5546}.tour .go{min-height:48px}.tour button{white-space:nowrap}.tour .chip:hover{background:#e2d7c0}
+/* In the demo nothing but the two buttons looks like a button, and only the part being explained is bright. */
+.touring,.touring *{cursor:default}.touring .tour button{cursor:pointer}
+#clue+#hints:empty{display:none}
+.touring :is(#clue,.reply button,.reply a,#back,#undo,#restart,#hint,.caller details,.machine .chip,.machine .field,.wires .c:nth-child(4)){visibility:hidden}
+.touring :is(.caller>*,.slab,.under,.paper,.wires){transition:opacity .5s}
+.touring :is(.caller>:not(h2,p),.slab,.under,.paper,.wires){opacity:.28}
+.touring[data-look=logs] .paper,.touring[data-look=note] .caller>:is(.note,.path),.touring[data-look=code] .slab,.touring[data-look=deploy] :is(.slab,.under,.wires),.touring[data-look=result] :is(.slab,.paper,.caller>.strip,.caller>.reply){opacity:1}
 .ghost{position:fixed;left:0;top:0;z-index:29;width:34px;pointer-events:none;transition:transform .85s cubic-bezier(.5,0,.15,1)}.ghost svg{display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
 @media(min-width:1001px) and (min-height:620px){
   .desk{height:100svh;overflow:clip}.app{height:100%;grid-template-columns:clamp(270px,21vw,350px) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
   .path button{font-size:clamp(15.5px,1.2vw,19px)}
-  .touring .app{height:calc(100% - 100px)}
+  .touring .app{height:calc(100% - 128px)}
   .caller{overflow-y:auto;overscroll-behavior:contain;padding:0 8px 24px 4px;scrollbar-width:none;-webkit-mask:linear-gradient(#000 calc(100% - 24px),transparent);mask:linear-gradient(#000 calc(100% - 24px),transparent)}.caller::-webkit-scrollbar{display:none}
   .rig{display:grid;grid-template-rows:minmax(0,1.08fr) auto auto minmax(0,1fr)}#slab{grid-row:1}.under{grid-row:2}.low{grid-row:3}.paper{grid-row:4}.slab{min-height:0;grid-template-rows:minmax(0,1fr)}.bay{min-height:0}.code{height:auto;flex:1;min-height:0}.paper{min-height:0}.sheet{height:auto}
 }
@@ -166,6 +173,6 @@ details{margin-top:20px;max-width:74ch}summary{cursor:pointer;min-height:44px;pa
   .rig>*,.rig>.slab[data-w],.app .note,.app .reply{display:none}
   [data-step=read] .paper,[data-step=deploy] .paper,[data-step=think] .note{display:flex!important}[data-step=deploy] .reply,[data-step=deploy] .low:not(:empty),[data-step=fix] .low:not(:empty),[data-step=fix] .slab,[data-step=fix] .wires,[data-step=fix] .keys{display:block!important}[data-step=fix] .keys{display:flex!important}
   [data-step=fix] .under,[data-step=deploy] .under,[data-step=fix] .slots{display:grid!important}[data-step=deploy] .under{padding:0 0 12px}[data-step=deploy] .machine .field,[data-step=deploy] .machine .chip:not(#skip){display:none}
-  .tour{flex-wrap:wrap;bottom:8px;padding:12px 14px}.tour p{flex:1 0 100%;font-size:16px}
+  .tour{flex-wrap:wrap;bottom:8px;padding:12px 14px}.tour .words{flex:1 0 100%}.tour p{font-size:16px}.tour button{flex:1 1 auto;padding-inline:10px;font-size:16px}.touring .machine :is(.chip,.field){display:none}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}}

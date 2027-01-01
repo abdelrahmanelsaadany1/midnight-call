@@ -52,7 +52,7 @@
     <nav class="path" id="path" aria-label="Steps"><span class="pull" aria-hidden="true"></span><button data-s="read">Read</button><button data-s="think">Think</button><button data-s="fix">Fix</button><button data-s="deploy">Deploy</button></nav>
     <div class="strip"><div class="sign" id="sign">Closed</div><div class="count" id="count"></div></div>
     <div class="reply" id="reply" aria-live="polite"></div>
-    <div class="note" id="note"><label for="theory">What do you think is broken?</label><textarea id="theory" placeholder="I think it breaks because..."></textarea><ol id="hints" aria-live="polite"></ol><button class="chip" id="hint">Give me a hint</button></div>
+    <div class="note" id="note"><div class="nhead"><label for="theory">My notes</label><span id="saved" role="status"></span></div><p id="nwhy">A private place to think. You can leave it empty, nothing here is checked.</p><textarea id="theory" aria-describedby="nwhy" placeholder="Strange lines, ideas, questions..."></textarea><button class="text" id="clue" disabled></button><ol id="hints" aria-live="polite"></ol><button class="chip" id="hint">Give me a hint</button></div>
     <details><summary>What can my code use?</summary><ul id="uses"></ul><p>You can also use log.info(...), log.warn(...), log.error(...) and sleep(ms). Your own log lines help you investigate. Ctrl+Enter deploys.</p></details>
   </div>
   <div class="rig" id="rig">
@@ -68,7 +68,7 @@
     </div>
   </div>
 </div>
-<div class="tour" id="tour" hidden><p id="tourtext" aria-live="polite"></p><button class="chip" id="tournext">Next</button><button class="chip" id="tourstop">Stop demo</button></div><div class="ghost" id="ghost" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#f7efdf" stroke="#14262b" stroke-width="1.5"/></svg></div>
+<div class="tour" id="tour" hidden><div class="words"><small id="tournote">You are watching a demo. Only these two buttons work.</small><p id="tourtext" aria-live="polite"></p></div><button class="go" id="tournext">Next</button><button class="chip" id="tourstop">Stop demo</button></div><div class="ghost" id="ghost" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#f7efdf" stroke="#14262b" stroke-width="1.5"/></svg></div>
 </section>
 </main>
 <script>/*SCRIPT*/</script>

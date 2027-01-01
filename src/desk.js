@@ -30,7 +30,7 @@ function label(){$('mlabel').innerHTML=follow?'Only '+esc(follow)+' <button clas
 function setSign(ok){const s=$('sign');if(s.classList.contains('open')===ok)return;const set=()=>{s.textContent=ok?'Open':'Closed';s.classList.toggle('open',ok)};
   if(calm)return set();const me=cur;s.animate([{transform:'perspective(400px) rotateX(0)'},{transform:'perspective(400px) rotateX(90deg)'}],{duration:170,easing:'ease-in'});setTimeout(()=>{if(cur!==me)return;set();s.animate([{transform:'perspective(400px) rotateX(-90deg)'},{transform:'perspective(400px) rotateX(0)'}],{duration:480,easing:'cubic-bezier(.22,.9,.18,1)'})},170)}
 async function print(night,title,slow){
-  const me=cur,sh=$('sheet');sh.innerHTML='';sh.removeAttribute('aria-activedescendant');let prev=0;
+  const me=cur,sh=$('sheet');sh.innerHTML='';clueOn();sh.removeAttribute('aria-activedescendant');let prev=0;
   sh.append(row({t:night.lines[0]?.t??cur.start??0,lv:'ship',src:'server',text:title,m:0},0));
   const total=slow&&!calm?(fast?1400:3800):0,n=night.lines.length;skip=!total;$('skip').hidden=skip;const t0=performance.now();let i=0;
   while(i<n){
@@ -42,9 +42,11 @@ async function print(night,title,slow){
   $('skip').hidden=true;if(slow)fast=true;return true;
 }
 const sheet=$('sheet');let at=-1;
-function pick(d){sheet.querySelector('.cur')?.classList.remove('cur');if(!d)return;d.classList.add('cur');sheet.setAttribute('aria-activedescendant',d.id);d.scrollIntoView({block:'nearest'})}
+const clueText=d=>d.querySelector('.src').textContent+': '+d.querySelector('p').textContent;
+function clueOn(d){const on=!!d&&!d.classList.contains('ship');$('clue').disabled=!on;$('clue').textContent=on?'Copy the marked log line here':'Click a log line to copy it here'}
+function pick(d){sheet.querySelector('.cur')?.classList.remove('cur');if(!d)return;d.classList.add('cur');clueOn(d);sheet.setAttribute('aria-activedescendant',d.id);d.scrollIntoView({block:'nearest'})}
 function openFile(d){if(d.dataset.s in cur.files){pick(d);widen(names().indexOf(d.dataset.s),true);go('fix')}}
-sheet.addEventListener('click',e=>{const u=e.target.closest('u'),d=e.target.closest('.line');if(u){follow=follow===u.textContent?'':u.textContent;sift();return}if(d&&!String(getSelection())&&d.classList.contains('f'))openFile(d)});
+sheet.addEventListener('click',e=>{const u=e.target.closest('u'),d=e.target.closest('.line');if(u){follow=follow===u.textContent?'':u.textContent;sift();return}if(!d||String(getSelection()))return;if(d.classList.contains('f'))openFile(d);else if(!d.classList.contains('ship'))pick(d)});
 sheet.addEventListener('keydown',e=>{const all=[...sheet.children].filter(d=>!d.hidden),i=all.findIndex(d=>d.classList.contains('cur'));
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();pick(all[Math.max(0,Math.min(all.length-1,i+(e.key==='ArrowDown'?1:-1)))])}
   else if(e.key==='Enter'&&all[i])openFile(all[i]);
@@ -110,7 +112,9 @@ function go(s,jump){
 }
 $('path').onclick=e=>{const b=e.target.closest('[data-s]');if(b)go(b.dataset.s,true)};
 $('sheet').onfocus=()=>{if(!phone()&&!busy)go('read')};$('theory').onfocus=()=>{if(!phone())go('think')};
-$('theory').oninput=e=>{mem(cur.id).theory=e.target.value;keep()};
+// Notes: only for the player. Saved while typing, never checked, shown next to the real cause at the end.
+$('theory').oninput=e=>{mem(cur.id).theory=e.target.value;$('saved').textContent=keep()?'Saved':'Not saved: this browser blocks it'};
+$('clue').onclick=()=>{const d=$('sheet').querySelector('.cur');if(!d)return;const t=$('theory'),line=clueText(d);t.value=t.value.trimEnd()+(t.value.trim()?'\n':'')+line+'\n';t.dispatchEvent(new Event('input'));t.scrollTop=t.scrollHeight};
 function hints(){const m=mem(cur.id),n=m.hints||0;$('hints').innerHTML=cur.hints.slice(0,n).map(h=>'<li>'+esc(h)+'</li>').join('');$('hint').textContent=n<3?(n?'Give me another hint':'Give me a hint'):'Show me the fix'}
 $('hint').onclick=()=>{const m=mem(cur.id);if(!phone())setTimeout(()=>$('hint').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'}),60);if((m.hints||0)<3){m.hints=(m.hints||0)+1;keep();hints();wires(60)}else{m.helped=true;put(cur.fix);m.code={...S.code};keep();const i=names().findIndex(f=>cur.fix[f]);widen(i,true);go('fix');say('<p>The fix is in the code now. Compare it with the logs, then deploy it.</p>','low')}};
 const say=(h,id='reply')=>{const at=$(id);at.innerHTML=h;wires(120);if(h&&!calm)at.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.22,.9,.18,1)'})};
@@ -144,7 +148,7 @@ $('deploy').onclick=async()=>{
 };
 function win(){
   const m=mem(cur.id),c=cur,first1=!m.done;if(first1&&c!==DEMO)fresh=c.id;if(m.done!=='yes')m.done=m.helped?'help':'yes';keep();$('desk').classList.add('won');const nx=nextCase(c),th=(m.theory||'').trim();
-  say('<h3 id="won" tabindex="-1">'+esc(c.site)+' is open again</h3><p>'+esc(c.explain)+'</p><p>Developers call this: <b>'+esc(c.bugName)+'</b>.</p>'+(th?'<p>You thought: "'+esc(th)+'"</p>':'')+'<p>'+m.deploys+(m.deploys===1?' deploy':' deploys')+', '+(m.hints||0)+(m.hints===1?' hint':' hints')+(m.helped?', and the fix was shown':'')+'.</p><div class="do"><button class="go" id="next">Next case: '+esc(nx.title)+'</button><button class="chip" id="home2">Back to all cases</button></div>');
+  say('<h3 id="won" tabindex="-1">'+esc(c.site)+' is open again</h3><p>'+esc(c.explain)+'</p><p>Developers call this: <b>'+esc(c.bugName)+'</b>.</p>'+(th?'<p>Your notes, to compare:</p><p class="mine">'+esc(th)+'</p>':'')+'<p>'+m.deploys+(m.deploys===1?' deploy':' deploys')+', '+(m.hints||0)+(m.hints===1?' hint':' hints')+(m.helped?', and the fix was shown':'')+'.</p><div class="do"><button class="go" id="next">Next case: '+esc(nx.title)+'</button><button class="chip" id="home2">Back to all cases</button></div>');
   $('next').onclick=()=>location.hash=nx.id;$('home2').onclick=()=>location.hash='';
   $('won').focus({preventScroll:true});showReply();
 }
@@ -163,7 +167,7 @@ async function openCase(c){
   S={live:{...o},code:{...o,...(m.code||{})},release:1,good:null};
   if(!$('home').hidden)homeY=scrollY;$('home').hidden=true;$('desk').hidden=false;$('desk').classList.remove('won');scrollTo(0,0);$('caller').scrollTop=0;$('tournext').textContent='Next';document.title=c.title+', Midnight Call';
   $('ctitle').textContent=c.title;$('symptom').textContent=c.site+'. '+c.symptom;$('says').textContent=c.says.who+': "'+c.says.text+'"';$('uses').innerHTML=c.tools.map(t=>'<li>'+esc(t)+'</li>').join('');
-  $('theory').value=m.theory||'';level=seek=follow=$('find').value='';$('reply').innerHTML=$('low').innerHTML='';$('sheet').innerHTML='';$('count').textContent='';$('sign').textContent='Closed';$('sign').classList.remove('open');sagTo=0;$('rig').classList.remove('off');
+  $('theory').value=m.theory||'';$('saved').textContent=m.theory?'Saved':'';clueOn();level=seek=follow=$('find').value='';$('reply').innerHTML=$('low').innerHTML='';$('sheet').innerHTML='';$('count').textContent='';$('sign').textContent='Closed';$('sign').classList.remove('open');sagTo=0;$('rig').classList.remove('off');
   bays();delete $('slab').dataset.w;$('slab').children[0].classList.add('on');$('slots').children[0].setAttribute('aria-pressed','true');hints();sift();go('read');$('ctitle').focus({preventScroll:true});wires(500);
   if(!calm&&phone()){from=null;$('desk').animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'})}else if(!calm){const x=from?from.x:innerWidth/2,y=from?from.y:innerHeight/2;from=null;$('desk').animate([{clipPath:'circle(16px at '+x+'px '+y+'px)'},{clipPath:'circle(150vmax at '+x+'px '+y+'px)'}],{duration:850,easing:'cubic-bezier(.6,0,.15,1)'})}
   working(true);const r=await run(c,S.live);if(cur!==c)return;working(false);
@@ -176,30 +180,33 @@ addEventListener('hashchange',route);
 
 // The demo: a ghost hand solves one small case with the real buttons and a real deploy.
 let trip=0,hurry=null,over=false;
-function endTour(){trip++;over=false;$('tour').hidden=$('ghost').hidden=true;$('app').inert=false;$('desk').classList.remove('touring');if(cur)wires(100);hurry?.();if(Object.hasOwn(store,DEMO.id)){delete store[DEMO.id];keep()}}
+function endTour(){trip++;over=false;$('tour').hidden=$('ghost').hidden=true;$('app').inert=false;$('desk').classList.remove('touring');delete $('desk').dataset.look;if(cur)wires(100);hurry?.();if(Object.hasOwn(store,DEMO.id)){delete store[DEMO.id];keep()}}
 async function tour(){
   const me=++trip,alive=()=>{if(me!==trip||cur!==DEMO)throw 0},hold=async ms=>{let k;await Promise.race([new Promise(r=>k=setTimeout(r,ms)),new Promise(r=>hurry=r)]);clearTimeout(k);hurry=null;alive()};
   const say1=(t,ms)=>{$('tourtext').textContent=t;return hold(ms)},g=$('ghost');
   const hand=async(el,fx=.5,fy=.5)=>{if(phone())el.scrollIntoView({block:'center'});const r=el.getBoundingClientRect();g.style.transform='translate('+(r.left+r.width*fx)+'px,'+(r.top+r.height*fy)+'px)';await wait(calm?0:900);alive()};
+  const look=w=>$('desk').dataset.look=w;
   const tap=()=>{if(!calm)g.firstChild.animate([{transform:'scale(1)'},{transform:'scale(.78)'},{transform:'scale(1)'}],{duration:320})};
   const keys=async(t,text,at0)=>{for(let n=0;n<text.length;n++){t.value=t.value.slice(0,at0+n)+text[n]+t.value.slice(at0+n);t.dispatchEvent(new Event('input'));await wait(calm?0:48);alive()}};
   try{
-    $('tour').hidden=false;$('app').inert=true;$('desk').classList.add('touring');wires(100);g.hidden=calm;g.style.transform='translate('+innerWidth/2+'px,'+innerHeight*.6+'px)';
+    $('tour').hidden=false;$('tourstop').textContent='Stop demo';$('tournote').hidden=false;look('logs');$('app').inert=true;$('desk').classList.add('touring');wires(100);g.hidden=calm;g.style.transform='translate('+innerWidth/2+'px,'+innerHeight*.6+'px)';
     await say1('Mira sold many cakes but got little money. I start with the logs, never with the code.',4600);
     const all=[...$('sheet').children],lines=all.filter(l=>l.textContent.includes('K11'));await hand(lines[0],.45);tap();pick(lines[0]);
     await say1('Order K11 wants 3 cakes. Pressing its number shows only the lines about K11.',3600);
     tap();lines[0].querySelector('u')?.click();await say1('3 cakes wanted, but only 12 charged. A lemon cake costs 12, so someone paid for one cake. Who counted?',5400);
     const f=all.find(l=>l.dataset.s==='price.js');if(phone())f.scrollIntoView({block:'center'});$('unfollow')?.click();await hand(f,.5);tap();pick(f);await say1('Here: 3 x lemon = 12. It should be 36. The file that wrote this line is price.js.',4600);
-    go('think');await hand($('theory'),.3,.3);tap();$('tourtext').textContent='I write down what I think before I touch anything.';await keys($('theory'),'The price does not use the quantity.',0);await hold(1500);
-    const i=names().indexOf('price.js');go('read');await hand(f.querySelector('.src'),.5);tap();widen(i);go('fix');await wait(calm?0:500);alive();
+    go('think');look('note');await hand($('theory'),.3,.3);tap();$('tourtext').textContent='These are my notes. Nobody checks them, they only help me think.';await keys($('theory'),'The price does not use the quantity.',0);await hold(1500);
+    const i=names().indexOf('price.js');go('read');look('logs');await hand(f.querySelector('.src'),.5);tap();look('code');widen(i);go('fix');await wait(calm?0:500);alive();
     const t=$('slab').children[i].querySelector('textarea');await hand(t,.45,.3);tap();await say1('This is price.js. It receives qty, but returns the price of one cake.',4200);
     $('tourtext').textContent='The fix is small: multiply by qty.';await keys(t,' * qty',t.value.indexOf('= cake.price')+12);await say1('See the plug: price.js is changed, but customers still get the old code.',4400);
-    await hand($('deploy'));tap();$('tourtext').textContent='Deploy sends my new code live. Restart would only run the old code again.';$('deploy').click();await wait(300);while($('deploy').getAttribute('aria-disabled')==='true'){alive();await wait(100)}alive();
+    look('deploy');await hand($('deploy'));tap();$('tourtext').textContent='Deploy sends my new code live. Then I read the new logs.';$('deploy').click();await wait(300);while($('deploy').getAttribute('aria-disabled')==='true'){alive();await wait(100)}alive();look('result');
     await say1('Open again: '+$('count').firstChild.textContent+'. Read, think, fix, deploy. That is the whole game.',6000);
-    g.hidden=true;$('app').inert=false;$('tourtext').textContent='Your turn. Now try a real case.';$('tournext').textContent='Solve my first case';over=true;
+    g.hidden=true;$('tournote').hidden=true;$('tourstop').textContent='Back to all cases';$('tourtext').textContent='Your turn. Now try a real case.';$('tournext').textContent='Solve my first case';over=true;
   }catch(x){if(x){console.error(x);endTour()}}
 }
 $('tournext').onclick=()=>{if(over)location.hash=nextCase().id;else hurry?.()};$('tourstop').onclick=()=>{location.hash=''};
+// A press anywhere else in the demo points back to the two buttons that work.
+$('desk').addEventListener('click',e=>{if($('desk').classList.contains('touring')&&!e.target.closest('#tour')&&!calm)$('tour').animate([{scale:1},{scale:1.035},{scale:1}],{duration:420,easing:'ease-out'})});
 
 // Start: always the home page, and its lamp turns on, also after a reload inside a case.
 {const c0=find(location.hash.slice(1)),c=c0&&c0!==DEMO?c0:nextCase();calling=c;street();ring(c);sunrise()}

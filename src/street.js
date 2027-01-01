@@ -4,7 +4,7 @@ const CATS=['Shops','Tickets','Food','Banking','Health','Travel','Games','Chat',
 CASES.sort((a,b)=>CATS.indexOf(a.category)-CATS.indexOf(b.category)||LEVELS.indexOf(a.level)-LEVELS.indexOf(b.level));
 const FIRST=['total-is-1205','coupon-leak'],find=id=>id===DEMO.id?DEMO:CASES.find(c=>c.id===id);
 const KEY='nightshift-v2';let store={};try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
-const mem=id=>Object.hasOwn(store,id)?store[id]:store[id]={},keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch{}};
+const mem=id=>Object.hasOwn(store,id)?store[id]:store[id]={},keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));return true}catch{return false}};
 const done=id=>Object.hasOwn(store,id)?store[id].done:'';
 // A case is a broken desk lamp. It stands up and lights when the case is solved.
 const LAMP='<svg class="lamp" viewBox="0 0 44 40" aria-hidden="true"><path class="arm" d="M20 37h18M29 37l5-14"/><g class="top"><path class="arm" d="M34 23L23 11"/><g transform="translate(23 11) rotate(36)"><path class="ray" d="M-6 9h12l6 17h-24z"/><path class="shade" d="M-2.6-2.5h5.2l5 11.5h-15.2z"/></g></g></svg>';
