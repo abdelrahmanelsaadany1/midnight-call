@@ -12,9 +12,9 @@ function picture(){
 }
 function film(on){if(on&&clock>=LEN)clock=0;playing=on;$('pv-play').innerHTML=on?ICON.pause:ICON.play;$('pv-play').setAttribute('aria-label',on?'Pause the demo':'Play the demo');$('player').classList.toggle('on',on);if(!on)picture();if(on){stamp=performance.now();requestAnimationFrame(reel)}}
 function reel(now){if(!playing)return;clock=Math.min(LEN,clock+Math.max(0,now-stamp)/1000);stamp=now;picture();if(clock>=LEN)film(false);else requestAnimationFrame(reel)}
-$('player').addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!held&&!calm&&!playing)film(true)});
+$('player').addEventListener('pointerenter',e=>{if(lit&&e.pointerType==='mouse'&&!held&&!calm&&!playing)film(true)});
 // It plays once by itself after the light is on, and rests when nobody can see it.
-let first=true,seen=false;new IntersectionObserver(l=>{seen=l[0].isIntersecting;if(!seen&&playing)film(false);else if(seen&&first&&!calm)setTimeout(()=>{if(first&&seen&&!held&&!playing){first=false;film(true)}},2600)},{threshold:.4}).observe($('scr'));
-$('pv-play').onclick=$('scr').onclick=()=>{first=false;held=playing;film(!playing)};$('pv-re').onclick=()=>{clock=0;held=false;picture();film(true)};$('pv-seek').oninput=e=>{clock=e.target.value/1000*LEN;picture()};film(false);clock=LEN>0?2.7:0;picture();clock=0;
+let first=true,seen=false;new IntersectionObserver(l=>{seen=l[0].isIntersecting;if(!seen&&playing)film(false);else if(seen&&first&&!calm)opened.then(()=>{if(first&&seen&&!held&&!playing){first=false;film(true)}})},{threshold:.4}).observe($('scr'));
+$('pv-play').onclick=$('scr').onclick=()=>{first=false;held=playing;film(!playing)};$('pv-re').onclick=()=>{clock=0;held=false;picture();film(true)};$('pv-seek').oninput=e=>{clock=e.target.value/1000*LEN;picture()};film(false);clock=2.5;picture();
 
 }

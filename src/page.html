@@ -24,14 +24,12 @@
   <div class="hero"><p class="big">Grab your coffee and solve a real bug.</p><p class="lead">60 broken websites. Read the logs, find the bug, fix the code and deploy it.</p>
     <div class="calls"><button class="go" id="call">Start solving</button><button class="chip" id="see">Browse all cases</button></div><p class="tag" id="tag"></p><p class="free">Free, no sign-up, plain JavaScript.</p></div>
   <div class="room" id="room"><div aria-hidden="true">
-    <picture><source media="(max-width:900px) and (orientation:portrait),(max-aspect-ratio:1/1)" srcset="/*tall-warm*/"><img class="warm" src="/*wide-warm*/" alt="" fetchpriority="high"></picture>
     <picture><source media="(max-width:900px) and (orientation:portrait),(max-aspect-ratio:1/1)" srcset="/*tall-lit*/"><img class="full" src="/*wide-lit*/" alt="" fetchpriority="high"></picture>
     <svg class="steam" viewBox="0 0 60 120"><path d="M24 118C10 92 36 78 24 52S18 22 26 4"/><path d="M37 118C50 94 26 76 38 50S44 20 35 2"/></svg></div>
     <div class="player" id="player"><div class="scr" id="scr"><div class="bar"><b>Clover Cake Room</b><em id="pv-sign">Closed</em></div>
 <pre id="pv-code"></pre><div class="dep" id="pv-dep">Deploy my fix</div><div class="lg" id="pv-log"></div><svg class="cur" id="pv-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#111" stroke-width="1.5"/></svg></div>
 <p id="pv-cap"></p><div class="ctl"><button id="pv-play" aria-label="Play the demo"></button><button id="pv-re" aria-label="Start the demo again"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><input id="pv-seek" type="range" min="0" max="1000" value="0" aria-label="Demo position"></div></div>
   </div>
-  <script>{const b=document.getElementById('board'),go=()=>b.classList.add('on');Promise.all([...b.querySelectorAll('img')].map(i=>i.decode())).then(go,go)}</script>
 </section>
 <section class="street" id="street"><div class="in">
   <h2 id="streetname" tabindex="-1">Cases</h2>
