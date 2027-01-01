@@ -1,5 +1,5 @@
 export default {
-  id: 'total-is-1205', title: 'The 17 order that cost 1205', category: 'Shops', level: 'easy',
+  id: 'total-is-1205', title: 'A small order charged 1205', category: 'Shops', level: 'easy',
   site: 'Juniper Tea Post', symptom: 'Some customers with a small delivery order are asked for a huge amount.',
   says: { who: 'Nadia, shop owner', text: 'The bank keeps refusing our customers. I think the bank got too strict with its card limits.' },
   family: 'text joined to number', clue: 'a total that looks glued', bugName: 'String concatenation (type coercion)', goal: 'orders handled correctly',

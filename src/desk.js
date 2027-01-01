@@ -165,12 +165,12 @@ async function openCase(c){
   $('ctitle').textContent=c.title;$('symptom').textContent=c.site+'. '+c.symptom;$('says').textContent=c.says.who+': "'+c.says.text+'"';$('uses').innerHTML=c.tools.map(t=>'<li>'+esc(t)+'</li>').join('');
   $('theory').value=m.theory||'';level=seek=follow=$('find').value='';$('reply').innerHTML=$('low').innerHTML='';$('sheet').innerHTML='';$('count').textContent='';$('sign').textContent='Closed';$('sign').classList.remove('open');sagTo=0;$('rig').classList.remove('off');
   bays();delete $('slab').dataset.w;$('slab').children[0].classList.add('on');$('slots').children[0].setAttribute('aria-pressed','true');hints();sift();go('read');$('ctitle').focus({preventScroll:true});wires(500);
-  if(!calm){const x=from?from.x:innerWidth/2,y=from?from.y:innerHeight/2;from=null;$('desk').animate([{clipPath:'circle(16px at '+x+'px '+y+'px)'},{clipPath:'circle(150vmax at '+x+'px '+y+'px)'}],{duration:850,easing:'cubic-bezier(.6,0,.15,1)'})}
+  if(!calm&&phone()){from=null;$('desk').animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'})}else if(!calm){const x=from?from.x:innerWidth/2,y=from?from.y:innerHeight/2;from=null;$('desk').animate([{clipPath:'circle(16px at '+x+'px '+y+'px)'},{clipPath:'circle(150vmax at '+x+'px '+y+'px)'}],{duration:850,easing:'cubic-bezier(.6,0,.15,1)'})}
   working(true);const r=await run(c,S.live);if(cur!==c)return;working(false);
   if(!r.built){say('<p><b>This case could not start.</b> '+esc(r.msg)+'</p>');return}
   const n=r.runs[0];await print(n,'the night so far, release 1',false);if(cur!==c)return;S.good=n.good+' of '+n.total;count(n);$('sheet').scrollTop=0;wires(200);
 }
-function goHome(){endTour();cur=null;$('desk').hidden=true;$('home').hidden=false;document.title='Midnight Call';calling=nextCase();street();ring(calling);scrollTo(0,homeY);measure()}
+function goHome(){endTour();cur=null;$('desk').hidden=true;$('home').hidden=false;document.title='Midnight Call';calling=nextCase();street();ring(calling);scrollTo(0,homeY)}
 function route(){const c=find(location.hash.slice(1));if(c!==DEMO)endTour();if(c){if(cur!==c)openCase(c).then(()=>{if(c===DEMO&&cur===c)tour()})}else if(cur)goHome()}
 addEventListener('hashchange',route);
 
@@ -202,4 +202,4 @@ async function tour(){
 $('tournext').onclick=()=>{if(over)location.hash=nextCase().id;else hurry?.()};$('tourstop').onclick=()=>{location.hash=''};
 
 // Start: always the home page, and its lamp turns on, also after a reload inside a case.
-{const c0=find(location.hash.slice(1)),c=c0&&c0!==DEMO?c0:nextCase();calling=c;street();ring(c);if(CASES.some(c=>done(c.id)))$('home').append($('how'));sunrise()}
+{const c0=find(location.hash.slice(1)),c=c0&&c0!==DEMO?c0:nextCase();calling=c;street();ring(c);sunrise()}

@@ -6,28 +6,33 @@
 <title>Midnight Call</title>
 <meta name="description" content="A website is down at night. Read its logs, fix the code, deploy, and see if it opens again. 60 cases in 10 categories, easy to hard.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Midnight Call, a detective game for developers">
+<meta property="og:title" content="Midnight Call, debugging practice for developers">
 <meta property="og:description" content="A website is down at night. Read its logs, fix the code, deploy, and see if it opens again. 60 cases in 10 categories, easy to hard.">
 <meta name="theme-color" content="#102a52">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23102a52%22%2F%3E%3Cpath%20d%3D%22M31%200h2v14h-2z%22%20fill%3D%22%23d9c08a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2241%22%20r%3D%228%22%20fill%3D%22%23ffe3ad%22%2F%3E%3Cpath%20d%3D%22M27%2012h10v6c12%205%2020%2011%2022%2023H5c2-12%2010-18%2022-23z%22%20fill%3D%22%23cf402c%22%2F%3E%3C%2Fsvg%3E">
-<meta name="claude:search" content="Midnight Call, a detective game for developers. A 3D desk lamp turns on in a dark room, then the player picks one of 60 broken websites, reads its logs, edits three connected JavaScript files, deploys them together and reads new logs made by really running the code. Cases are sorted by category and by easy, medium and hard. Blue wall, red lamp, chart paper with a red pen. Debugging puzzle, incident response, coding game.">
+<meta name="claude:search" content="Midnight Call, debugging practice for developers. The player picks one of 60 broken websites, reads its logs, edits three connected JavaScript files, deploys them together and reads new logs made by really running the code. Cases are sorted by category and by easy, medium and hard. Debugging practice, incident response, coding exercises.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Hanken+Grotesk:wght@400;600&family=Martian+Mono:wdth,wght@75,400;75,600&display=swap" rel="stylesheet">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>/*STYLE*/</style>
 </head>
 <body>
 <main>
 <div id="home">
 <section class="board" id="board">
-  <canvas id="stage" aria-hidden="true"></canvas>
-  <div class="hero"><h1>Midnight Call</h1><p class="lead"><b>Grab your coffee and solve a real bug.</b> Read the logs, find the bug, fix the code and deploy it.</p>
-    <div class="calls"><button class="go" id="call">Start solving</button><button class="chip" id="see">Browse all cases</button></div><p class="tag" id="tag"></p></div>
-</section>
-<section class="how" id="how"><div class="in"><div class="player" id="player"><div class="scr" id="scr"><div class="bar"><b>Clover Cake Room</b><em id="pv-sign">Closed</em></div>
+  <header class="head"><h1>Midnight Call</h1><nav aria-label="Page"><button class="text" id="gocases">Cases</button><button class="text" id="gohow">How it works</button><span id="score"></span></nav></header>
+  <div class="hero"><p class="big">Grab your coffee and solve a real bug.</p><p class="lead">60 broken websites. Read the logs, find the bug, fix the code and deploy it.</p>
+    <div class="calls"><button class="go" id="call">Start solving</button><button class="chip" id="see">Browse all cases</button></div><p class="tag" id="tag"></p><p class="free">Free, no sign-up, plain JavaScript.</p></div>
+  <div class="room" id="room"><div aria-hidden="true">
+    <picture><source media="(max-width:900px) and (orientation:portrait),(max-aspect-ratio:1/1)" srcset="/*tall-warm*/"><img class="warm" src="/*wide-warm*/" alt="" fetchpriority="high"></picture>
+    <picture><source media="(max-width:900px) and (orientation:portrait),(max-aspect-ratio:1/1)" srcset="/*tall-lit*/"><img class="full" src="/*wide-lit*/" alt="" fetchpriority="high"></picture>
+    <svg class="steam" viewBox="0 0 60 120"><path d="M24 118C10 92 36 78 24 52S18 22 26 4"/><path d="M37 118C50 94 26 76 38 50S44 20 35 2"/></svg></div>
+    <div class="player" id="player"><div class="scr" id="scr"><div class="bar"><b>Clover Cake Room</b><em id="pv-sign">Closed</em></div>
 <pre id="pv-code"></pre><div class="dep" id="pv-dep">Deploy my fix</div><div class="lg" id="pv-log"></div><svg class="cur" id="pv-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#111" stroke-width="1.5"/></svg></div>
-<p id="pv-cap"></p><div class="ctl"><button id="pv-play" aria-label="Play the demo"></button><button id="pv-re" aria-label="Start the demo again"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><input id="pv-seek" type="range" min="0" max="1000" value="0" aria-label="Demo position"></div></div><div><h2>How a case works</h2><ol id="steps"><li><b>Read</b> the logs and find the strange line.</li><li><b>Think</b> about what is wrong and write it down.</li><li><b>Fix</b> the code in any way that works.</li><li><b>Deploy</b> and read the new logs.</li></ol><button class="chip" id="watch">See a full example</button></div></div></section>
+<p id="pv-cap"></p><div class="ctl"><button id="pv-play" aria-label="Play the demo"></button><button id="pv-re" aria-label="Start the demo again"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><input id="pv-seek" type="range" min="0" max="1000" value="0" aria-label="Demo position"></div></div>
+  </div>
+  <script>{const b=document.getElementById('board'),go=()=>b.classList.add('on');Promise.all([...b.querySelectorAll('img')].map(i=>i.decode())).then(go,go)}</script>
+</section>
 <section class="street" id="street"><div class="in">
   <h2 id="streetname" tabindex="-1">Cases</h2>
   <div class="sum"><span id="intro"></span><span class="meter" aria-hidden="true"><i id="meter"></i></span></div>
@@ -38,6 +43,7 @@
   <p class="none" id="none" hidden>No case matches. Try another word, level or category.</p>
   <div class="foot"><span>Every company and person here is invented. Your code and progress stay in this browser.</span><button class="text" id="clear">Clear my progress</button></div>
 </div></section>
+<section class="how" id="how"><div class="in"><h2 id="howname" tabindex="-1">How a case works</h2><ol id="steps"><li><b>Read</b>Look through the logs and find the strange line.</li><li><b>Think</b>Write down what you think is wrong.</li><li><b>Fix</b>Change the code in any way that works.</li><li><b>Deploy</b>Send it live and read the new logs.</li></ol><button class="chip" id="watch">See a full example</button></div></section>
 </div>
 <section class="desk" id="desk" hidden><div class="app" id="app" data-step="read">
   <div class="caller" id="caller">
