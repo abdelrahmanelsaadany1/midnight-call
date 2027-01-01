@@ -143,8 +143,8 @@ $('deploy').onclick=async()=>{
   showReply();if(more)$('nudge').onclick=()=>{$('hint').click();const h=cur.hints[(m.hints||1)-1];$('nudge').parentNode.outerHTML='<p>Hint: '+esc(h)+'</p>'};
 };
 function win(){
-  const m=mem(cur.id),c=cur,first1=!m.done;if(m.done!=='yes')m.done=m.helped?'help':'yes';keep();$('desk').classList.add('won');const nx=nextCase(c),th=(m.theory||'').trim();
-  say('<h3 id="won" tabindex="-1">'+esc(c.site)+' is open again</h3><p>'+esc(c.explain)+'</p><p>Developers call this: <b>'+esc(c.bugName)+'</b>.</p>'+(th?'<p>You thought: "'+esc(th)+'"</p>':'')+'<p>'+m.deploys+(m.deploys===1?' deploy':' deploys')+', '+(m.hints||0)+(m.hints===1?' hint':' hints')+(m.helped?', and the fix was shown':'')+'.</p><div class="do"><button class="go" id="next">Next call: '+esc(nx.title)+'</button><button class="chip" id="home2">Back to all cases</button></div>');
+  const m=mem(cur.id),c=cur,first1=!m.done;if(first1&&c!==DEMO)fresh=c.id;if(m.done!=='yes')m.done=m.helped?'help':'yes';keep();$('desk').classList.add('won');const nx=nextCase(c),th=(m.theory||'').trim();
+  say('<h3 id="won" tabindex="-1">'+esc(c.site)+' is open again</h3><p>'+esc(c.explain)+'</p><p>Developers call this: <b>'+esc(c.bugName)+'</b>.</p>'+(th?'<p>You thought: "'+esc(th)+'"</p>':'')+'<p>'+m.deploys+(m.deploys===1?' deploy':' deploys')+', '+(m.hints||0)+(m.hints===1?' hint':' hints')+(m.helped?', and the fix was shown':'')+'.</p><div class="do"><button class="go" id="next">Next case: '+esc(nx.title)+'</button><button class="chip" id="home2">Back to all cases</button></div>');
   $('next').onclick=()=>location.hash=nx.id;$('home2').onclick=()=>location.hash='';
   $('won').focus({preventScroll:true});showReply();
 }
@@ -196,10 +196,10 @@ async function tour(){
     $('tourtext').textContent='The fix is small: multiply by qty.';await keys(t,' * qty',t.value.indexOf('= cake.price')+12);await say1('See the plug: price.js is changed, but customers still get the old code.',4400);
     await hand($('deploy'));tap();$('tourtext').textContent='Deploy sends my new code live. Restart would only run the old code again.';$('deploy').click();await wait(300);while($('deploy').getAttribute('aria-disabled')==='true'){alive();await wait(100)}alive();
     await say1('Open again: '+$('count').firstChild.textContent+'. Read, think, fix, deploy. That is the whole game.',6000);
-    g.hidden=true;$('app').inert=false;$('tourtext').textContent='Your turn. A real one is waiting.';$('tournext').textContent='Take my first call';over=true;
+    g.hidden=true;$('app').inert=false;$('tourtext').textContent='Your turn. Now try a real case.';$('tournext').textContent='Solve my first case';over=true;
   }catch(x){if(x){console.error(x);endTour()}}
 }
 $('tournext').onclick=()=>{if(over)location.hash=nextCase().id;else hurry?.()};$('tourstop').onclick=()=>{location.hash=''};
 
 // Start: always the home page, and its lamp turns on, also after a reload inside a case.
-{const c0=find(location.hash.slice(1)),c=c0&&c0!==DEMO?c0:nextCase();calling=c;street();ring(c);sunrise()}
+{const c0=find(location.hash.slice(1)),c=c0&&c0!==DEMO?c0:nextCase();calling=c;street();ring(c);if(CASES.some(c=>done(c.id)))$('home').append($('how'));sunrise()}

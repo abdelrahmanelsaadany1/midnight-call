@@ -22,20 +22,20 @@
 <div id="home">
 <section class="board" id="board">
   <canvas id="stage" aria-hidden="true"></canvas>
-  <div class="hero"><h1>Midnight Call</h1><p class="lead">Websites break at night. Read the logs, fix the code, and get them open again.</p>
-    <div class="calls"><button class="go" id="call">Answer the call</button><button class="chip" id="see">See all cases</button></div><p class="tag" id="tag"></p></div>
-  <button class="text" id="switch">Turn the lamp on</button>
+  <div class="hero"><h1>Midnight Call</h1><p class="lead"><b>Grab your coffee and solve a real bug.</b> Read the logs, find the bug, fix the code and deploy it.</p>
+    <div class="calls"><button class="go" id="call">Start solving</button><button class="chip" id="see">Browse all cases</button></div><p class="tag" id="tag"></p></div>
 </section>
-<section class="how"><div class="in"><div class="player" id="player"><div class="scr" id="scr"><div class="bar"><b>Clover Cake Room</b><em id="pv-sign">Closed</em></div>
+<section class="how" id="how"><div class="in"><div class="player" id="player"><div class="scr" id="scr"><div class="bar"><b>Clover Cake Room</b><em id="pv-sign">Closed</em></div>
 <pre id="pv-code"></pre><div class="dep" id="pv-dep">Deploy my fix</div><div class="lg" id="pv-log"></div><svg class="cur" id="pv-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#111" stroke-width="1.5"/></svg></div>
-<p id="pv-cap"></p><div class="ctl"><button id="pv-play" aria-label="Play the demo"></button><button id="pv-re" aria-label="Start the demo again"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><input id="pv-seek" type="range" min="0" max="1000" value="0" aria-label="Demo position"></div></div><div><h2>How a case works</h2><ol id="steps"><li><b>Read</b> the logs and find the strange line.</li><li><b>Think</b> about what is wrong and write it down.</li><li><b>Fix</b> the code in any way that works.</li><li><b>Deploy</b> and read the new logs.</li></ol><button class="chip" id="watch">Watch it in the real game</button></div></div></section>
+<p id="pv-cap"></p><div class="ctl"><button id="pv-play" aria-label="Play the demo"></button><button id="pv-re" aria-label="Start the demo again"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><input id="pv-seek" type="range" min="0" max="1000" value="0" aria-label="Demo position"></div></div><div><h2>How a case works</h2><ol id="steps"><li><b>Read</b> the logs and find the strange line.</li><li><b>Think</b> about what is wrong and write it down.</li><li><b>Fix</b> the code in any way that works.</li><li><b>Deploy</b> and read the new logs.</li></ol><button class="chip" id="watch">See a full example</button></div></div></section>
 <section class="street" id="street"><div class="in">
-  <h2 id="streetname" tabindex="-1">Every case</h2>
-  <p id="intro"></p>
+  <h2 id="streetname" tabindex="-1">Cases</h2>
+  <div class="sum"><span id="intro"></span><span class="meter" aria-hidden="true"><i id="meter"></i></span></div>
   <div class="cats" id="houses" role="group" aria-label="Categories"></div>
-  <div class="tools"><input class="field" id="q" type="search" aria-label="Search all cases" placeholder="Search all cases"><button class="chip" data-l="" aria-pressed="true">Every level</button><button class="chip" data-l="easy" aria-pressed="false">Easy</button><button class="chip" data-l="medium" aria-pressed="false">Medium</button><button class="chip" data-l="hard" aria-pressed="false">Hard</button></div>
+  <div class="tools"><input class="field" id="q" type="search" aria-label="Search all cases" placeholder="Search all cases"><button class="chip" data-l="" aria-pressed="true">Every level</button><button class="chip" data-l="easy" aria-pressed="false">Easy</button><button class="chip" data-l="medium" aria-pressed="false">Medium</button><button class="chip" data-l="hard" aria-pressed="false">Hard</button><button class="chip" id="hide" aria-pressed="false">Hide solved</button></div>
+  <div class="heads" aria-hidden="true"><span></span><span>Case</span><span>Category</span><span>Level</span><span>Status</span></div>
   <ul class="list" id="list"></ul>
-  <p class="none" id="none" hidden>No case matches. Try another word or level.</p>
+  <p class="none" id="none" hidden>No case matches. Try another word, level or category.</p>
   <div class="foot"><span>Every company and person here is invented. Your code and progress stay in this browser.</span><button class="text" id="clear">Clear my progress</button></div>
 </div></section>
 </div>

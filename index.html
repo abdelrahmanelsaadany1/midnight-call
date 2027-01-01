@@ -37,14 +37,15 @@ a{color:inherit}
 
 /* The desk lamp */
 .board{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#020308;isolation:isolate}
-#stage{position:absolute;inset:0;width:100%;height:100%;z-index:-1;cursor:pointer}.flat #stage{display:none}.flat.lit{background:linear-gradient(115deg,#0b2650,#5d9bdb 62%,#0b2650)}
+#stage{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.flat #stage{display:none}.flat.lit{background:linear-gradient(115deg,#0b2650,#5d9bdb 62%,#0b2650)}
 .hero{height:100%;width:min(48vw,760px);margin-inline-start:max(5vw,16px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;pointer-events:none;margin-inline-end:16px}.hero button{pointer-events:auto}
-.hero>*,#switch{opacity:0;translate:0 14px;transition:opacity 2.2s .25s ease,translate 1.6s .25s var(--soft)}.seen .hero>*,.seen #switch{opacity:1;translate:0}.hero .calls{transition-delay:.7s}.hero .tag{transition-delay:1s}
+.hero>*{opacity:0;translate:0 14px;transition:opacity 2.2s .25s ease,translate 1.6s .25s var(--soft)}.seen .hero>*{opacity:1;translate:0}.hero .calls{transition-delay:.7s}.hero .tag{transition-delay:1s}
 h1{margin:0 0 26px;font:800 clamp(60px,9.2vw,156px)/.86 var(--big);letter-spacing:-.045em}
+@media(min-width:761px){.lead b{white-space:nowrap}}
+.lead b{display:block;font-weight:600;font-size:1.32em;line-height:1.25;margin-bottom:10px}
 .lead{margin:0 0 28px;font-size:clamp(18px,1.55vw,23px);line-height:1.4;max-width:34ch}
 .calls{display:flex;flex-wrap:wrap;gap:10px 14px}.calls .chip{min-height:52px;padding-inline:22px;border-color:#fff4df88}.go,.calls .chip,.cats .chip,.tools .chip,.how .chip{border-radius:99px}
 .tag{margin:34px 0 0;max-width:46ch;font-size:17px}.tag b{display:block;font-weight:600;color:var(--light)}
-#switch{position:absolute;right:max(3vw,16px);bottom:18px}
 .how{background:#0d2347;padding:clamp(56px,8vw,120px) max(4vw,16px)}.how .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(30px,6vw,96px);align-items:center}
 .how ol{list-style:none;margin:22px 0 28px;padding:0}.how li{padding:12px 0;font-size:19px;border-bottom:1px solid #2b4c82;transition:padding .5s var(--soft),color .4s}.how li b{font-weight:600}.how li.now{padding-inline-start:16px;color:var(--light)}
 .player button{background:none;border:0;color:inherit;cursor:pointer}
@@ -62,14 +63,17 @@ h1{margin:0 0 26px;font:800 clamp(60px,9.2vw,156px)/.86 var(--big);letter-spacin
 /* The street */
 .street{background:#0d1b30;padding:clamp(48px,7vw,92px) max(4vw,16px) 60px}
 h2{font:800 clamp(36px,4.4vw,64px)/1 var(--big);letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance}h2:focus{outline:none}
-.street>.in>p{max-width:58ch;margin:0 0 30px;color:var(--mute)}
+
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 14px}.tools input{flex:1 1 200px;max-width:340px}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:0 40px;list-style:none;padding:0;margin:0}
-.list a{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:72px;padding:10px 6px;border-bottom:1px solid #1d3962;text-decoration:none;transition:background .3s,padding .5s var(--soft)}
-.list a:hover{background:#142845;padding-inline-start:14px}
-.list b{display:block;font-weight:600;line-height:1.25}.list small{font-size:15px;color:var(--mute)}
-.tab{font:600 15px/1 "Hanken Grotesk",sans-serif;text-align:center;padding:8px 0;border-radius:2px;background:var(--red);color:#fff}.tab.open{background:var(--light);color:var(--ink)}
-.lev{font-size:15px;color:var(--mute);text-align:end}
+.sum span:first-child{white-space:nowrap}
+.sum{display:flex;align-items:center;gap:16px;margin:0 0 26px;font-weight:600}.meter{flex:0 1 260px;height:6px;border-radius:6px;background:#25416c;overflow:hidden}.meter i{display:block;height:100%;border-radius:6px;background:var(--light);transition:width .9s var(--soft)}
+.list{list-style:none;padding:0;margin:0}.heads,.list a{display:grid;grid-template-columns:48px minmax(0,1fr) 130px 90px 140px;gap:18px;align-items:center;padding:8px 12px}
+.heads{color:var(--mute);font-size:15px;border-bottom:1px solid #35568a}.list a{min-height:66px;border-bottom:1px solid #1a3153;text-decoration:none;transition:background .2s}.list a:hover{background:#142845}
+.list b{display:block;font-weight:600;line-height:1.25}.list small,.kind,.stat{font-size:15px;color:var(--mute)}.lev{font-size:15px;font-weight:600}.easy{color:#7fd6a6}.medium{color:#f3c267}.hard{color:#ff9a86}.lit .stat{color:var(--light)}.half .stat{color:var(--bone)}
+.lamp{width:48px;height:44px;overflow:visible}.lamp path{transition:fill .5s,stroke .5s,opacity .5s}.arm{fill:none;stroke:#6d80a0;stroke-width:2.2;stroke-linecap:round}.shade{fill:#566a8b;stroke:#566a8b;stroke-width:1.500;stroke-linejoin:round}.ray{fill:#ffdf9a;opacity:0}
+.top{transform-origin:34px 23px;transform:rotate(-27deg);transition:transform .9s var(--soft)}.lit .top,.half .top,.list a:hover .top,.list a:focus-visible .top{transform:none}
+.half .shade,.list a:hover .shade,.list a:focus-visible .shade,.lit .shade{fill:#e2452b;stroke:#e2452b}.list a:hover .ray,.list a:focus-visible .ray{opacity:.25}.lit .arm{stroke:#d9a54a}.list a.lit .ray,.list a.lit:hover .ray,.list a.lit:focus-visible .ray{opacity:.8;transition-delay:.45s}
+@media(max-width:860px){.heads{display:none}.list a{grid-template-columns:48px minmax(0,1fr) auto;gap:12px;padding:8px 2px}.kind,.stat{display:none}}
 .none{padding:26px 6px}
 .foot{margin:44px 0 0;font-size:15px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between}
 
@@ -146,10 +150,10 @@ details{margin-top:20px;max-width:74ch}summary{cursor:pointer;min-height:44px;pa
   .path button{font-size:clamp(15.5px,1.2vw,19px)}
   .touring .app{height:calc(100% - 100px)}
   .caller{overflow-y:auto;overscroll-behavior:contain;padding:0 8px 24px 4px;scrollbar-width:none;-webkit-mask:linear-gradient(#000 calc(100% - 24px),transparent);mask:linear-gradient(#000 calc(100% - 24px),transparent)}.caller::-webkit-scrollbar{display:none}
-  .rig{display:grid;grid-template-rows:minmax(0,1.08fr) auto minmax(0,1fr)}.slab{min-height:0;grid-template-rows:minmax(0,1fr)}.bay{min-height:0}.code{height:auto;flex:1;min-height:0}.paper{min-height:0}.sheet{height:auto}
+  .rig{display:grid;grid-template-rows:minmax(0,1.08fr) auto auto minmax(0,1fr)}#slab{grid-row:1}.under{grid-row:2}.low{grid-row:3}.paper{grid-row:4}.slab{min-height:0;grid-template-rows:minmax(0,1fr)}.bay{min-height:0}.code{height:auto;flex:1;min-height:0}.paper{min-height:0}.sheet{height:auto}
 }
 @media(max-width:760px){
-  .hero{justify-content:flex-end;width:auto;padding-bottom:74px}.lead{margin-bottom:18px}.how .in{grid-template-columns:minmax(0,1fr);gap:34px}#switch{right:14px;bottom:10px}
+  .hero{justify-content:flex-end;width:auto;padding-bottom:36px}.lead{margin-bottom:18px}.how .in{grid-template-columns:minmax(0,1fr);gap:34px}
   .app{display:block;padding:8px 14px 90px}.path{position:sticky;top:0;z-index:7;margin:0 -4px;padding-top:18px;background:var(--desk)}.path button{font-size:19px}
   .strip{padding:8px 0 12px;gap:8px 14px}.sheet{height:50svh}.line{grid-template-columns:44px auto minmax(0,1fr);padding-block:5px;font-size:13px}.line::before,.line svg{width:44px}.line::before{background-position:9px 0,22px 0,36px 0}.line time{grid-column:2}.line p{grid-column:2/-1}.line.WARN{background:linear-gradient(90deg,transparent 44px,#fdebc0 44px)}.line.ERROR{background:linear-gradient(90deg,transparent 44px,#f6d3cb 44px)}
   .machine{padding-inline-start:12px;padding-bottom:16px}.mlabel{margin:0;width:100%}.note textarea{min-height:130px}
@@ -170,20 +174,20 @@ details{margin-top:20px;max-width:74ch}summary{cursor:pointer;min-height:44px;pa
 <div id="home">
 <section class="board" id="board">
   <canvas id="stage" aria-hidden="true"></canvas>
-  <div class="hero"><h1>Midnight Call</h1><p class="lead">Websites break at night. Read the logs, fix the code, and get them open again.</p>
-    <div class="calls"><button class="go" id="call">Answer the call</button><button class="chip" id="see">See all cases</button></div><p class="tag" id="tag"></p></div>
-  <button class="text" id="switch">Turn the lamp on</button>
+  <div class="hero"><h1>Midnight Call</h1><p class="lead"><b>Grab your coffee and solve a real bug.</b> Read the logs, find the bug, fix the code and deploy it.</p>
+    <div class="calls"><button class="go" id="call">Start solving</button><button class="chip" id="see">Browse all cases</button></div><p class="tag" id="tag"></p></div>
 </section>
-<section class="how"><div class="in"><div class="player" id="player"><div class="scr" id="scr"><div class="bar"><b>Clover Cake Room</b><em id="pv-sign">Closed</em></div>
+<section class="how" id="how"><div class="in"><div class="player" id="player"><div class="scr" id="scr"><div class="bar"><b>Clover Cake Room</b><em id="pv-sign">Closed</em></div>
 <pre id="pv-code"></pre><div class="dep" id="pv-dep">Deploy my fix</div><div class="lg" id="pv-log"></div><svg class="cur" id="pv-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#111" stroke-width="1.5"/></svg></div>
-<p id="pv-cap"></p><div class="ctl"><button id="pv-play" aria-label="Play the demo"></button><button id="pv-re" aria-label="Start the demo again"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><input id="pv-seek" type="range" min="0" max="1000" value="0" aria-label="Demo position"></div></div><div><h2>How a case works</h2><ol id="steps"><li><b>Read</b> the logs and find the strange line.</li><li><b>Think</b> about what is wrong and write it down.</li><li><b>Fix</b> the code in any way that works.</li><li><b>Deploy</b> and read the new logs.</li></ol><button class="chip" id="watch">Watch it in the real game</button></div></div></section>
+<p id="pv-cap"></p><div class="ctl"><button id="pv-play" aria-label="Play the demo"></button><button id="pv-re" aria-label="Start the demo again"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><input id="pv-seek" type="range" min="0" max="1000" value="0" aria-label="Demo position"></div></div><div><h2>How a case works</h2><ol id="steps"><li><b>Read</b> the logs and find the strange line.</li><li><b>Think</b> about what is wrong and write it down.</li><li><b>Fix</b> the code in any way that works.</li><li><b>Deploy</b> and read the new logs.</li></ol><button class="chip" id="watch">See a full example</button></div></div></section>
 <section class="street" id="street"><div class="in">
-  <h2 id="streetname" tabindex="-1">Every case</h2>
-  <p id="intro"></p>
+  <h2 id="streetname" tabindex="-1">Cases</h2>
+  <div class="sum"><span id="intro"></span><span class="meter" aria-hidden="true"><i id="meter"></i></span></div>
   <div class="cats" id="houses" role="group" aria-label="Categories"></div>
-  <div class="tools"><input class="field" id="q" type="search" aria-label="Search all cases" placeholder="Search all cases"><button class="chip" data-l="" aria-pressed="true">Every level</button><button class="chip" data-l="easy" aria-pressed="false">Easy</button><button class="chip" data-l="medium" aria-pressed="false">Medium</button><button class="chip" data-l="hard" aria-pressed="false">Hard</button></div>
+  <div class="tools"><input class="field" id="q" type="search" aria-label="Search all cases" placeholder="Search all cases"><button class="chip" data-l="" aria-pressed="true">Every level</button><button class="chip" data-l="easy" aria-pressed="false">Easy</button><button class="chip" data-l="medium" aria-pressed="false">Medium</button><button class="chip" data-l="hard" aria-pressed="false">Hard</button><button class="chip" id="hide" aria-pressed="false">Hide solved</button></div>
+  <div class="heads" aria-hidden="true"><span></span><span>Case</span><span>Category</span><span>Level</span><span>Status</span></div>
   <ul class="list" id="list"></ul>
-  <p class="none" id="none" hidden>No case matches. Try another word or level.</p>
+  <p class="none" id="none" hidden>No case matches. Try another word, level or category.</p>
   <div class="foot"><span>Every company and person here is invented. Your code and progress stay in this browser.</span><button class="text" id="clear">Clear my progress</button></div>
 </div></section>
 </div>
@@ -438,7 +442,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 // The desk lamp. The page opens dark with the lamp off, then the lamp turns on and its light grows.
 let lampOn=false,power=0,scene=null,raf=0,mx=0,my=0;
 const ease=x=>x*x*(3-2*x),hold=(x,a,b)=>Math.min(b,Math.max(a,x));
-function lamp(on){lampOn=on;board.classList.toggle('lit',on);if(on)board.classList.add('seen');$('switch').textContent=on?'Turn the lamp off':'Turn the lamp on';wake()}
+function lamp(on){lampOn=on;board.classList.toggle('lit',on);if(on)board.classList.add('seen');wake()}
 function wake(){if(scene&&!raf&&!$('home').hidden)raf=requestAnimationFrame(scene.frame)}
 async function build(){
   const T=await import('three'),{RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
@@ -452,21 +456,26 @@ async function build(){
   for(const p of[A,B,C])mesh(new T.CylinderGeometry(.17,.17,.36,40),black,g,...p).rotation.x=Math.PI/2;
   const h=new T.Group();h.position.set(...C);h.rotation.z=-.62;g.add(h);const pts=[[1.14,-1.15],[1.1,-1.05],[.62,-.35],[.42,.05],[.34,.34],[.2,.42]];mesh(lathe(pts),red,h);mesh(lathe(pts.map(([x,y])=>[x-.03,y-.01])),M('#fff6e6',{side:T.BackSide}),h);mesh(new T.CylinderGeometry(.2,.2,.06,40),red,h,0,.42);
   const glass=M('#fff1d6',{emissive:'#ffb866',emissiveIntensity:0,roughness:.3});mesh(new T.SphereGeometry(.34,40,28),glass,h,0,-.68,0,false);const L=new T.Object3D();L.position.set(0,-.85,0);h.add(L);
+  // A cup of coffee on the desk. It steams for a short while, then the picture rests.
+  const cup=new T.Group();cup.position.set(-1.3,FLOOR,-.75);g.add(cup);const clay=M('#fbf3e4',{emissive:'#fbe9cc',emissiveIntensity:0,roughness:.32,clearcoat:.6,clearcoatRoughness:.25});
+  mesh(lathe([[.44,0],[.46,.03],[.56,.05],[.7,.11],[.71,.13],[.55,.09],[.01,.07]]),clay,cup);mesh(lathe([[.24,.08],[.34,.16],[.41,.4],[.43,.78],[.415,.8],[.39,.77],[.37,.42],[.3,.2]]),clay,cup).material.side=T.DoubleSide;
+  const ear=mesh(new T.TorusGeometry(.19,.045,16,40),clay,cup,-.47,.46,0);ear.scale.set(.9,1.1,1);mesh(new T.CircleGeometry(.392,48),M('#3a1d0e',{roughness:.12,clearcoat:1}),cup,0,.68,0,false).rotation.x=-Math.PI/2;
+  const steam=new T.Mesh(new T.PlaneGeometry(.9,1.7),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:{value:0},k:{value:0}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:'varying vec2 v;uniform float t,k;float s(float o,float w){float x=v.x-.5-o-(sin(v.y*6.-t*1.1+o*20.)*.09+sin(v.y*11.-t*1.7+o*9.)*.035)*v.y*1.6;return exp(-x*x/(w*(.25+v.y)));}void main(){float a=(s(-.07,.006)+.8*s(.09,.005))*smoothstep(0.,.18,v.y)*pow(1.-v.y,1.5);gl_FragColor=vec4(1.,.94,.84,a*k*.34);}'}));steam.position.set(0,1.5,0);cup.add(steam);let warm=0;
   const wall=mesh(new T.PlaneGeometry(60,40),new T.MeshStandardMaterial({color:'#22559a',roughness:.94}),S,0,0,-2.5,false);mesh(new T.BoxGeometry(60,.6,7.5),new T.MeshStandardMaterial({color:'#1b4682',roughness:.6,envMapIntensity:.5}),S,0,FLOOR-.3,.6,false);
   const light=new T.PointLight('#ffe0b4',0,0,1.7);light.castShadow=true;light.shadow.mapSize.set(1024,1024);light.shadow.bias=-.0015;light.shadow.normalBias=.04;light.shadow.camera.near=.12;light.shadow.radius=5;S.add(light);
   let phone=false,cx=0,sx=0,sy=0,last=0,moon=0;
-  const size=()=>{const w=board.clientWidth,H=board.clientHeight;if(!w)return;phone=w<=760;R.setSize(w,H,false);cam.aspect=w/H;cam.fov=phone?46:30;cam.updateProjectionMatrix();cx=phone?.35:-Math.min(3.1,cam.aspect*1.75);wake()};
+  const size=()=>{const w=board.clientWidth,H=board.clientHeight;if(!w)return;phone=w<=760;R.setSize(w,H,false);cam.aspect=w/H;cam.fov=phone?46:30;phone?cam.setViewOffset(w,H,0,H*.15,w,H):cam.clearViewOffset();cam.updateProjectionMatrix();cx=phone?.35:-Math.min(3.1,cam.aspect*1.75);wake()};
   const frame=now=>{
-    raf=0;if($('home').hidden||scrollY>innerHeight*1.05)return;const dt=Math.min(.05,(now-(last||now))/1000)||.016;last=now;
+    raf=0;if($('home').hidden||scrollY>innerHeight*1.05)return;const dt=Math.min(.1,(now-(last||now))/1000)||.016;last=now;
     moon=Math.min(1,moon+dt/(calm?.01:.9));power=hold(power+(lampOn?dt/(calm?.01:2.8):-dt/.5),0,1);const k=ease(power)*power;
-    glass.emissiveIntensity=7*Math.min(1,power*2.2)*(power>0);light.intensity=78*k;S.environmentIntensity=.05*moon+.19*k;L.getWorldPosition(light.position);
-    const tx=calm?0:mx*.7,ty=calm?0:-my*.35;sx+=(tx-sx)*.06;sy+=(ty-sy)*.06;const y=phone?-3:-.1;cam.position.set(cx+sx,y+sy,14);cam.lookAt(cx,y,0);R.render(S,cam);
-    if(moon<1||power!==(lampOn?1:0)||Math.abs(tx-sx)+Math.abs(ty-sy)>.002)wake();else last=0;
+    glass.emissiveIntensity=7*Math.min(1,power*2.2)*(power>0);light.intensity=78*k;clay.emissiveIntensity=.1*k;S.environmentIntensity=.05*moon+.19*k;L.getWorldPosition(light.position);
+    const tx=calm?0:mx*.7,ty=calm?0:-my*.35;sx+=(tx-sx)*.06;sy+=(ty-sy)*.06;const y=phone?-1.5:-.1;cam.position.set(cx+sx,y+sy,14);cam.lookAt(cx,y,0);if(power>.6&&!calm)warm+=dt;const puff=ease(hold(warm/2,0,1))*(1-ease(hold((warm-14)/4,0,1)));steam.material.uniforms.t.value=warm;steam.material.uniforms.k.value=puff;steam.visible=puff>0;R.render(S,cam);
+    if(moon<1||(!calm&&lampOn&&warm<18)||power!==(lampOn?1:0)||Math.abs(tx-sx)+Math.abs(ty-sy)>.002)wake();else last=0;
   };
   scene={size,frame};size();
 }
 board.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;wake()});
-$('switch').onclick=()=>lamp(!lampOn);$('stage').onclick=()=>lamp(!lampOn);
 addEventListener('scroll',wake,{passive:true});addEventListener('resize',()=>scene?.size());
 // A case opens out of the place that was pressed.
 let from=null,homeY=0;addEventListener('pointerdown',e=>{from={x:e.clientX,y:e.clientY}},true);
@@ -503,21 +512,25 @@ const FIRST=['total-is-1205','coupon-leak'],find=id=>id===DEMO.id?DEMO:CASES.fin
 const KEY='nightshift-v2';let store={};try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
 const mem=id=>Object.hasOwn(store,id)?store[id]:store[id]={},keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch{}};
 const done=id=>Object.hasOwn(store,id)?store[id].done:'';
-let calling=null,cat='',lev='',word='';
+// A case is a broken desk lamp. It stands up and lights when the case is solved.
+const LAMP='<svg class="lamp" viewBox="0 0 44 40" aria-hidden="true"><path class="arm" d="M20 37h18M29 37l5-14"/><g class="top"><path class="arm" d="M34 23L23 11"/><g transform="translate(23 11) rotate(36)"><path class="ray" d="M-6 9h12l6 17h-24z"/><path class="shade" d="M-2.6-2.5h5.2l5 11.5h-15.2z"/></g></g></svg>';
+const state=c=>done(c.id)?'lit':Object.hasOwn(store,c.id)&&store[c.id].code?'half':'';
+let fresh='',hide=false,calling=null,cat='',lev='',word='';
 function street(){
   $('houses').innerHTML=['',...CATS].map(n=>{const mine=CASES.filter(c=>!n||c.category===n);return'<button class="chip" data-c="'+n+'" aria-pressed="'+(cat===n&&!word)+'">'+(n||'All')+'<small>'+mine.filter(c=>done(c.id)).length+'/'+mine.length+'</small></button>'}).join('');
-  const q=word.toLowerCase(),show=CASES.filter(c=>(q?(c.title+' '+c.site+' '+c.symptom+' '+c.category).toLowerCase().includes(q):!cat||c.category===cat)&&(!lev||c.level===lev));
-  $('list').innerHTML=show.map(c=>{const d=done(c.id);return'<li><a href="#'+c.id+'"><span class="tab '+(d?'open':'')+'">'+(d?'Open':'Closed')+'</span><span><b>'+esc(c.title)+'</b><small>'+esc(c.site)+(cat&&!q?'':', '+esc(c.category))+'</small></span><span class="lev">'+Up(c.level)+(d==='help'?'<br>with help':'')+'</span></a></li>'}).join('');
+  const q=word.toLowerCase(),show=CASES.filter(c=>(q?(c.title+' '+c.site+' '+c.symptom+' '+c.category).toLowerCase().includes(q):!cat||c.category===cat)&&(!lev||c.level===lev)&&(!hide||!done(c.id)||c.id===fresh));
+  $('list').innerHTML=show.map(c=>{const d=done(c.id);const s=state(c);return'<li><a href="#'+c.id+'" class="'+(c.id===fresh?'':s)+'" data-id="'+c.id+'">'+LAMP+'<span><b>'+esc(c.title)+'</b><small>'+esc(c.site)+'</small></span><span class="kind">'+esc(c.category)+'</span><span class="lev '+c.level+'">'+Up(c.level)+'</span><span class="stat">'+(d==='help'?'Solved with help':d?'Solved':s?'Started':'Not solved')+'</span></a></li>'}).join('');
   $('none').hidden=show.length>0;document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===lev)));
-  const n=CASES.filter(c=>done(c.id)).length;$('intro').textContent=CASES.length+' websites are down tonight. '+(n?'You have reopened '+n+'.':'Pick any one to start.');
+  const n=CASES.filter(c=>done(c.id)).length;$('intro').textContent=n+' of '+CASES.length+' solved';$('meter').style.width=n/CASES.length*100+'%';$('hide').setAttribute('aria-pressed',String(hide));
+  if(fresh){const id=fresh;fresh='';setTimeout(()=>$('list').querySelector('[data-id="'+id+'"]')?.classList.add('lit'),calm?0:600)}
 }
-const nextCase=from=>{const i=from?CASES.indexOf(from):-1;return(!from&&FIRST.map(find).find(c=>c&&!done(c.id)))||CASES.slice(i+1).concat(CASES).find(c=>!done(c.id)&&c!==from)||CASES[(i+1)%CASES.length]};
+const nextCase=from=>{const i=from?CASES.indexOf(from):-1;return(!from&&(CASES.find(c=>state(c)==='half')||FIRST.map(find).find(c=>c&&!done(c.id))))||CASES.slice(i+1).concat(CASES).find(c=>!done(c.id)&&c!==from)||CASES[(i+1)%CASES.length]};
 
-function ring(c){calling=c;const half=Object.hasOwn(store,c.id)&&store[c.id].code&&!done(c.id);$('tag').innerHTML='<b>Calling now: '+esc(c.site)+'</b>'+esc(c.symptom);$('call').textContent=half?'Go back to this call':'Answer the call'}
+function ring(c){calling=c;const half=state(c)==='half';$('tag').innerHTML='<b>'+(half?'You were on: ':'Next case: ')+esc(c.title)+'</b>'+esc(c.symptom);$('call').textContent=half?'Continue solving':'Start solving'}
 const answer=id=>{if(location.hash==='#'+id)route();else location.hash=id};
 $('houses').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;word=$('q').value='';street();$('houses').querySelector('[data-c="'+cat+'"]').focus({preventScroll:true})};
 document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lev=b.dataset.l;street()});
-$('q').oninput=e=>{word=e.target.value.trim();street()};
+$('hide').onclick=()=>{hide=!hide;street()};$('q').oninput=e=>{word=e.target.value.trim();street()};
 $('see').onclick=()=>{$('street').scrollIntoView({behavior:calm?'auto':'smooth'});$('streetname').focus({preventScroll:true})};
 $('call').onclick=()=>answer(calling.id);$('watch').onclick=()=>answer(DEMO.id);
 let sure=0;$('clear').onclick=e=>{if(!sure){e.target.textContent='Press again to erase everything';sure=setTimeout(()=>{sure=0;e.target.textContent='Clear my progress'},4000);return}clearTimeout(sure);sure=0;store={};keep();e.target.textContent='Progress cleared';cur=null;street();ring(nextCase())};
@@ -667,8 +680,8 @@ $('deploy').onclick=async()=>{
   showReply();if(more)$('nudge').onclick=()=>{$('hint').click();const h=cur.hints[(m.hints||1)-1];$('nudge').parentNode.outerHTML='<p>Hint: '+esc(h)+'</p>'};
 };
 function win(){
-  const m=mem(cur.id),c=cur,first1=!m.done;if(m.done!=='yes')m.done=m.helped?'help':'yes';keep();$('desk').classList.add('won');const nx=nextCase(c),th=(m.theory||'').trim();
-  say('<h3 id="won" tabindex="-1">'+esc(c.site)+' is open again</h3><p>'+esc(c.explain)+'</p><p>Developers call this: <b>'+esc(c.bugName)+'</b>.</p>'+(th?'<p>You thought: "'+esc(th)+'"</p>':'')+'<p>'+m.deploys+(m.deploys===1?' deploy':' deploys')+', '+(m.hints||0)+(m.hints===1?' hint':' hints')+(m.helped?', and the fix was shown':'')+'.</p><div class="do"><button class="go" id="next">Next call: '+esc(nx.title)+'</button><button class="chip" id="home2">Back to all cases</button></div>');
+  const m=mem(cur.id),c=cur,first1=!m.done;if(first1&&c!==DEMO)fresh=c.id;if(m.done!=='yes')m.done=m.helped?'help':'yes';keep();$('desk').classList.add('won');const nx=nextCase(c),th=(m.theory||'').trim();
+  say('<h3 id="won" tabindex="-1">'+esc(c.site)+' is open again</h3><p>'+esc(c.explain)+'</p><p>Developers call this: <b>'+esc(c.bugName)+'</b>.</p>'+(th?'<p>You thought: "'+esc(th)+'"</p>':'')+'<p>'+m.deploys+(m.deploys===1?' deploy':' deploys')+', '+(m.hints||0)+(m.hints===1?' hint':' hints')+(m.helped?', and the fix was shown':'')+'.</p><div class="do"><button class="go" id="next">Next case: '+esc(nx.title)+'</button><button class="chip" id="home2">Back to all cases</button></div>');
   $('next').onclick=()=>location.hash=nx.id;$('home2').onclick=()=>location.hash='';
   $('won').focus({preventScroll:true});showReply();
 }
@@ -720,13 +733,13 @@ async function tour(){
     $('tourtext').textContent='The fix is small: multiply by qty.';await keys(t,' * qty',t.value.indexOf('= cake.price')+12);await say1('See the plug: price.js is changed, but customers still get the old code.',4400);
     await hand($('deploy'));tap();$('tourtext').textContent='Deploy sends my new code live. Restart would only run the old code again.';$('deploy').click();await wait(300);while($('deploy').getAttribute('aria-disabled')==='true'){alive();await wait(100)}alive();
     await say1('Open again: '+$('count').firstChild.textContent+'. Read, think, fix, deploy. That is the whole game.',6000);
-    g.hidden=true;$('app').inert=false;$('tourtext').textContent='Your turn. A real one is waiting.';$('tournext').textContent='Take my first call';over=true;
+    g.hidden=true;$('app').inert=false;$('tourtext').textContent='Your turn. Now try a real case.';$('tournext').textContent='Solve my first case';over=true;
   }catch(x){if(x){console.error(x);endTour()}}
 }
 $('tournext').onclick=()=>{if(over)location.hash=nextCase().id;else hurry?.()};$('tourstop').onclick=()=>{location.hash=''};
 
 // Start: always the home page, and its lamp turns on, also after a reload inside a case.
-{const c0=find(location.hash.slice(1)),c=c0&&c0!==DEMO?c0:nextCase();calling=c;street();ring(c);sunrise()}
+{const c0=find(location.hash.slice(1)),c=c0&&c0!==DEMO?c0:nextCase();calling=c;street();ring(c);if(CASES.some(c=>done(c.id)))$('home').append($('how'));sunrise()}
 }
 </script>
 </body>
